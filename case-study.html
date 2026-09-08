@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Engine Control Case Study – A Timing Model for Real-Time Control-Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./summary.html" rel="next">
+<link href="./event-trace-analysis.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ed7344add5f1663e434276306a2aa159.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./case-study.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Timing Model for Real-Time Control-Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Abstract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kurzfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kurzfassung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Acknowledgments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivation-and-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./related-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./control-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autosar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./thesis-contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./event-trace-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-meta-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">AUTOSAR Meta-Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-graphical-notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">AUTOSAR Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-rte-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">AUTOSAR RTE API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-vfb-tracing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">AUTOSAR VFB Tracing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-timing-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">AUTOSAR Timing Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">15.1</span> Introduction</a></li>
+  <li><a href="#internal-combustion-engines-and-tasks-of-an-engine-control-application" id="toc-internal-combustion-engines-and-tasks-of-an-engine-control-application" class="nav-link" data-scroll-target="#internal-combustion-engines-and-tasks-of-an-engine-control-application"><span class="header-section-number">15.2</span> Internal Combustion Engines and Tasks of an Engine Control Application</a></li>
+  <li><a href="#overview-of-the-basic-functionalities" id="toc-overview-of-the-basic-functionalities" class="nav-link" data-scroll-target="#overview-of-the-basic-functionalities"><span class="header-section-number">15.3</span> Overview of the Basic Functionalities</a></li>
+  <li><a href="#air-system" id="toc-air-system" class="nav-link" data-scroll-target="#air-system"><span class="header-section-number">15.4</span> Air System</a>
+  <ul class="collapse">
+  <li><a href="#sec-case-study-structure" id="toc-sec-case-study-structure" class="nav-link" data-scroll-target="#sec-case-study-structure"><span class="header-section-number">15.4.1</span> Structure</a></li>
+  <li><a href="#signal-paths" id="toc-signal-paths" class="nav-link" data-scroll-target="#signal-paths"><span class="header-section-number">15.4.2</span> Signal Paths</a></li>
+  <li><a href="#timing-requirements" id="toc-timing-requirements" class="nav-link" data-scroll-target="#timing-requirements"><span class="header-section-number">15.4.3</span> Timing Requirements</a></li>
+  </ul></li>
+  <li><a href="#autosar-system" id="toc-autosar-system" class="nav-link" data-scroll-target="#autosar-system"><span class="header-section-number">15.5</span> AUTOSAR System</a></li>
+  <li><a href="#specification-of-timing-requirements-based-on-formal-path-specifications" id="toc-specification-of-timing-requirements-based-on-formal-path-specifications" class="nav-link" data-scroll-target="#specification-of-timing-requirements-based-on-formal-path-specifications"><span class="header-section-number">15.6</span> Specification of Timing Requirements based on Formal Path Specifications</a></li>
+  <li><a href="#derivation-of-a-monitoring-instrumentation" id="toc-derivation-of-a-monitoring-instrumentation" class="nav-link" data-scroll-target="#derivation-of-a-monitoring-instrumentation"><span class="header-section-number">15.7</span> Derivation of a Monitoring Instrumentation</a></li>
+  <li><a href="#evaluation-of-the-timing-requirements" id="toc-evaluation-of-the-timing-requirements" class="nav-link" data-scroll-target="#evaluation-of-the-timing-requirements"><span class="header-section-number">15.8</span> Evaluation of the Timing Requirements</a>
+  <ul class="collapse">
+  <li><a href="#path-delays" id="toc-path-delays" class="nav-link" data-scroll-target="#path-delays"><span class="header-section-number">15.8.1</span> Path Delays</a></li>
+  <li><a href="#input-interval-delays" id="toc-input-interval-delays" class="nav-link" data-scroll-target="#input-interval-delays"><span class="header-section-number">15.8.2</span> Input Interval Delays</a></li>
+  <li><a href="#output-interval-delays" id="toc-output-interval-delays" class="nav-link" data-scroll-target="#output-interval-delays"><span class="header-section-number">15.8.3</span> Output Interval Delays</a></li>
+  <li><a href="#input-synchronization-intervals" id="toc-input-synchronization-intervals" class="nav-link" data-scroll-target="#input-synchronization-intervals"><span class="header-section-number">15.8.4</span> Input Synchronization Intervals</a></li>
+  </ul></li>
+  <li><a href="#summary-and-conclusion" id="toc-summary-and-conclusion" class="nav-link" data-scroll-target="#summary-and-conclusion"><span class="header-section-number">15.9</span> Summary and Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="chapter-case-study"></a></p>
+<section id="introduction" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">15.1</span> Introduction</h2>
+<p>In order to demonstrate the applicability of the developed concepts of the Timing Model for AUTOSAR for describing signal, expressing timing requirements and determining timing properties by means of the monitoring-based approach, a case study of an integrated, rigorous and close to real-world example has been conducted. The case study, an engine control application, stems from a legacy demonstration project conducted at ETAS GmbH (ETAS DemoCar project <span class="citation" data-cites="Democar1999b">(<a href="references.html#ref-Democar1999b" role="doc-biblioref">ETAS GmbH 1999</a>)</span>, <span class="citation" data-cites="Democar1999">(<a href="references.html#ref-Democar1999" role="doc-biblioref">Gebhardt et al. 1999</a>)</span>) where the functionalities of an engine control application have been developed with the help of ETAS tools. For the case study, it has been re-engineered to an AUTOSAR-compliant ECU system <span class="citation" data-cites="Munzinger2007">(<a href="references.html#ref-Munzinger2007" role="doc-biblioref">Munzinger 2007</a>)</span>.</p>
+<p>The engine control application contains several real-time functionalities for which timing requirements can be specified. These must be satisfied by a microcontroller-based realization of the engine control application in terms of an AUTOSAR ECU system. The objective of the case study is to formally express these timing requirements based on precise signal path specifications and to evaluate their degree of fulfillment by means of monitoring experiments.</p>
+<p>In this chapter, due to the complexity and size of the engine control application, only a specific excerpt of the complete engine control application, the air system, is presented. A detailed description of the complete case study can be found in <span class="citation" data-cites="Frey2010">(<a href="references.html#ref-Frey2010" role="doc-biblioref">Frey 2010</a>)</span>.</p>
+</section>
+<section id="internal-combustion-engines-and-tasks-of-an-engine-control-application" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="internal-combustion-engines-and-tasks-of-an-engine-control-application"><span class="header-section-number">15.2</span> Internal Combustion Engines and Tasks of an Engine Control Application</h2>
+<p>In internal combustion engines, chemical energy provided in the form of liquid fuel is transformed into heat and mechanical energy by means of combustion. The combustion is termed internal as it takes place within a combustion chamber. The mechanical energy is produced at the crankshaft of the engine and then transferred via the drive-train to the wheels where it drives the vehicle. The basic working principle of a four-stroke gasoline engine as considered in the case study can be found in standard literature on internal combustion engines, e.g. <span class="citation" data-cites="HandbuchKraftfahrzeugtechnik2001">(<a href="references.html#ref-HandbuchKraftfahrzeugtechnik2001" role="doc-biblioref">Hans-Herrmann Braess (Hrsg.) and Ulrich Seiffert (Hrsg.) 2001</a>)</span> or <span class="citation" data-cites="OttomotorManagement2003">(<a href="references.html#ref-OttomotorManagement2003" role="doc-biblioref">Robert Bosch GmbH 2003</a>)</span>. A brief description of the relevant aspects can also be found in <span class="citation" data-cites="Frey2010">(<a href="references.html#ref-Frey2010" role="doc-biblioref">Frey 2010</a>)</span>.</p>
+<p><a href="appendix-autosar-timing-model.html#fig-overview-of-components-of-an-internal-combustion-engine-and-engine-control-application" class="quarto-xref">Figure&nbsp;<span>E.36</span></a> in Appendix <a href="./appendix-autosar-timing-model.html#appendix-amendments-case-study">AUTOSAR Timing Model</a> provides an overview on the mechanical, mechatronic and electronic components of the engine and the engine control application considered in the case study.</p>
+<p>The task of an engine control application for an internal combustion engine is to determine important parameters for the control of the combustion processes in the cylinders such that the chemical energy provided by the fuel is optimally transformed into mechanical energy that drives a vehicle. Important parameters for a combustion process are the injection time, i.e.&nbsp;the time the injector valve shall open to inject fuel in the intake manifold, and the ignition time, i.e.&nbsp;the point in time when a spark should be produced to ignite the air/fuel mixture in the cylinder. The amount of fuel to be injected for a single combustion process depends on the load of air that is available for the combustion process. It must be dimensioned in such a way that the stoichiometric ratio of the air/fuel mixture is maintained (= 1), meaning that the fuel is completely and efficiently burned. In the engine for which the engine control application was designed, the amount of fuel that is to be injected for a combustion process depends on the load of air that is available for the combustion process. The latter is determined by the airflow in the intake system. The airflow is governed by a throttle device whereby the throttle position is influenced by the driver via the accelerator pedal. Due to its physical dynamics, the throttle position must be also controlled, e.g.&nbsp;when the engine is idling in order to prevent it from stalling. In the excerpt of the case study presented in the thesis, the functionality of the air system which controls the position of the throttle based on the driver’s wish according to the accelerator pedal is considered as an example functionality towards that application-specific timing requirements can be formulated and for which the degree of fulfillment is to be evaluated.</p>
+<p><a href="#fig-schematic-overview-of-engine-control-application-with-relevant-input-and-output-signals" class="quarto-xref">Figure&nbsp;<span>15.1</span></a> depicts a schematic overview of the engine control application and the relevant input and output signals from the context it is embedded in (driver, vehicle including the engine, vehicle environment).</p>
+<div id="fig-schematic-overview-of-engine-control-application-with-relevant-input-and-output-signals" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-schematic-overview-of-engine-control-application-with-relevant-input-and-output-signals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/Functionality_Overview_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;15.1: Schematic overview of engine control application with relevant input and output signals"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/Functionality_Overview_BW.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-schematic-overview-of-engine-control-application-with-relevant-input-and-output-signals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: Schematic overview of engine control application with relevant input and output signals
+</figcaption>
+</figure>
+</div>
+<p>The relevant mechatronic components are thus the throttle sensors and actuator as well as the accelerator pedal sensors<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. The corresponding input and output signals are the AcceleratorPedalPositions and the ThrottleAngles acquired by the respective sensors and the DesiredThrottlePosition effectuated by the throttle actuator.</p>
+</section>
+<section id="overview-of-the-basic-functionalities" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="overview-of-the-basic-functionalities"><span class="header-section-number">15.3</span> Overview of the Basic Functionalities</h2>
+<p><a href="#fig-overview-of-the-internal-structure-and-basic-functionalities-of-the-engine-control-application" class="quarto-xref">Figure&nbsp;<span>15.2</span></a> shows an overview of the internal structure of the engine control application realizing its basic functionalities.</p>
+<div id="fig-overview-of-the-internal-structure-and-basic-functionalities-of-the-engine-control-application" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-the-internal-structure-and-basic-functionalities-of-the-engine-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_Functionalities_Overview_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;15.2: Overview of the internal structure of the engine control application and its basic functionalities"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_Functionalities_Overview_BW.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-the-internal-structure-and-basic-functionalities-of-the-engine-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: Overview of the internal structure of the engine control application and its basic functionalities
+</figcaption>
+</figure>
+</div>
+<p>The overall functionality of the engine control application is divided into four subsystems:</p>
+<p>Air system<br>
+The air system calculates the desired throttle position based on the current throttle position and the accelerator pedal position. This influences the air flow and subsequently the injected fuel mass and ignition timing for a combustion process.</p>
+<p>Fueling system<br>
+The fueling system calculates the fuel mass to be injected in the intake manifold for a combustion process in a cylinder. This is based on the current mass air flow sensed in the intake system.</p>
+<p>Ignition system<br>
+The ignition system calculates the ignition angle that determines the point in time when an ignition spark is produced to ignite the air/fuel mixture in the combustion chamber. This is based on the mass air flow and the current engine speed.</p>
+<p>Injection time and ignition time actuation system<br>
+The injection time and ignition time actuation system delivers the latest values of the two parameters upon a cylinder specific request. The calculation of the two parameters is decoupled from the actuation as the parameters are pre-calculated for all cylinders (sequential injection). This allows a fast response to a cylinder-specific request.</p>
+<p>In the case study engine control application, specific functionalities that were traditionally realized as purely mechanical systems are realized as mechatronical systems, i.e., as mechanical system additionally comprising electronics and software. The legislative demands of the E-Gas concept<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> <span class="citation" data-cites="EGAS">(<a href="references.html#ref-EGAS" role="doc-biblioref">Arbeitskreis E-Gas 2003</a>)</span> require the introduction of certain redundancy concepts due to safety considerations when mechanical components are replaced by electronics-based solutions. Such concepts include to redundantly acquire input signals by means of multiple sensors and to compute a voted signal for further processing from the redundantly acquired sensor values. In <a href="#fig-overview-of-the-internal-structure-and-basic-functionalities-of-the-engine-control-application" class="quarto-xref">Figure&nbsp;<span>15.2</span></a>, the input signals for the accelerator pedal position and the throttle position are thus duplicated.</p>
+</section>
+<section id="air-system" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="air-system"><span class="header-section-number">15.4</span> Air System</h2>
+<section id="sec-case-study-structure" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="sec-case-study-structure"><span class="header-section-number">15.4.1</span> Structure</h3>
+<p>As shown in <a href="#fig-overview-of-the-air-system" class="quarto-xref">Figure&nbsp;<span>15.3</span></a>, the air system is subdivided into several elementary functions that</p>
+<ul>
+<li><p>capture input signals from the accelerator pedal and throttle sensors (functions AcceleratorPedalSensor and ThrottleSensor),</p></li>
+<li><p>analyze redundantly captured input values from the sensors and compute a merged input signal (functions AcceleratorPedalVoter and ThrottleSensor)</p></li>
+<li><p>analyze the merged accelerator pedal position input signal and compute a desired throttle position set-point signal (function PedalFeel)</p></li>
+<li><p>compute a control signal for the adjustment of the current throttle position based on the desired throttle position (function ThrottleController)</p></li>
+<li><p>bring the computed desired throttle position into effect (function ThrottleActuator)</p></li>
+</ul>
+<div id="fig-overview-of-the-air-system" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-the-air-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;15.3: Overview on the internal structure of the air system"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_BW.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-the-air-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: Overview on the internal structure of the air system
+</figcaption>
+</figure>
+</div>
+<p>The mechanic part of the throttle device installed in the intake system of the engine is a dynamic system that needs to be controlled. Together with the throttle installed in the engine, the air system thus forms a closed-loop control application.</p>
+</section>
+<section id="signal-paths" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="signal-paths"><span class="header-section-number">15.4.2</span> Signal Paths</h3>
+<p>The air system contains several signal paths between its input signals and output signals. In principle, two conceptual signal paths can be identified:</p>
+<ul>
+<li><p>The first conceptual signal path is from the input signal AcceleratorPedalPosition to the output signal DesiredThrottlePosition. This signal path describes the chain of cause-and-effect on how a change of the accelerator pedal position, i.e.&nbsp;the setpoint determined by the driver, influences the new throttle position.</p></li>
+<li><p>The second conceptual signal path is from the input signal ThrottleSensor to the output signal DesiredThrottlePosition. This signal path describes the chain of cause-and-effect that corresponds to the feedback path of the throttle control application.</p></li>
+</ul>
+<p>Due to the required redundancy concepts, the accelerator pedal position and the current throttle position are sensed by duplicate sensors and delivered as separate input signals. There are thus four concrete signal paths where each two signal paths correspond to one conceptual signal path.</p>
+<p>The focus of the excerpt of the case study presented in the thesis is on the signal paths from the two throttle sensors to the throttle actuator. These correspond to the feedback path of the throttle control application and can best be associated with application-specific timing requirements.</p>
+</section>
+<section id="timing-requirements" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="timing-requirements"><span class="header-section-number">15.4.3</span> Timing Requirements</h3>
+<p>Each of the identified signal paths of the air system is associated with three different timing requirements. These originate from the analysis of the dynamic behavior of the throttle device such that a control application can be built that adequately influences its behavior. Note that in the thesis we only focus on the feedback path of the throttle control application, i.e.&nbsp;the signal path from the input signal delivered by the throttle sensor to the output signal of the throttle actuator, and its associated timing requirements. The timing requirements can be formulated as follows:</p>
+<ol type="1">
+<li><p>The first timing requirement is a timing requirement on the latency of the signal transformation along the feedback path of the throttle control application. A minimization of the path delay is required such that it can be considered as being negligible. This means that the feedback path delay should ideally be 0&nbsp;ms whereby a deviation of 1&nbsp;ms is acceptable. This translates to the requirement that the effective path delays must be less than or equal to 1&nbsp;ms. Formally, this is expressed by $$</p>
+<span class="math display">\[\begin{aligned}
+        \tau_{ThrottlePosition1~\rightarrow~DesiredThrottlePosition}~\leq~1~\mathrm{ms} \\
+        \tau_{ThrottlePosition2~\rightarrow~DesiredThrottlePosition}~\leq~1~\mathrm{ms}
+
+\end{aligned}\]</span>
+<p>$$</p></li>
+<li><p>The second and third timing requirement are timing requirements on the latency between consecutive effective sampling and actuation actions. The throttle control application requires the maintenance of a nominal effective sampling interval of 10&nbsp;ms. A deviation of 1&nbsp;ms is acceptable (acceptable effective sampling jitter). The same also holds for the effective actuation interval (acceptable effective actuation jitter). These timing requirements are expressed by $$</p>
+<span class="math display">\[\begin{aligned}
+        h^{sampling}_{ThrottlePosition1~\rightarrow~DesiredThrottlePosition}~=~10~\mathrm{ms}~\pm~1~\mathrm{ms} \\
+        h^{sampling}_{ThrottlePosition2~\rightarrow~DesiredThrottlePosition}~=~10~\mathrm{ms}~\pm~1~\mathrm{ms}
+
+\end{aligned}\]</span>
+<p><span class="math display">\[
+for the effective sampling intervals, and
+\]</span></p>
+<span class="math display">\[\begin{aligned}
+        h^{actuation}_{ThrottlePosition1~\rightarrow~DesiredThrottlePosition}~=~10~\mathrm{ms}~\pm~1~\mathrm{ms} \\
+        h^{actuation}_{ThrottlePosition2~\rightarrow~DesiredThrottlePosition}~=~10~\mathrm{ms}~\pm~1~\mathrm{ms}
+
+\end{aligned}\]</span>
+<p>$$ for the effective actuation intervals.</p></li>
+</ol>
+<p><a href="#fig-signal-path-from-input-signal-throttleposition1-to-output-signal-desiredthrottleposition-and-associated-timing-requirements" class="quarto-xref">Figure&nbsp;<span>15.14</span></a> and <a href="#fig-signal-path-from-input-signal-throttleposition2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements" class="quarto-xref">Figure&nbsp;<span>15.15</span></a> show the signal paths from the input signals ThrottlePosition1 and ThrottlePosition2, respectively, to the output signal DesiredThrottlePosition and the associated timing requirements.</p>
+<div id="fig-signal-paths-from-input-signals-throttleposition1-2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-paths-from-input-signals-throttleposition1-2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition1_DesiredThrottlePosition_TReq_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Signal paths from input signals ThrottlePosition1/2 to output signal DesiredThrottlePosition and associated timing requirements"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition1_DesiredThrottlePosition_TReq_BW.png" class="img-fluid figure-img"></a></p>
+<figcaption>Signal paths from input signals ThrottlePosition1/2 to output signal DesiredThrottlePosition and associated timing requirements</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition2_DesiredThrottlePosition_TReq_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Signal paths from input signals ThrottlePosition1/2 to output signal DesiredThrottlePosition and associated timing requirements"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition2_DesiredThrottlePosition_TReq_BW.png" class="img-fluid figure-img"></a></p>
+<figcaption>Signal paths from input signals ThrottlePosition1/2 to output signal DesiredThrottlePosition and associated timing requirements</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-paths-from-input-signals-throttleposition1-2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.4: Signal paths from input signals ThrottlePosition1/2 to output signal DesiredThrottlePosition and associated timing requirements
+</figcaption>
+</figure>
+</div>
+<p>Due to the employed redundancy concept, timing requirements on the synchronization of related input signals also need to be formulated.</p>
+<p>The throttle position is provided as two signals from the two redundant throttle sensors. The conversion of the voltage values delivered by the sensors to a percentage value and the determination of a voted throttle position signal is performed by a single function (function ThrottleSensor). In order to produce such a voted signal, the two input signals must be synchronized within an interval of 1&nbsp;ms with respect to the voted signal. This is expressed by <span class="math display">\[
+\begin{aligned}
+  d_{ThrottlePosition1~\rightarrow~ThrottlePosition}~\leq~1~\mathrm{ms} \\
+  d_{ThrottlePosition2~\rightarrow~ThrottlePosition}~\leq~1~\mathrm{ms}
+\end{aligned}
+\]</span></p>
+<p><a href="#fig-signal-path-segments-from-throttleposition1-and-throttleposition2-to-throttleposition-and-associated-timing-requirements" class="quarto-xref">Figure&nbsp;<span>15.5</span></a> depicts the relevant segments of the signal paths from input signals ThrottlePosition1 and ThrottlePosition2 to the common intermediate signal ThrottlePosition where both signal paths join. The timing requirement that is associated with these is also shown.</p>
+<div id="fig-signal-path-segments-from-throttleposition1-and-throttleposition2-to-throttleposition-and-associated-timing-requirements" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-path-segments-from-throttleposition1-and-throttleposition2-to-throttleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePositions_VotedThrottlePosition_TReq_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;15.5: Signal paths segments from ThrottlePosition1 and ThrottlePosition2 to ThrottlePosition and associated timing requirements"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePositions_VotedThrottlePosition_TReq_BW.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-path-segments-from-throttleposition1-and-throttleposition2-to-throttleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.5: Signal paths segments from ThrottlePosition1 and ThrottlePosition2 to ThrottlePosition and associated timing requirements
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="autosar-system" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="autosar-system"><span class="header-section-number">15.5</span> AUTOSAR System</h2>
+<p>The legacy software of the engine control application stemming from the DemoCar project has been re-engineered into an AUTOSAR-compliant ECU system and realized on a hardware platform with an Infineon TriCore1796 microcontroller (<span class="citation" data-cites="Munzinger2007">(<a href="references.html#ref-Munzinger2007" role="doc-biblioref">Munzinger 2007</a>)</span>, <span class="citation" data-cites="FreyFreund2007">(<a href="references.html#ref-FreyFreund2007" role="doc-biblioref">Frey and Freund 2007</a>)</span>, <span class="citation" data-cites="FreyFreund2008a">(<a href="references.html#ref-FreyFreund2008a" role="doc-biblioref">Frey and Freund 2008</a>)</span>, <span class="citation" data-cites="FreyEtAl2008">(<a href="references.html#ref-FreyEtAl2008" role="doc-biblioref">Frey et al. 2008</a>)</span>). For the individual functions that constitute the engine control application, software components have been developed which have then been integrated into a complete AUTOSAR software architecture. Several design decisions have been taken come to an efficient AUTOSAR software architecture:</p>
+<ul>
+<li><p>Each function is realized by a single AtomicSoftwareComponent that contains a single RunnableEntity in its InternalBehavior. When being triggered by an RTEEvent, the RunnableEntity first reads the values of the DataElementPrototypees in the RPorts, performs a data transformation of this input data into output data, and writes the output data on the DataElementPrototypes in the PPorts.</p></li>
+<li><p>Implicit Sender/Receiver communication is employed by those software components that realize the air system, the fueling system and the ignition timing system.</p></li>
+<li><p>No Client/Server communication is employed as the engine control application dies not contain timing critical parts that require service-oriented communication.</p></li>
+<li><p>The AtomicSoftwareComponentTypes that realize the individual functions are all instantiated only once in the logical software architecture of the AUTOSAR system.</p></li>
+</ul>
+<p><a href="#fig-overview-of-the-autosar-system-for-the-engine-control-application" class="quarto-xref">Figure&nbsp;<span>15.6</span></a> shows an overview of the AUTOSAR system realizing the engine control application. Note that only those software components are shown that constitute the basic functionalities of the engine control application, i.e.&nbsp;the air system, the fueling system, the ignition timing system, and the injection time and ignition time actuation system. In the following, only the relevant excerpt for the air system is further discussed and described.</p>
+</section>
+<section id="specification-of-timing-requirements-based-on-formal-path-specifications" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="specification-of-timing-requirements-based-on-formal-path-specifications"><span class="header-section-number">15.6</span> Specification of Timing Requirements based on Formal Path Specifications</h2>
+<p>To adequately express the application-specific timing requirements of the throttle control application, the respective signal paths are modeled by means of hierarchical event chains that denote logical PathSpecifications. For this, the reading and writing actions performed by the RunnableEntities are marked with suitable RTEAPIActions for implicit Sender/Receiver communication which are then first aggregated to atomic event chains and then to composite event chains. <a href="#fig-specification-of-timing-requirements-on-the-effective-feedback-path-delay-sampling-and-actuation-rates-based-on-a-formal-path-specification-of-the-feedback-path" class="quarto-xref">Figure&nbsp;<span>15.7</span></a> shows the relevant excerpt of the air system for AUTOSAR system of the engine control application. The feedback path from the sensor input signal ThrottleSensor1Voltage to the actuator output signal DesiredThrottlePosition is described by a logical PathSpecification which in turn is associated with the timing requirements on the effective feedback path delay, sampling and actuation rates. Note that the second feedback path, i.e.&nbsp;from the sensor input signal ThrottleSensor2Voltage to the actuator output signal DesiredThrottlePosition, is in principle described analogously and is associated with the same timing requirements.</p>
+<dl>
+<dt>In order to express the timing requirements on synchronized sensor data acquisition, the relevant RTEAPIActions that are part of the two logical PathSpecifications need to be considered in relation to each other. These are the read actions performed by the RunnableEntity of the ThrottleSensorSWC. The common JoinPoint with respect to which the synchronization is being measured is the write action performed by the same RunnableEntity. <a href="#fig-specification-of-input-synchronization-timing-requirement-for-synchronized-throttle-sensor-data-acquisition" class="quarto-xref">Figure&nbsp;<span>15.8</span></a> shows the two logical PathSpecifications and the InputSynchronizationRequirement that is expressed based on them.</dt>
+<dd>
+
+</dd>
+</dl>
+<div id="fig-overview-of-the-autosar-system-for-the-engine-control-application" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-the-autosar-system-for-the-engine-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities/EngineControlApplication_AirSystem_SignalPath_AcceleratorPedalPosition2_DesiredThrottlePosition_TReq.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Overview of the AUTOSAR system for the engine control application"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities/EngineControlApplication_AirSystem_SignalPath_AcceleratorPedalPosition2_DesiredThrottlePosition_TReq.png" class="img-fluid figure-img"></a></p>
+<figcaption>Overview of the AUTOSAR system for the engine control application</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-the-autosar-system-for-the-engine-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.6: Overview of the AUTOSAR system for the engine control application
+</figcaption>
+</figure>
+</div>
+<dl>
+<dt>~</dt>
+<dd>
+
+</dd>
+</dl>
+<div id="fig-specification-of-timing-requirements-on-the-effective-feedback-path-delay-sampling-and-actuation-rates-based-on-a-formal-path-specification-of-the-feedback-path" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-specification-of-timing-requirements-on-the-effective-feedback-path-delay-sampling-and-actuation-rates-based-on-a-formal-path-specification-of-the-feedback-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities/EngineControlApplication_AirSystem_SignalPath_AcceleratorPedalPosition2_DesiredThrottlePosition_TReq.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Specification of timing requirements on the effective feedback path delay, sampling and actuation rates based on a formal path specification of the feedback path"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities/EngineControlApplication_AirSystem_SignalPath_AcceleratorPedalPosition2_DesiredThrottlePosition_TReq.png" class="img-fluid figure-img"></a></p>
+<figcaption>Specification of timing requirements on the effective feedback path delay, sampling and actuation rates based on a formal path specification of the feedback path</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-specification-of-timing-requirements-on-the-effective-feedback-path-delay-sampling-and-actuation-rates-based-on-a-formal-path-specification-of-the-feedback-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.7: Specification of timing requirements on the effective feedback path delay, sampling and actuation rates based on a formal path specification of the feedback path
+</figcaption>
+</figure>
+</div>
+<dl>
+<dt>~</dt>
+<dd>
+
+</dd>
+</dl>
+<div id="fig-specification-of-input-synchronization-timing-requirement-for-synchronized-throttle-sensor-data-acquisition" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-specification-of-input-synchronization-timing-requirement-for-synchronized-throttle-sensor-data-acquisition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities/EngineControlApplication_AirSystem_SignalPath_AcceleratorPedalPosition2_DesiredThrottlePosition_TReq.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Specification of input synchronization timing requirement for synchronized throttle sensor data acquisition"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities/EngineControlApplication_AirSystem_SignalPath_AcceleratorPedalPosition2_DesiredThrottlePosition_TReq.png" class="img-fluid figure-img"></a></p>
+<figcaption>Specification of input synchronization timing requirement for synchronized throttle sensor data acquisition</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-specification-of-input-synchronization-timing-requirement-for-synchronized-throttle-sensor-data-acquisition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.8: Specification of input synchronization timing requirement for synchronized throttle sensor data acquisition
+</figcaption>
+</figure>
+</div>
+<p>~</p>
+</section>
+<section id="derivation-of-a-monitoring-instrumentation" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="derivation-of-a-monitoring-instrumentation"><span class="header-section-number">15.7</span> Derivation of a Monitoring Instrumentation</h2>
+<p>From the logical PathSpecifications and the information from the system configuration and ECU configuration an instrumentation for monitoring experiments has been obtained.</p>
+<p>As a first step, for each logical PathSpecification, the ordered set of RTEAPIActions is derived through the application of the flattening algorithm introduced in chapter <a href="./instrumentation.html#sec-instrumentation-flat-rte-api-actions">AUTOSAR Instrumentation</a>. This corresponds to the flat logical PathSpecifications from which the flat concrete PathSpecifications are derived by taking the design decisions of the System Mapping and the ECU configuration into account. <a href="#fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-logical-pathspecification" class="quarto-xref">Figure&nbsp;<span>15.16</span></a> shows the flat logical PathSpecification for the feedback path of the throttle control application. The concrete flat PathSpecification is shown in <a href="#fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-concrete-pathspecification" class="quarto-xref">Figure&nbsp;<span>15.17</span></a>.</p>
+<div id="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatConcretePathSpecification1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Flat logical and concrete PathSpecifications for the feedback path of the throttle control application"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatConcretePathSpecification1.png" class="img-fluid figure-img"></a></p>
+<figcaption>Flat logical and concrete PathSpecifications for the feedback path of the throttle control application</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatLogicalPathSpecification1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Flat logical and concrete PathSpecifications for the feedback path of the throttle control application"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatLogicalPathSpecification1.png" class="img-fluid figure-img"></a></p>
+<figcaption>Flat logical and concrete PathSpecifications for the feedback path of the throttle control application</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.9: Flat logical and concrete PathSpecifications for the feedback path of the throttle control application
+</figcaption>
+</figure>
+</div>
+<p>From the concrete flat PathSpecifications, an instrumentation for monitoring experiments has then been derived by implementing the corresponding Virtual Function Bus Trace hook functions with event logging functions provided by the RTA-TRACE tool. The source code constituting the monitoring instrumentation has been integrated into the extended ECU software build process in order to obtain a binary that can be used in monitoring experiments.</p>
+</section>
+<section id="evaluation-of-the-timing-requirements" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="evaluation-of-the-timing-requirements"><span class="header-section-number">15.8</span> Evaluation of the Timing Requirements</h2>
+<p>For the determination of timing properties, a monitoring experiment has been conducted where an event trace has been recorded with the help of the instrumentation. During the monitoring experiment, the engine control application was operated at a fixed engine speed of 2000 revolutions per minute (rpm). Through the fixed engine speed, dynamic effects from operating the engine at different speeds could be excluded as potential sources for variations of timing properties. Even trace data was recorded for a period of 800ms due to a limitation of the monitoring tool (RTA-TRACE). Based on the event trace data and the concrete flat PathSpecifications derived from the logical PathSpecifications, the effective PathInstances have been determined with the help of the path analysis algorithms. Based on these, the timing properties could be determined. These are visualized by means of Timing Oscilloscope Diagrams such that the degree of fulfillment of the timing properties could be evaluated.</p>
+<section id="path-delays" class="level3" data-number="15.8.1">
+<h3 data-number="15.8.1" class="anchored" data-anchor-id="path-delays"><span class="header-section-number">15.8.1</span> Path Delays</h3>
+<p><a href="#fig-timing-oscilloscope-diagrams-for-pathdelays-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition" class="quarto-xref">Figure&nbsp;<span>15.10</span></a> depicts the Timing Oscilloscope Diagrams for the PathDelays of the two feedback paths of the throttle control application, i.e.&nbsp;the signal paths from the input signals ThrottlePosition1 and ThrottlePosition2, respectively, to the output signal DesiredThrottlePosition.</p>
+<div id="fig-timing-oscilloscope-diagrams-for-pathdelays-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timing-oscilloscope-diagrams-for-pathdelays-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor1VoltageToDesiredThrottlePos_EC/Figures/PathDelays.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Timing Oscilloscope Diagrams for PathDelays"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor1VoltageToDesiredThrottlePos_EC/Figures/PathDelays.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for PathDelays</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor2VoltageToDesiredThrottlePos_EC/Figures/PathDelays.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Timing Oscilloscope Diagrams for PathDelays"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor2VoltageToDesiredThrottlePos_EC/Figures/PathDelays.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for PathDelays</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timing-oscilloscope-diagrams-for-pathdelays-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.10: Timing Oscilloscope Diagrams for PathDelays
+</figcaption>
+</figure>
+</div>
+<p>The PathDelays are relatively constant and only marginally vary. The rise of the PathDelays at the beginning is a consequence of the system startup of the AUTOSAR ECU system, more precisely the startup of the real-time operating system and the initialization of the application software. However, the PathDelayRequirement of the throttle control application is not satisfied as the size of the effective PathDelays for the feedback path of approximately 5&nbsp;ms is too large compared to the demanded size for the effective PathDelays of being smaller than 1&nbsp;ms. The rationale for this lies in the fact that input signals are provided over a CAN bus to the AUTOSAR ECU system realizing the engine control application. This, however, was required to perform in-the-loop monitoring experiments with a simulate plant for the driver, vehicle and environment as not real engine or vehicle could be used.</p>
+<p>There are two alternative solutions for this problem:</p>
+<ul>
+<li><p>Instead of employing an asynchronous communication over a CAN network, a time-deterministic synchronous vehicle bus technology such as time-triggered CAN or Flexray could be employed. Through this, input signals would be provided at predefined points in time.</p></li>
+<li><p>As the feedback path delay is constant, it is possible to include the delay as a parameter in the design of the throttle control application such that it can adequately account for this through by compensating it. This means that the timing requirements need to be adapted, consequently demanding a nominal feedback path delay of approximately 5&nbsp;ms and a certain tolerance bound.</p></li>
+</ul>
+</section>
+<section id="input-interval-delays" class="level3" data-number="15.8.2">
+<h3 data-number="15.8.2" class="anchored" data-anchor-id="input-interval-delays"><span class="header-section-number">15.8.2</span> Input Interval Delays</h3>
+<p>The Timing Oscilloscope Diagrams with the InputIntervalDelays for the signal paths from ThrottlePosition1 and ThrottlePosition2 to DesiredThrottlePosition are shown in <a href="#fig-timing-oscilloscope-diagrams-for-inputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition" class="quarto-xref">Figure&nbsp;<span>15.11</span></a>.</p>
+<div id="fig-timing-oscilloscope-diagrams-for-inputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timing-oscilloscope-diagrams-for-inputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor1VoltageToDesiredThrottlePos_EC/Figures/InputIntervalDelays.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Timing Oscilloscope Diagrams for InputIntervalDelays"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor1VoltageToDesiredThrottlePos_EC/Figures/InputIntervalDelays.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for InputIntervalDelays</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor2VoltageToDesiredThrottlePos_EC/Figures/InputIntervalDelays.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Timing Oscilloscope Diagrams for InputIntervalDelays"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor2VoltageToDesiredThrottlePos_EC/Figures/InputIntervalDelays.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for InputIntervalDelays</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timing-oscilloscope-diagrams-for-inputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.11: Timing Oscilloscope Diagrams for InputIntervalDelays
+</figcaption>
+</figure>
+</div>
+<p>The InputIntervalDelays correspond to the effective sampling rates h_{sampling} by which input data is acquired from the two throttle sensors. As the sampling rates are almost constant and in almost all cases stay within the demanded tolerance bound, the InputIntervalDelayRequirements are satisfied. The temporary violation at the beginning is a result of the system startup behavior.</p>
+</section>
+<section id="output-interval-delays" class="level3" data-number="15.8.3">
+<h3 data-number="15.8.3" class="anchored" data-anchor-id="output-interval-delays"><span class="header-section-number">15.8.3</span> Output Interval Delays</h3>
+<p>Similar to the previously shown InputIntervalDelays, <a href="#fig-timing-oscilloscope-diagrams-for-outputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition" class="quarto-xref">Figure&nbsp;<span>15.12</span></a> depicts the Timing Oscilloscope Diagrams with the OutputIntervalDelays for the signal paths from ThrottlePosition1 and ThrottlePosition2 to DesiredThrottlePosition.</p>
+<div id="fig-timing-oscilloscope-diagrams-for-outputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timing-oscilloscope-diagrams-for-outputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor1VoltageToDesiredThrottlePos_EC/Figures/OutputIntervalDelays.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Timing Oscilloscope Diagrams for OutputIntervalDelays"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor1VoltageToDesiredThrottlePos_EC/Figures/OutputIntervalDelays.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for OutputIntervalDelays</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor2VoltageToDesiredThrottlePos_EC/Figures/OutputIntervalDelays.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Timing Oscilloscope Diagrams for OutputIntervalDelays"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensor2VoltageToDesiredThrottlePos_EC/Figures/OutputIntervalDelays.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for OutputIntervalDelays</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timing-oscilloscope-diagrams-for-outputintervaldelays-for-the-signal-paths-from-throttleposition1-and-throttleposition2-to-desiredthrottleposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.12: Timing Oscilloscope Diagrams for OutputIntervalDelays
+</figcaption>
+</figure>
+</div>
+<p>The OutputIntervalDelays correspond to the effective actuation rate h_{actiation} by which output data is effectuated by the throttle actuator. Similar to the sampling rates, the actuation rate is also almost constant and stays within the demanded tolerance bound. The OutputIntervalDelayRequirement is thus satisfied.</p>
+</section>
+<section id="input-synchronization-intervals" class="level3" data-number="15.8.4">
+<h3 data-number="15.8.4" class="anchored" data-anchor-id="input-synchronization-intervals"><span class="header-section-number">15.8.4</span> Input Synchronization Intervals</h3>
+<p>The Timing Oscilloscope Diagram for the InputSynchronizationIntervals that represent the effective synchronization between the two sensor data acquisition actions performed by the ThrottleSensorRE are shown in figure <a href="#fig-timing-oscilloscope-diagrams-for-inputsynchronizationintervals" class="quarto-xref">Figure&nbsp;<span>15.13</span></a>.</p>
+<div id="fig-timing-oscilloscope-diagrams-for-inputsynchronizationintervals" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-timing-oscilloscope-diagrams-for-inputsynchronizationintervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensorsVoltagesToDesiredThrottlePos_IS1/Figures/InputSynchronizationIntervals.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Timing Oscilloscope Diagrams for InputSynchronizationIntervals"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensorsVoltagesToDesiredThrottlePos_IS1/Figures/InputSynchronizationIntervals.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for InputSynchronizationIntervals</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensorsVoltagesToDesiredThrottlePos_IS2/Figures/InputSynchronizationIntervals.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Timing Oscilloscope Diagrams for InputSynchronizationIntervals"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/MonitoringResults/ThrottleSensorsVoltagesToDesiredThrottlePos_IS2/Figures/InputSynchronizationIntervals.png" class="img-fluid figure-img"></a></p>
+<figcaption>Timing Oscilloscope Diagrams for InputSynchronizationIntervals</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-timing-oscilloscope-diagrams-for-inputsynchronizationintervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.13: Timing Oscilloscope Diagrams for InputSynchronizationIntervals
+</figcaption>
+</figure>
+</div>
+<p>The two sensor data acquisition actions (in the form of the two read actions performed by the RunnableEntity of the ThrottleSensorSWC) are quite exactly synchronized. This can be concluded as the two lines for the InputIntervalDelays closely follow each other. However, the size of the IntervalDelays is too large. The rationale for this is the same as for the too large effective PathDelays for the feedback path. I.e., the asynchronous reception of input signals via the CAN network.</p>
+</section>
+</section>
+<section id="summary-and-conclusion" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="summary-and-conclusion"><span class="header-section-number">15.9</span> Summary and Conclusion</h2>
+<p>The results of the monitoring experiment have shown that not all timing requirements are satisfied. Most of the timing properties vary in an irregular pattern. This can be seen in the respective Timing Oscilloscope Diagrams. The reason for the violation of the timing requirements lies in the hardware-in-the-loop (HiL) setup that was designed for the monitoring experiment, more precisely, the source for the timing problems lies in the realization of the CAN bus interface over which input and output signals are exchanged with the simulated engine environment. The reason is that the system signals in the CAN frames are sent asynchronously over the CAN bus by the real-time simulation hardware on which the environment model is executed. The effect is that some system signals arrive earlier than others at the engine control application such that input signals are read at different times. However, through the monitoring experiment and the analysis of the signal paths, these timing problems could be identified. A future improved realization of the engine control application in terms of an AUTOSAR system could employ a time-deterministic network protocol such as the Flexray protocol. Through this, the timing problems of the current setup could be avoided. Another solution would be to account for the non-zero, constant feedback path delay during the control application development.</p>
+<!-- Explicit placeholders for source references without permitted raster/code assets. -->
+<div id="fig-signal-path-from-input-signal-throttleposition1-to-output-signal-desiredthrottleposition-and-associated-timing-requirements" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-path-from-input-signal-throttleposition1-to-output-signal-desiredthrottleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition1_DesiredThrottlePosition_TReq_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="signal path from input signal throttleposition1 to output signal desiredthrottleposition and associated timing requirements"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition1_DesiredThrottlePosition_TReq_BW.png" class="img-fluid figure-img"></a></p>
+<figcaption>signal path from input signal throttleposition1 to output signal desiredthrottleposition and associated timing requirements</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition2_DesiredThrottlePosition_TReq_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="signal path from input signal throttleposition1 to output signal desiredthrottleposition and associated timing requirements"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition2_DesiredThrottlePosition_TReq_BW.png" class="img-fluid figure-img"></a></p>
+<figcaption>signal path from input signal throttleposition1 to output signal desiredthrottleposition and associated timing requirements</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-path-from-input-signal-throttleposition1-to-output-signal-desiredthrottleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.14: signal path from input signal throttleposition1 to output signal desiredthrottleposition and associated timing requirements
+</figcaption>
+</figure>
+</div>
+<div id="fig-signal-path-from-input-signal-throttleposition2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signal-path-from-input-signal-throttleposition2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition2_DesiredThrottlePosition_TReq_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="signal path from input signal throttleposition2 to output signal desiredthrottleposition and associated timing requirements"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/Functionalities_BW/EngineControlApplication_AirSystem_SignalPath_ThrottlePosition2_DesiredThrottlePosition_TReq_BW.png" class="img-fluid figure-img"></a></p>
+<figcaption>signal path from input signal throttleposition2 to output signal desiredthrottleposition and associated timing requirements</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signal-path-from-input-signal-throttleposition2-to-output-signal-desiredthrottleposition-and-associated-timing-requirements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.15: signal path from input signal throttleposition2 to output signal desiredthrottleposition and associated timing requirements
+</figcaption>
+</figure>
+</div>
+<div id="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-logical-pathspecification" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-logical-pathspecification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatConcretePathSpecification1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="flat logical and concrete pathspecifications for the feedback path of the throttle control application flat logical pathspecification"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatConcretePathSpecification1.png" class="img-fluid figure-img"></a></p>
+<figcaption>flat logical and concrete pathspecifications for the feedback path of the throttle control application flat logical pathspecification</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatLogicalPathSpecification1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="flat logical and concrete pathspecifications for the feedback path of the throttle control application flat logical pathspecification"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatLogicalPathSpecification1.png" class="img-fluid figure-img"></a></p>
+<figcaption>flat logical and concrete pathspecifications for the feedback path of the throttle control application flat logical pathspecification</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-logical-pathspecification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.16: flat logical and concrete pathspecifications for the feedback path of the throttle control application flat logical pathspecification
+</figcaption>
+</figure>
+</div>
+<div id="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-concrete-pathspecification" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-concrete-pathspecification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatConcretePathSpecification1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25" title="flat logical and concrete pathspecifications for the feedback path of the throttle control application flat concrete pathspecification"><img src="assets/chapters/case-study/CaseStudyEngineManagementSystemReport/AUTOSARSystemForEngineControlApplication/AUTOSARSystemForEngineControlApplication1_FlatConcretePathSpecification1.png" class="img-fluid figure-img"></a></p>
+<figcaption>flat logical and concrete pathspecifications for the feedback path of the throttle control application flat concrete pathspecification</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flat-logical-and-concrete-pathspecifications-for-the-feedback-path-of-the-throttle-control-application-flat-concrete-pathspecification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.17: flat logical and concrete pathspecifications for the feedback path of the throttle control application flat concrete pathspecification
+</figcaption>
+</figure>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-EGAS" class="csl-entry" role="listitem">
+Arbeitskreis E-Gas. 2003. <em><span class="nocase">Standardisiertes Überwachungskonzept für Motorsteuerungen von Otto- und Dieselmotoren, Version 2.0</span></em>.
+</div>
+<div id="ref-Democar1999b" class="csl-entry" role="listitem">
+ETAS GmbH. 1999. <span>“<span class="nocase">Toolkette im Einsatz</span>.”</span> <em>ETAS RealTimes Magazine</em> 1: 6–9.
+</div>
+<div id="ref-Frey2010" class="csl-entry" role="listitem">
+Frey, Patrick. 2010. <em><span>Case Study: Engine Control Application</span></em>. <span>Institute of Software Engineering and Compiler Construction, Ulm University</span>.
+</div>
+<div id="ref-FreyEtAl2008" class="csl-entry" role="listitem">
+Frey, Patrick, Philippe Cuenot, Henrik Lönn, Rolf Johansson, and Martin Törngren. 2008. <span>“<span>Engineering Support For Automotive Embedded Systems - Beyond AUTOSAR</span>.”</span> <em><span class="nocase">Proceedings of the FISITA 2008 World Automotive Conference.</span></em>
+</div>
+<div id="ref-FreyFreund2007" class="csl-entry" role="listitem">
+Frey, Patrick, and Ulrich Freund. 2007. <span>“<span class="nocase">AUTOSAR compliant reengineering of an Engine Management System</span>.”</span> <em><span class="nocase">Proceedings of the 4th Workshop on Object-Oriented Modeling of Embedded Real-Time Systems (OMER4)</span></em>.
+</div>
+<div id="ref-FreyFreund2008a" class="csl-entry" role="listitem">
+Frey, Patrick, and Ulrich Freund. 2008. <span>“<span class="nocase">Model-Based AUTOSAR Integration of an Engine Management System</span>.”</span> <em><span class="nocase">Proceedings of the 8th Stuttgart International Symposium “Automotive and Engine Technology"</span></em>.
+</div>
+<div id="ref-Democar1999" class="csl-entry" role="listitem">
+Gebhardt, Markus, G. Stier, Andy Beaumont, and A. Noble. 1999. <span>“<span class="nocase">Automation of Ecu Software Development: From Concept to Production Level Code</span>.”</span> <em>SAE Technical Papers</em>.
+</div>
+<div id="ref-HandbuchKraftfahrzeugtechnik2001" class="csl-entry" role="listitem">
+Hans-Herrmann Braess (Hrsg.) and Ulrich Seiffert (Hrsg.). 2001. <em><span>Handbuch Kraftfahrzeugtechnik</span></em>. Vol. 2. Vieweg Verlag.
+</div>
+<div id="ref-Munzinger2007" class="csl-entry" role="listitem">
+Munzinger, Daniel. 2007. <span>“<span class="nocase">AUTOSAR Softwareintegration einer Motorsteuerung</span>.”</span> Diplomarbeit, <span>Hochschule der Medien, Stuttgart</span>.
+</div>
+<div id="ref-OttomotorManagement2003" class="csl-entry" role="listitem">
+Robert Bosch GmbH. 2003. <em><span class="nocase">Ottomotor-Management - Systeme und Komponenten</span></em>. Vol. 2. Vieweg Verlag.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Note that the throttle and accelerator pedal sensors are duplicated due to safety considerations.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The E-Gas concept is an automotive-specific regulation that is compulsory for the electronic connection of the accelerator pedal to the throttle.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./event-trace-analysis.html" class="pagination-link" aria-label="Event Trace Analysis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./summary.html" class="pagination-link" aria-label="Summary and Outlook">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

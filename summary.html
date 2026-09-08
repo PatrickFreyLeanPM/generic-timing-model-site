@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Summary and Outlook – A Timing Model for Real-Time Control-Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./case-study.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ed7344add5f1663e434276306a2aa159.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./summary.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Timing Model for Real-Time Control-Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Abstract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kurzfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kurzfassung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Acknowledgments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivation-and-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./related-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./control-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autosar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./thesis-contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./event-trace-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-meta-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">AUTOSAR Meta-Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-graphical-notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">AUTOSAR Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-rte-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">AUTOSAR RTE API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-vfb-tracing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">AUTOSAR VFB Tracing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-timing-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">AUTOSAR Timing Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary"><span class="header-section-number">16.1</span> Summary</a></li>
+  <li><a href="#extensibility" id="toc-extensibility" class="nav-link" data-scroll-target="#extensibility"><span class="header-section-number">16.2</span> Extensibility</a></li>
+  <li><a href="#transferability" id="toc-transferability" class="nav-link" data-scroll-target="#transferability"><span class="header-section-number">16.3</span> Transferability</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="chapter-summary"></a></p>
+<section id="summary" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.1</span> Summary</h2>
+<p>~ <strong>The Motivation</strong> for the work presented in this thesis has been that automotive embedded applications are real-time applications that have timing requirements which need to be satisfied such that the vehicle functions realized by the applications operate as expected. Violations of the timing requirements can lead to undesired behavior or even complete failure. In order to properly account for potential timing problems during the development and to identify the sources for the latter during the runtime of such systems, it is firstly required that the timing requirements are adequately described and secondly required that corresponding timing properties are determined such that the degree of fulfillment of the former can be evaluated.</p>
+<p><strong>Control Applications</strong> are inherently real-time applications where the timing requirements originate from discrete-time realizations of process descriptions formulated in the continuous-time domain. The timing requirements of closed-loop control applications refer to the feedback path that can be described between a sensor and an actuator, and which is internal to the control applications. These timing requirements demand that the feedback path delay (<em>{{SCA}}) is either negligibly small or maintained constant, and that the effective sampling and actuation intervals (h</em>{sampling}, h_{actuation}) are maintained constant whereby in all cases acceptable tolerances can further be formulated. If multiple sensors or actuators are employed, the related sampling actions at the sensors or the related actuation actions at the actuators must be synchronized.</p>
+<p><strong>Timing Models</strong> for simulation- and monitoring-based performance evaluation approaches are based on events that mark interesting places in a system that can be observed during the runtime of the system. Events provide an adequate abstraction of the system behavior such that timing properties can be determined. The causal and temporal order relations that are defined on sets of events provide the necessary basis for the determination of safe timing properties. In order to determine a valid temporal order on a set of events recorded from a parallel or distributed computer system obtained through simulation- or monitoring-based approaches, a formal notion of time is required. This is achieved through the employment of a formal clock model by which the behavior of any types of clocks can be precisely characterized based on a ideal clock. Events are then bound to formally characterized clocks such that the time-stamps of instances of clocks which are readings of the clocks can be unambiguously ordered according to the temporal order relation. This enables safe statements of causal and temporal relations among events that occurred in a parallel and distributed computer system and consequently the determination of valid and meaningful timing properties.</p>
+<p><strong>AUTOSAR</strong> is a joint initiative of the automotive industry targeting a rigorous development approach for automotive embedded systems through standardization of non-competitive concepts. While AUTOSAR provides all necessary concepts for realizing an automotive E/E system, it has so far not been possible to adequately describe the timing requirements of the real-time applications realized by the AUTOSAR system. While timing requirements of control applications must be described based on signal path descriptions, for the latter, AUTOSAR does not provide adequate concepts.</p>
+<p><strong>Overview of work</strong> In the work presented in this theses, the three aspects that have so far been only considered separately, i.e.&nbsp;(1) control applications as important class of real-time applications from which timing requirements originate from, (2) AUTOSAR providing standardized concepts for the realization of the latter in automotive electric/electronic systems, and (3) timing models based on events and which support performance evaluations by means of simulation- or monitoring-based approaches are brought together. The result is a Timing Model for AUTOSAR that allows the precise description of the application-specific timing requirements for control applications based on specifications of signal paths and the determination of suitable timing properties by means of simulation- or monitoring-based approaches such that the degree of fulfillment of the timing requirements can be evaluated. The link between the specification concepts for timing requirements and the validation concepts by means of timing properties is that event trace data based on which the timing properties are determined is obtained from instrumentations of the AUTOSAR ECU systems whereby the the instrumentation is directly derived from the path specifications to which the timing requirements refer. <a href="#fig-overview-of-work" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> recapitulates the overview figure of the work presented in this thesis.</p>
+<div id="fig-overview-of-work" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-work-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/summary/OverviewOfWork/Overview5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;16.1: Overview of work"><img src="assets/chapters/summary/OverviewOfWork/Overview5.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-work-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: Overview of work
+</figcaption>
+</figure>
+</div>
+<p><strong>Description of timing requirements based on signal path specifications</strong> In order to adequately describe application-specific timing requirements, a concept is required for the description of signal paths to which the timing requirements refer. To address the problem of describing signal paths in hierarchical software architectures such as AUTOSAR, a concept that seamlessly integrates with the existing AUTOSAR concepts has been introduced in this thesis. The concept is based on the notion of event and action classes that can be identified and monitored in an AUTOSAR system and which are relevant for describing a signal path. As concrete event and action classes that can be marked in an AUTOSAR system, the trace events that have already informally been defined by AUTOSAR in the Virtual Function Bus Tracing Mechanism have been formally introduced into AUTOSAR. These AUTOSAR-specific event and action classes (RTEAPIActions, RunnableEntityEvents, OSEvents and COMEvents) have a direct counterpart in the source code of the instrumentation of an AUTOSAR ECU system.</p>
+<p>In order to give instances of events and actions that occur during the runtime of an AUTOSAR system a definite temporal context, a formal notion of time has been introduced. This has been achieved by adapting the concepts of the formal clock model developed by Münzenberger et al.&nbsp;. A globally visible ideal clock has been introduced to which event and action classes are bound during the planning phase (Virtual Function Bus view). In the realization phase (System view), the formal clock model allows the precise characterization of the behavior of the real-time clocks employed in the single ECUs of an AUTOSAR system. The event and action classes are then bound to the real-time clocks of the single ECUs such that is clear in which temporal contexts instances of event and action classes occur.</p>
+<p>To describe a logical signal path within the software architecture of an AUTOSAR system, RTEAPIActions that mark the points of interaction of the application software and the Runtime Environment of an AUTOSAR ECU system are aggregated to hierarchical event chains. On the highest level of the software architecture of an AUTOSAR system, a hierarchical event chain denotes a precise and unambiguous specification of a signal path from a system input (sensor) to a system output (actuator) with RTEAPIActions residing on the leaf-level of the hierarchical event chain.</p>
+<p>To express application-specific timing requirements, one or more logical signal path specifications can then be associated with parameters that adequately express the timing requirements. For the latter, adequate concepts have been introduced. Timing requirements also implicitly refer to the globally visible ideal clock of an AUTOSAR system. Through this, timing requirement are also formulated in a definite temporal context.</p>
+<p>All concepts for describing signal paths and timing requirements have also been formally described in terms of a UML2 meta-model specification. This ensures that the concepts seamlessly integrate with the existing AUTOSAR concepts and can consequently be used during the specification of an AUTOSAR system.</p>
+<p><strong>Derivation of instrumentations for recording of event traces in simulation- and monitoring-based approaches</strong> In order to determine timing properties by means of simulation and monitoring-based approaches, an instrumentation of the ECUs is required that records the instances of event and action classes. To obtain such an instrumentation, the hook functions provided by the Virtual Function Bus Tracing Mechanism which correspond to the AUTOSAR-specific event and action classes need to be implemented with logging functions provided by a event-logging mechanism.</p>
+<p>The derivation of an instrumentation of an AUTOSAR ECU system must take the decisions from the system configuration (i.e., the SWC-to-ECU mapping and the data-mappings) and the ECU configuration (i.e., the OS and RTE configurations) into account. The logical PathSpecifications from the planning phase (Virtual Function Bus view) based on which the application-specific timing requirements are formulated must be consequently augmented to concrete PathSpecifications that capture the true causal relations in the concrete realization of the AUTOSAR system (System view). For this, OSEvents and COMEvents are inserted into a logical PathSpecification based on the information of the system configuration and ECU configuration. Through this, intra-ECU and inter-ECU communication as well as intra-task and inter-task communication can correctly be accounted for during path analyses such that their effects on the effective path instances and consequently the timing properties are correctly handled. The places in the source code where the logging of events and actions must be performed are the trace hook functions provided by the Virtual Function Bus Tracing mechanism.</p>
+<p>With the help of the instrumentation, event traces can be recorded during simulation- or monitoring experiments. These are then be used for the determination of timing properties based on signal path instances.</p>
+<p><strong>Determination of timing properties based on instances of signal paths and visualization in application-specific diagrams</strong> In order to determine timing properties that directly fit to the timing requirements it has been identified that it is required to determine instances of signal paths based on which these timing properties are then determined. The determination of instances of signal paths, however, is complicated due to the fact that instances of event and action classes can occur independent from each other and in an arbitrary number of times. It is then not directly clear which instance of an event or action class can be interpreted as the cause for the instance of another event or action class.</p>
+<p>To address these issues, algorithms that allow a determination of effective path instances have been introduced. Based on these effective path instances, timing properties that address the timing requirements can be determined.</p>
+<p>To adequately visualize timing requirements and timing properties, a new form of runtime-oriented diagrams has been introduced, the so-called Timing Oscilloscope Diagrams. A Timing Oscilloscope Diagram shows the development of the determined timing properties over time such that the degree of fulfillment of the timing requirements can then be directly evaluated. Timing Oscilloscope Diagrams are a viable means for control engineers who are used to analyze the development of signals over time in the value domain. The new type of diagram does the same for timing properties, i.e.&nbsp;in the time domain.</p>
+<p><strong>A Case Study</strong> of an legacy engine control application has been conducted to demonstrate the applicability of the concepts introduced in the thesis and the monitoring-based approach for the determination of timing properties. For this, the application software of a legacy engine control application system has been re-engineered into an AUTOSAR-compliant ECU system. Then, the concepts for describing the signal paths of the contained real-time applications have been applied. The formal signal path specifications have then been associated with their corresponding timing requirements. From the formal path specifications, an instrumentation could be derived that seamlessly integrates with the Runtime Environment of the AUTOSAR ECU system.</p>
+<p>The case study has shown that the concepts of the Timing Model for AUTOSAR presented in the thesis are applicable also to complex AUTOSAR systems, and that simulation and monitoring-based approaches can be employed to evaluate the degree of fulfillment of timing requirements for real-time applications, especially control applications, realized in an AUTOSAR system.</p>
+<p>As a future work, it is envisioned to contribute the results of this thesis to the AUTOSAR standardization initiative.</p>
+</section>
+<section id="extensibility" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="extensibility"><span class="header-section-number">16.2</span> Extensibility</h2>
+<p>In the Timing Model for AUTOSAR, the description of signal paths is based on AUTOSAR-specific event and action classes that are introduced based on the Trace events defined by the Virtual Function Bus Tracing Mechanism. The RTEAPIActions are action classes by which the interaction of a RunnableEntity with the RTE can be monitored. The concepts for RTEAPIActions have been introduced into the AUTOSAR software component technology in such a way that they are part of the InternalBehavior of an AtomicSoftwareComponentType. They are used to describe a logical signal path in the application software of an AUTOSAR system during the planning phase (Virtual Function Bus view).</p>
+<p>The description of a signal path by means of the introduced concepts thus requires that the InternalBehavior of an AtomicSoftwareComponentType is defined. It is thus not possible to describe a signal path through a software component only based on its structural description, i.e., its DataElementPrototypes or OperationPrototypes contained in the respective PortPrototypes.</p>
+<p>From a practical point of view, however, the latter could be desirable as the InternalBehavior is specified firstly independently of the structural description of an AtomicSoftwareComponentType and secondly also prior to a concrete InternalBehavior.</p>
+<p>A tentative solution could be to adapt the idea of flow specifications and flow implementations from AADL. In AADL, a flow specification describes a signal path by referring to the externally visible features of a component, i.e., the incoming and outgoing flow ports at the structural interface of a component. A flow implementation realizes a flow specification based on the internal implementation of the component, i.e., based on the flow specifications of the contained processes and subcomponents.</p>
+<p>A similar approach could be developed for AUTOSAR. The idea is to distinguish between <em>external</em> logical PathSpecifications and <em>internal</em> logical PathSpecifications. The additional concepts required for that could be designed in such a way that they support a top-down, decompositional approach for external logical PathSpecifications. Compared to that, the hierarchical event chain concept introduced in the thesis supports a bottom-up, compositional approach for internal logical PathSpecifications. <a href="#fig-concepts-of-the-timing-model-for-autosar-support-of-a-compositional-bottom-up-approach-for-internal-signal-path-specifications" class="quarto-xref">Figure&nbsp;<span>16.2</span></a> and <a href="#fig-additional-concepts-support-of-a-decompositional-top-down-approach-for-signal-external-path-specifications" class="quarto-xref">Figure&nbsp;<span>16.3</span></a> show how the concepts could practically be employed compared to the concepts introduced in the thesis.</p>
+<div id="fig-concepts-of-the-timing-model-for-autosar-support-of-a-compositional-bottom-up-approach-for-internal-signal-path-specifications" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-concepts-of-the-timing-model-for-autosar-support-of-a-compositional-bottom-up-approach-for-internal-signal-path-specifications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/summary/SummaryExtensibilityTransferability/CompositionalBottomUpApproach.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;16.2: Concepts of the Timing Model for AUTOSAR: Support of a compositional bottom-up approach for internal PathSpecifications"><img src="assets/chapters/summary/SummaryExtensibilityTransferability/CompositionalBottomUpApproach.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-concepts-of-the-timing-model-for-autosar-support-of-a-compositional-bottom-up-approach-for-internal-signal-path-specifications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: Concepts of the Timing Model for AUTOSAR: Support of a compositional bottom-up approach for internal PathSpecifications
+</figcaption>
+</figure>
+</div>
+<div id="fig-additional-concepts-support-of-a-decompositional-top-down-approach-for-signal-external-path-specifications" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-additional-concepts-support-of-a-decompositional-top-down-approach-for-signal-external-path-specifications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/summary/SummaryExtensibilityTransferability/DecompositionalTopDownApproach.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;16.3: Additional concepts: Support of a decompositional, top-down approach for external PathSpecifications"><img src="assets/chapters/summary/SummaryExtensibilityTransferability/DecompositionalTopDownApproach.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-additional-concepts-support-of-a-decompositional-top-down-approach-for-signal-external-path-specifications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: Additional concepts: Support of a decompositional, top-down approach for external PathSpecifications
+</figcaption>
+</figure>
+</div>
+<p>The concepts for a top-down, decompositional approach are complementary to the hierarchical event chains concept presented in the thesis which supports a bottom-up, compositional approach. The idea is that an external logical PathSpecification is <em>realized</em> by an internal logical PathSpecification. The latter have RTEAPIActions on their leaf level which have a direct counterpart in the instrumentation used for simulation or monitoring of an AUTOSAR system. <a href="#fig-external-path-specification-vs-internal-path-specification" class="quarto-xref">Figure&nbsp;<span>16.4</span></a> shows the relation between the two concepts.</p>
+<div id="fig-external-path-specification-vs-internal-path-specification" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-external-path-specification-vs-internal-path-specification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/summary/SummaryExtensibilityTransferability/RelationBetweenAbstractPathSpecificationAndConcretePathSpecification.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;16.4: External logical Path Specification vs.&nbsp;Internal logical Path Specification"><img src="assets/chapters/summary/SummaryExtensibilityTransferability/RelationBetweenAbstractPathSpecificationAndConcretePathSpecification.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-external-path-specification-vs-internal-path-specification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.4: External logical Path Specification vs.&nbsp;Internal logical Path Specification
+</figcaption>
+</figure>
+</div>
+<p>A drawback of the decompositional top-down approach is that timing properties cannot be determined by means of the simulation- or monitoring-based approaches. The reason is that a description of a signal path solely based on the structural descriptions of software components is not sufficient for the generation of an instrumentation. It is not clear which Virtual Function Bus Trace hook functions need to be implemented such that the instances of the relevant event and action classes can be recorded. Furthermore, there can be multiple different internal PathSpecifications for one and the same external PathSpecification. The latter depends on the InternalBehavior that is selected for an AtomicSoftwareComponentType.</p>
+</section>
+<section id="transferability" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="transferability"><span class="header-section-number">16.3</span> Transferability</h2>
+<p>The results of the work presented in the thesis can also be transferred to other existing works and approaches.</p>
+<p><strong>Other Modeling Languages</strong> The concepts developed as part of the Timing Model for AUTOSAR could be adapted to other modeling languages such as the EAST-ADL2 or the AADL described in chapter <a href="./related-work.html#chapter-related-work">Related Work</a>.</p>
+<p>The EAST-ADL2, an architecture description for automotive embedded systems, provides a functional modeling concept that allows the specification of logical function architectures based on simplified modeling concepts compared to AUTOSAR. For functionalities modeled by means of these concepts it is also required to express timing requirements based on signal path descriptions. As the concepts for functional modeling also employ the type/prototype concept from AUTOSAR, the concepts for describing signal paths by means of hierarchical event chains could be directly adopted.</p>
+<p>While the AADL incorporates a concept for modeling signal paths by means of flow specifications and flow implementations, the AADL flow latency analysis framework is not yet fully capable of determining timing properties for all possible configurations of an AADL model. The path analysis algorithms that were introduced in chapter <a href="./event-trace-analysis.html#chapter-event-trace-analysis">Event Trace Analysis</a> could be adapted to AADL such that timing properties of flows for all possible configurations can be determined.</p>
+<p><strong>Other Domains</strong> The AUTOSAR standard currently only addresses automotive embedded systems. When AUTOSAR is applied to other domains such as the aerospace domain or the automation domain, the concepts of the Timing Model for AUTOSAR can also be applied there. This means that the results of the thesis have a broader applicability as the results are not limited to automotive embedded real-time systems.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./case-study.html" class="pagination-link" aria-label="Engine Control Case Study">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

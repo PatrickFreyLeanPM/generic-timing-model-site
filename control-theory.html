@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Control Theory – A Timing Model for Real-Time Control-Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./foundations.html" rel="next">
+<link href="./related-work.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ed7344add5f1663e434276306a2aa159.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./control-theory.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Timing Model for Real-Time Control-Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Abstract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kurzfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kurzfassung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Acknowledgments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivation-and-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./related-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./control-theory.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autosar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./thesis-contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./event-trace-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-meta-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">AUTOSAR Meta-Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-graphical-notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">AUTOSAR Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-rte-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">AUTOSAR RTE API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-vfb-tracing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">AUTOSAR VFB Tracing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-timing-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">AUTOSAR Timing Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-control-theory-physical-systems-processes" id="toc-sec-control-theory-physical-systems-processes" class="nav-link active" data-scroll-target="#sec-control-theory-physical-systems-processes"><span class="header-section-number">8.1</span> Physical Systems (Processes)</a></li>
+  <li><a href="#signal-representation-in-time-and-value-domain" id="toc-signal-representation-in-time-and-value-domain" class="nav-link" data-scroll-target="#signal-representation-in-time-and-value-domain"><span class="header-section-number">8.2</span> Signal Representation in Time and Value Domain</a></li>
+  <li><a href="#sec-control-theory-mathematical-models-for-dynamic-systems" id="toc-sec-control-theory-mathematical-models-for-dynamic-systems" class="nav-link" data-scroll-target="#sec-control-theory-mathematical-models-for-dynamic-systems"><span class="header-section-number">8.3</span> Mathematical Models for Dynamic Systems</a></li>
+  <li><a href="#response-analysis-of-dynamic-systems" id="toc-response-analysis-of-dynamic-systems" class="nav-link" data-scroll-target="#response-analysis-of-dynamic-systems"><span class="header-section-number">8.4</span> Response Analysis of Dynamic Systems</a></li>
+  <li><a href="#control-systems" id="toc-control-systems" class="nav-link" data-scroll-target="#control-systems"><span class="header-section-number">8.5</span> Control Systems</a></li>
+  <li><a href="#open-and-closed-loop-control-systems" id="toc-open-and-closed-loop-control-systems" class="nav-link" data-scroll-target="#open-and-closed-loop-control-systems"><span class="header-section-number">8.6</span> Open and Closed-Loop Control Systems</a></li>
+  <li><a href="#control-systems-with-time-delays" id="toc-control-systems-with-time-delays" class="nav-link" data-scroll-target="#control-systems-with-time-delays"><span class="header-section-number">8.7</span> Control Systems with Time-Delays</a></li>
+  <li><a href="#closed-loop-control-system-architectures" id="toc-closed-loop-control-system-architectures" class="nav-link" data-scroll-target="#closed-loop-control-system-architectures"><span class="header-section-number">8.8</span> Closed-Loop Control System Architectures</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="chapter-control-theory"></a></p>
+<p>Many applications that are embedded within the automotive electric/electronic system are control applications. They contribute to the regular operation of the vehicle (e.g., engine control, transmission control), assist the driver (e.g., adaptive cruise control, lane departure control) or perform other autonomous operations. All these applications share some inherent properties as they are control applications. Due to their tight interaction with real-world physical processes, control applications are real-time applications. The methods and terminology used in control theory are thus the foundation for developing these vehicle functions.</p>
+<p>In this section, the foundations of control theory are reviewed. Furthermore, the timing requirements that must be satisfied by a computer-system based realization of control applications are subsequently derived. This forms the basis for the kinds of timing requirements that need to be described for such real-time applications that are realized in an AUTOSAR system.</p>
+<section id="sec-control-theory-physical-systems-processes" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-control-theory-physical-systems-processes"><span class="header-section-number">8.1</span> Physical Systems (Processes)</h2>
+<p>In order to control a physical system or process it is necessary to capture its structure and behavior. This is generally done by describing the inputs and outputs of the physical system as signals and by describing the relation between these signals.</p>
+<p><a href="#fig-physical-system-or-process-to-be-controlled" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> depicts the structure of a physical system (also called <em>process</em> or <em>plant</em>) as block diagram.</p>
+<div id="fig-physical-system-or-process-to-be-controlled" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-physical-system-or-process-to-be-controlled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/PhysicalSystem2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;8.1: Physical system or process"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/PhysicalSystem2.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-physical-system-or-process-to-be-controlled-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Physical system or process
+</figcaption>
+</figure>
+</div>
+<p>Physical systems or processes are often represented as blocks along with their incoming and outgoing signals. Systems can furthermore be classified according to various characteristics of their input-output transfer behavior. In the following two important characteristics are discussed, linearity and time-variance.</p>
+<section id="linearity" class="level4" data-number="8.1.0.1">
+<h4 data-number="8.1.0.1" class="anchored" data-anchor-id="linearity"><span class="header-section-number">8.1.0.1</span> Linearity</h4>
+<p>Systems can be classified either into <em>linear</em> systems or <em>non-linear</em> systems. In a linear system, the relation between the system inputs and the system outputs can be described by a linear equation, meaning that input signals are amplified or damped to output signals. Formally, linearity can be defined as follows:</p>
+<div class="definition">
+<p>Let S be a system with input u and output y. Let u_{1}(t) and u_{2}(t) be two different input signals, and y_{1}(t) = S(u_{1}(t)) and y_{2}(t) = S(u_{2}(t)) the respective output signals which can be observed. Furthermore, let y_{3}(t) = S(u_{1}(t) + u_{2}(t)).</p>
+<p>S is a linear system iff</p>
+<ol type="1">
+<li><p>y_{3}(t) = y_{1}(t) + y_{2}(t) (additivity) and</p></li>
+<li><p>t, : S(u_{1}(t)) = y_{1}(t) (scaling)</p></li>
+</ol>
+<p>The properties additivity and scaling are subsumed to the superposition principle.</p>
+</div>
+<p><a href="#fig-relation-of-input-and-output-signals-in-a-linear-system" class="quarto-xref">Figure&nbsp;<span>8.11</span></a> and <a href="#fig-relation-of-input-and-output-signals-in-a-non-linear-system" class="quarto-xref">Figure&nbsp;<span>8.12</span></a> depicts the relation of input and output signals in a linear system and a non-linear system, respectively.</p>
+<div id="fig-relation-of-input-and-output-signals-in-linear-and-non-linear-systems" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-relation-of-input-and-output-signals-in-linear-and-non-linear-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/LinearPhysicalSystem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Relation of input and output signals in linear and non-linear systems"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/LinearPhysicalSystem.png" class="img-fluid figure-img"></a></p>
+<figcaption>Relation of input and output signals in linear and non-linear systems</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/NonLinearPhysicalSystem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Relation of input and output signals in linear and non-linear systems"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/NonLinearPhysicalSystem.png" class="img-fluid figure-img"></a></p>
+<figcaption>Relation of input and output signals in linear and non-linear systems</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relation-of-input-and-output-signals-in-linear-and-non-linear-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: Relation of input and output signals in linear and non-linear systems
+</figcaption>
+</figure>
+</div>
+<p>In the linear system example, the input signal is proportionally damped to the output signal. In the non-linear system example, the input signal is also damped to the output signal, however, the scaling is not homogeneous.</p>
+</section>
+<section id="time-variance" class="level4" data-number="8.1.0.2">
+<h4 data-number="8.1.0.2" class="anchored" data-anchor-id="time-variance"><span class="header-section-number">8.1.0.2</span> Time Variance</h4>
+<p>Systems can be classified into either <em>time-variant (TV)</em> or <em>time-invariant (TIV)</em> systems. A system is time-invariant if a time-shifted input signal results in a time-shifted output signal. A system is time-variant if this property does not hold.</p>
+<p>Formally, time-invariance can be defined as follows:</p>
+<div class="definition">
+<p>Let S be a system with input u and output y.</p>
+<p>S is time-invariant with constant phase iff y(t - ) = S(u(t - ))<br>
+S is time-invariant with variable phase (t) iff y(t - (t)) = S(u(t - (t)))</p>
+</div>
+<p><a href="#fig-relation-of-input-and-output-signals-in-time-invariant-systems" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> depicts the relation of input and output signals in a constant and variable time-invariant system.</p>
+<div id="fig-relation-of-input-and-output-signals-in-time-invariant-systems" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-relation-of-input-and-output-signals-in-time-invariant-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/TimeInvariantPhysicalSystemConstantPhase.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Relation of input and output signals in time-invariant systems"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/TimeInvariantPhysicalSystemConstantPhase.png" class="img-fluid figure-img"></a></p>
+<figcaption>Relation of input and output signals in time-invariant systems</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/TimeInvariantPhysicalSystemVariablePhase.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Relation of input and output signals in time-invariant systems"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/TimeInvariantPhysicalSystemVariablePhase.png" class="img-fluid figure-img"></a></p>
+<figcaption>Relation of input and output signals in time-invariant systems</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relation-of-input-and-output-signals-in-time-invariant-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: Relation of input and output signals in time-invariant systems
+</figcaption>
+</figure>
+</div>
+<p>Other characteristics according to which systems can be classified include, amongst others, <em>stability</em>, <em>causality</em>, and <em>parameter distribution</em>.</p>
+<p>Control theory focuses on the mathematical description of systems. In the following, only linear systems are considered, and only time-invariant systems with constant phase are considered because this class of systems can be described by mathematical models with manageable complexity (i.e., no time-dependent parameters). Furthermore, we focus on causal systems as the relation between the system inputs and system outputs is clear and matches the properties of physical systems in nature. Mathematical models for dynamic systems are discussed in section <a href="#sec-control-theory-mathematical-models-for-dynamic-systems" class="quarto-xref"><span>8.3</span></a>. For the case of non-linear systems, we assume that a suitable linear model can be found which adequately approximates the non-linear system around the interested point of operation.</p>
+</section>
+</section>
+<section id="signal-representation-in-time-and-value-domain" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="signal-representation-in-time-and-value-domain"><span class="header-section-number">8.2</span> Signal Representation in Time and Value Domain</h2>
+<p>Another important aspect in the description of systems is the description of signals in time and value domain. System signals can be classified according to their representation in time and value domain either as being continuous or discrete. In the examples in section <a href="#sec-control-theory-physical-systems-processes" class="quarto-xref"><span>8.1</span></a>, the input and output signals have been represented as continuous time, continuous value signals. <a href="#fig-the-four-possible-signal-representations-in-continuous-and-discrete-time-and-value-domains" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> depicts the four combinations which are possible for signal representation in continuous and discrete time and value domain.</p>
+<div id="fig-the-four-possible-signal-representations-in-continuous-and-discrete-time-and-value-domains" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-the-four-possible-signal-representations-in-continuous-and-discrete-time-and-value-domains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/ContinuousTimeContinuousValue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="The four possible signal representations in continuous and discrete time and value domains"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/ContinuousTimeContinuousValue.png" class="img-fluid figure-img"></a></p>
+<figcaption>The four possible signal representations in continuous and discrete time and value domains</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/ContinuousTimeDiscreteValue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="The four possible signal representations in continuous and discrete time and value domains"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/ContinuousTimeDiscreteValue.png" class="img-fluid figure-img"></a></p>
+<figcaption>The four possible signal representations in continuous and discrete time and value domains</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/DiscreteTimeContinuousValue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="The four possible signal representations in continuous and discrete time and value domains"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/DiscreteTimeContinuousValue.png" class="img-fluid figure-img"></a></p>
+<figcaption>The four possible signal representations in continuous and discrete time and value domains</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/DiscreteTimeDiscreteValue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="The four possible signal representations in continuous and discrete time and value domains"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeAndValueDomains/DiscreteTimeDiscreteValue.png" class="img-fluid figure-img"></a></p>
+<figcaption>The four possible signal representations in continuous and discrete time and value domains</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-the-four-possible-signal-representations-in-continuous-and-discrete-time-and-value-domains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: The four possible signal representations in continuous and discrete time and value domains
+</figcaption>
+</figure>
+</div>
+<p>While most physical systems are continuous time systems where the signals can be represented as continuous time, continuous value signals, implementations in digital computer systems requires them to be represented in the discrete time domain. The translation of continuous time to discrete time representation is referred to as <em>discretization</em>. A continuous time signal can be discretized by sampling its values at equidistant instants.</p>
+</section>
+<section id="sec-control-theory-mathematical-models-for-dynamic-systems" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-control-theory-mathematical-models-for-dynamic-systems"><span class="header-section-number">8.3</span> Mathematical Models for Dynamic Systems</h2>
+<p>To describe the dynamic behavior of systems, mathematical models are used. The models are obtained by analyzing the relations between the inputs and outputs of systems. The objective is to study their behavior, either through various analysis techniques or by observations based on measurements or simulation.</p>
+<p>Based on the input-output data of a dynamic system, a dynamic system can be modeled in a chosen mathematical form by determining the numerical values of the parameters which are associated with the particular form of the model. The process of identifying and modeling system dynamics is termed <em>system identification</em> or <em>process identification</em>. System identification is an own discipline within the field of control engineering and is not further discussed in this thesis.</p>
+<p>In the following, a prominent mathematical modeling technique for dynamic systems used in control engineering theory is briefly discussed: <em>State Space Descriptions</em>. We also discuss how time delays can be adequately be represented in the mathematical models and derive the first timing requirement. Other mathematical modeling techniques are for example Differential Equation models or Transfer Function models. These are not further described.</p>
+<section id="sec-control-theory-state-space-description-models" class="level4" data-number="8.3.0.1">
+<h4 data-number="8.3.0.1" class="anchored" data-anchor-id="sec-control-theory-state-space-description-models"><span class="header-section-number">8.3.0.1</span> State Space Description Models</h4>
+<p>State space description models describe the structure of a system by capturing the system state in terms of state variables. The system dynamics are then expressed by a set of equations which describe how the system output y(t) is produced based on the current state x(t) and the system input u(t), and which describe how the system state x(t) is updated based on the system input u(t) and the current state x(t).</p>
+<p>In the following, the state-space description models for continuous-time, time invariant linear systems without time delay and with time delay are described.</p>
+</section>
+<section id="systems-without-delay" class="level4" data-number="8.3.0.2">
+<h4 data-number="8.3.0.2" class="anchored" data-anchor-id="systems-without-delay"><span class="header-section-number">8.3.0.2</span> Systems without Delay</h4>
+<p>A continuous time, time-invariant linear system can be described by the first-order differential equation system <span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>: <span id="eq-differential-equation-system-representation-of-a-continuous-time-system"><span class="math display">\[
+\begin{aligned}
+  \dot{x}(t) &amp;=&amp; A x(t) + B u(t)\\
+  y(t)       &amp;=&amp; C x(t) + D u(t)
+\end{aligned}
+\tag{8.1}\]</span></span> where</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 78%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">x(t)</td>
+<td style="text-align: left;">State vector</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(t)</td>
+<td style="text-align: left;">Update of state vector</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">u(t)</td>
+<td style="text-align: left;">Input signal vector</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">y(t)</td>
+<td style="text-align: left;">Output signal vector</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Continuous time system matrix</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">Continuous time input matrix</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Continuous time output matrix</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">Continuous time direct (or feedforward/feedthrough) matrix</td>
+</tr>
+</tbody>
+</table>
+<p>The mathematical model described by equations <a href="#eq-differential-equation-system-representation-of-a-continuous-time-system" class="quarto-xref">Equation&nbsp;<span>8.1</span></a> and <a href="#eq-differential-equation-system-representation-of-a-continuous-time-system" class="quarto-xref">Equation&nbsp;<span>8.1</span></a> is also called the <em>state-space description</em> of the continuous time system.</p>
+<p>The state space model of the continuous time, time-invariant linear system can be discretized by sampling the system inputs at equidistant instants, i.e.&nbsp;with a constant sampling rate h. This leads to its discrete-time representation as difference equations system <span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+% \nonumber to remove numbering (before each equation)
+  x(kh+h)   &amp;=&amp; \Phi(h)~x(kh) + \Gamma(h)~u(kh) \\
+  y(kh)     &amp;=&amp; C~x(kh) + D~u(kh) \\
+  \Phi(h)   &amp;=&amp; e^{Ah} \\
+  \Gamma(h) &amp;=&amp; \int_{0}^{h}e^{As}~ds~B
+\end{aligned}
+\]</span> where</p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">k=0,1,2,…</td>
+<td style="text-align: left;">Discrete-time sampling instant sequence number</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">h</td>
+<td style="text-align: left;">Constant sampling interval</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">x(kh)</td>
+<td style="text-align: left;">State vector at instant kh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">u(kh)</td>
+<td style="text-align: left;">Input signal vector at instant kh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">y(kh)</td>
+<td style="text-align: left;">Output signal vector at instant kh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A,B,C,D</td>
+<td style="text-align: left;">System / Input / Output / Direct matrix</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(h)</td>
+<td style="text-align: left;">Discrete time system matrix</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(h)</td>
+<td style="text-align: left;">Discrete time input matrix</td>
+</tr>
+</tbody>
+</table>
+<p>An exact derivation of the system and input matrices for the discrete-time state space description model can be found in standard text books, e.g. <span class="citation" data-cites="SchumacherLeonhard2003">(<a href="references.html#ref-SchumacherLeonhard2003" role="doc-biblioref">Schumacher and Leonhard 2003</a>)</span> and <span class="citation" data-cites="Unbehauen2000">(<a href="references.html#ref-Unbehauen2000" role="doc-biblioref">Unbehauen 2000</a>)</span>.</p>
+<p>Due to the discrete-time sampling of continuous-time signals, the following timing requirement must be satisfied by a discrete-time realization:</p>
+<div class="controlapptimingreq">
+<p>In a discrete-time realization of a continuous-time process, sampling of continuous-time signals must be performed at equidistant instants. For this, a constant input sampling interval h must be maintained. <span id="timingreq:Equidistant sampling" data-label="timingreq:Equidistant sampling"></span></p>
+</div>
+<p>If this timing requirement is satisfied, them the output signals are also produced at equidistant instants. In general, this is implicitly assumed. The latter, however, cannot be taken for granted by a discrete-time realization of the system, e.g., in a computer system where variable computational delays can occur. To account for this, we formulate the following corresponding timing requirement:</p>
+<div class="controlapptimingreq">
+<p>In a discrete-time realization of a continuous-time process, output signals must be produced at equidistant instants. Through this, a constant output production interval h must be maintained. <span id="timingreq:Equidistant sampling" data-label="timingreq:Equidistant sampling"></span></p>
+</div>
+</section>
+<section id="systems-with-constant-delay" class="level4" data-number="8.3.0.3">
+<h4 data-number="8.3.0.3" class="anchored" data-anchor-id="systems-with-constant-delay"><span class="header-section-number">8.3.0.3</span> Systems with Constant Delay</h4>
+<p>In the case of a system with a constant time-delay , 0 &lt; h, the delay can be included into the state space description model in order to adequately account for it. The assumption of 0 &lt; h means that the time delay is smaller than the sampling period. The state space description model is then written as follows: <span id="eq-differential-equation-system-representation-of-a-continuous-time-system-with-delay"><span class="math display">\[
+\begin{aligned}
+  \dot{x}(t) &amp;=&amp; A x(t) + B u(t-\tau) \\
+  y(t)       &amp;=&amp; C x(t) + D u(t)
+\end{aligned}
+\tag{8.2}\]</span></span></p>
+<p>Again, the state space model of the continuous time, time-invariant linear system with delay can be discretized by sampling the system inputs at equidistant instants h. The discretization leads to its discrete-time representation as a difference equation.</p>
+<p><a href="#fig-effect-of-a-time-delay-of-a-continuous-time-output-signal-on-the-discrete-time-input-signal" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> depicts a close-up of the effect of the time delay between the output signal y(t) and the input signal u(t). Note that y(t) is the output signal of a physical system (continuous-time) which serves as input signal u(t) for a considered discrete-time process.</p>
+<div id="fig-effect-of-a-time-delay-of-a-continuous-time-output-signal-on-the-discrete-time-input-signal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-effect-of-a-time-delay-of-a-continuous-time-output-signal-on-the-discrete-time-input-signal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeDelayInSampledDataSystem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;8.5: Effect of a time delay of a continuous-time output signal on the discrete-time input signal"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/TimeDelayInSampledDataSystem.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-effect-of-a-time-delay-of-a-continuous-time-output-signal-on-the-discrete-time-input-signal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Effect of a time delay of a continuous-time output signal on the discrete-time input signal
+</figcaption>
+</figure>
+</div>
+<p>In the example, the output signal of a physical system y(t) is sampled with a constant input sampling interval h. The system time delay leads to a time delay in the input signal u(t) of the process that samples the output signal, thus u(t-).</p>
+<p>As can be seen from the figure the input signal must be considered as two parts over a single sampling interval. The discrete-time state-space model can thus be described by the following difference equations system <span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+% \nonumber to remove numbering (before each equation)
+  x(kh+h)               &amp;=&amp; \Phi(h)~x(kh) + \Gamma_{0}(h,\tau)~u(kh) + \Gamma_{1}(h,\tau)~u(kh-h) \\
+  y(kh)                 &amp;=&amp; C~x(kh) + D~u(kh)\\
+%\end{eqnarray}
+%
+%\newpage
+%\begin{eqnarray}
+  \Phi(h)               &amp;=&amp; e^{Ah} \\
+  \Gamma_{0}(h,\tau)    &amp;=&amp; \int_{0}^{h-\tau}e^{As}~ds~B \\
+  \Gamma_{1}(h,\tau)    &amp;=&amp; e^{A(h-\tau)}\int_{0}^{\tau}e^{As}~ds~B
+\end{aligned}
+\]</span> where</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">k=0,1,2,…</td>
+<td style="text-align: left;">Discrete-time sampling instant sequence number</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">h</td>
+<td style="text-align: left;">Constant sampling interval</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">x(kh)</td>
+<td style="text-align: left;">State vector at instant kh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">u(kh)</td>
+<td style="text-align: left;">Input signal vector at instant kh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">y(kh)</td>
+<td style="text-align: left;">Output signal vector at instant kh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A,B,C,D</td>
+<td style="text-align: left;">System / Input / Output / Direct matrix</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(h)</td>
+<td style="text-align: left;">Discrete time system matrix</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><em>{0}(h,), </em>{0}(h,)</td>
+<td style="text-align: left;">Discrete time input matrices</td>
+</tr>
+</tbody>
+</table>
+<p>In the case of time-varying delays, the state-space model is still valid, however, the system matrices will be time varying (<span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>, <span class="citation" data-cites="WittenmarkNilssonToerngren1996">(<a href="references.html#ref-WittenmarkNilssonToerngren1996" role="doc-biblioref">Wittenmark et al. 1996</a>)</span>), i.e.&nbsp;A=A(t), B=B(t), etc. This, however, is not further discussed in this thesis.</p>
+</section>
+</section>
+<section id="response-analysis-of-dynamic-systems" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="response-analysis-of-dynamic-systems"><span class="header-section-number">8.4</span> Response Analysis of Dynamic Systems</h2>
+<p>The characteristic performance properties of a dynamic system can be evaluated through so-called <em>transient response methods</em> to standard characteristic input signals. Such standard input signals are step, impulse, ramp or sine wave functions. The accuracy of the response to the input signal in the steady-state is a characteristic performance measure evaluated by means of response methods (<em>steady-state accuracy</em>). The responses methods are named after the input signal which are presented to the process, i.e.&nbsp;step response, impulse response, ramp response and sine wave response. <a href="#fig-unit-step-response-of-a-second-order-system-continuous-time-domain" class="quarto-xref">Figure&nbsp;<span>8.13</span></a> shows the step response of an example second order system to a unit step (i.e., a step of size 1) in the continuous-time domain.</p>
+<div id="fig-unit-step-response-of-a-second-order-system" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-unit-step-response-of-a-second-order-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_ContinuousTime2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Unit step response of a second order system"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_ContinuousTime2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Unit step response of a second order system</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_DiscreteTime1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Unit step response of a second order system"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_DiscreteTime1.png" class="img-fluid figure-img"></a></p>
+<figcaption>Unit step response of a second order system</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unit-step-response-of-a-second-order-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: Unit step response of a second order system
+</figcaption>
+</figure>
+</div>
+<p>The unit step response gives insight into the control performance as the properties of the following characteristics can be evaluated:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Characteristic</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Overshoot</td>
+<td style="text-align: left;">Denotes the maximum peak value of the response signal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Rise time</td>
+<td style="text-align: left;">Denotes the time required for the response to rise from 10% to 90% of its final value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Settling time</td>
+<td style="text-align: left;">Denotes the time required for the response to reach and stay within a range about the input value (e.g., within = 5%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Dead time</td>
+<td style="text-align: left;">Denotes the time lag of the system between the input signal and the output signal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Steady state error</td>
+<td style="text-align: left;">Denotes the difference between the input (desired response) and the response of the system after settling time</td>
+</tr>
+</tbody>
+</table>
+<p>Response analysis methods are an important control engineering tool as they allow the determination of the required sampling rates for a discretization of continuous-time signals considered under dynamic performance aspects. A general applicable rule of thumb <span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span> states that the sampling rate should be chosen in such a way that the continuous-time signal is sampled 4-10 times per rise time in the unit step response. This results in a set of viable sampling rates for the discretization of continuous-time signals. The control engineer has to decide for a specific sampling rate. Response analysis methods are thus a means to determine the size of a input sampling interval h (see state-space description model in <a href="#sec-control-theory-state-space-description-models" class="quarto-xref"><span>8.3.0.1</span></a>).</p>
+<p><a href="#fig-unit-step-response-of-a-second-order-system-discrete-time-domain" class="quarto-xref">Figure&nbsp;<span>8.14</span></a> shows the step response of the example second order system to a unit step in the discrete-time domain. In the example, a sampling rate of 5 samples per rise time has been chosen.</p>
+<p>As can be seen in the figure, the critical phase is during the rise of the signal where the samples experience the largest differences of their values due to the steep incline.</p>
+</section>
+<section id="control-systems" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="control-systems"><span class="header-section-number">8.5</span> Control Systems</h2>
+<p>The control applications which can be found in modern automotive vehicles are realized as control systems that in general comprises both mechanics and electronics. The electronics of the control system are further subdivided into hardware and software parts. According to the IEEE, control systems can be defined as follows:</p>
+<div class="definition">
+<p>A system in which a desired effect is achieved by operating on various inputs to the system until the output, which is a measure of the desired effect, falls within an acceptable range of values.</p>
+</div>
+<p>Due to the importance of control systems, a complete engineering discipline has grown and is devoted to the theory and practice of building such systems. <em>Control engineering</em> is the engineering discipline of mathematically modeling systems of a diverse nature, analyzing their temporally changing dynamics, and using control theory to create a controller that will cause the system to behave in a desired manner.</p>
+<p>Control systems were first analyzed and designed as <em>analogue control systems</em> in the continuous-time domain. With the success of digital computer technology in the second half of the last century, almost all control systems are nowadays implemented as <em>digital control systems</em>, or <em>computer control systems</em> <span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>, in the discrete-time domain.</p>
+<p>In the following, the two fundamental control system concepts, open-loop and closed-loop control, are described and distinguished upon their main characteristics.</p>
+</section>
+<section id="open-and-closed-loop-control-systems" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="open-and-closed-loop-control-systems"><span class="header-section-number">8.6</span> Open and Closed-Loop Control Systems</h2>
+<p>Control systems can be classified into <em>open-loop control systems</em> and <em>closed-loop control systems</em>. This depends upon if the control decisions are influenced by information stemming from the process under control or not.</p>
+<div class="definition">
+<p>A <strong>closed-loop control system</strong> is a control system where the control decisions are based on the feedback of information (i.e., one or multiple measurement signals) from the plant or process under control. The feedback is used by the controller to make decisions about changes to the control signal that acts on the plant.</p>
+</div>
+<div class="definition">
+<p>An <strong>open-loop control system</strong> is a control system which does not have or use feedback from the plant.</p>
+</div>
+<p>In control engineering terminology, the process output of the system shown in <a href="#fig-physical-system-or-process-to-be-controlled" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> is also referred to as a <em>controlled variable</em>, i.e., it denotes a condition or quantity that is measured or controlled. The process input is also referred to as the <em>manipulated variable</em>, i.e., it is a condition or quantity that is varied by a controller in order to affect the value or condition of the controlled variable.</p>
+<p><a href="#fig-basic-structure-of-open-and-closed-loop-control-systems" class="quarto-xref">Figure&nbsp;<span>8.7</span></a> depicts the basic structure of an open-loop and a closed-loop control system in block diagram form (<span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>, <span class="citation" data-cites="ControlSystemDesign2000">(<a href="references.html#ref-ControlSystemDesign2000" role="doc-biblioref">Goodwin et al. 2000</a>)</span>).</p>
+<div id="fig-basic-structure-of-open-and-closed-loop-control-systems" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-structure-of-open-and-closed-loop-control-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/ClosedLoopControlSystem3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Basic structure of open and closed loop control systems"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/ClosedLoopControlSystem3.png" class="img-fluid figure-img"></a></p>
+<figcaption>Basic structure of open and closed loop control systems</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/OpenLoopControlSystem2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Basic structure of open and closed loop control systems"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/OpenLoopControlSystem2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Basic structure of open and closed loop control systems</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-structure-of-open-and-closed-loop-control-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.7: Basic structure of open and closed loop control systems
+</figcaption>
+</figure>
+</div>
+<p>The main parts of an open-loop control system are the <em>plant</em> (i.e., the process under control), the <em>controller</em> and the <em>actuator</em> which links the controller to the plant. The main parts of a closed-loop control system are the <em>plant</em>, a measurement device generally termed <em>sensor</em>, the <em>controller</em> and the <em>actuator</em>. In the figures, it is assumed that the controllers are implemented as digital computer systems in the discrete-time domain.</p>
+<p>The controller part of an open-loop control system can for example consist of a single (linear or non-linear) gain which amplifies the setpoint value to match the input value range of the actuator in such a way that the process under control (i.e., the plant) is influenced as desired.</p>
+<p>The controller part of a closed-loop control system is in general more complex. The output of the plant is a continuous-time signal, denoted y(t), which is captured by the sensor, converted to a discrete-time representation y(k) and fed to the controller. An error signal e(k) is computed as the difference between the reference signal w(k) (also referred to as setpoint signal), and the discrete-time version of the plant output y(k). In the figure it is assumed that the reference signal is fixed and realized as a constant, or that it is captured by a sensor which is not shown, and that the value of the setpoint sensor has already been discretized. The controller processes the error signal and produces an input signal u(k) for the plant. The output signal of the controller is effected on the plant through the actuator such that the control error is reduced or even removed. The actuator converts the discrete-time signal u(k) to a continuous-time signal, e.g., through a zero-order or first-order hold circuit.</p>
+<p>The task of the controller is to hold the controlled variable u either on a constant setpoint value w(k)=const (<em>fixed command control</em>) or to track a time-varying reference variable w(k)~const (<em>variable command control</em>), independent of external disturbances z(t) that act on the plant, while minimizing the steady-state control error e(t) = y(t)-w(t), i.e.&nbsp;e(t) .</p>
+<p>Compared to open-loop control systems, the principle of negative feedback (<em>feedback principle</em>) and thus <em>the existence of a closed signal path</em> is the main characteristic of closed-loop control systems. The signal path from the output y(t) of the plant process over the control application in the embedded system to the input u(t) of the plant process is also referred to as <em>feedback path</em>.</p>
+<p>In the following, only closed-loop feedback control systems are considered as they are in general the preferred form of control application and the predominant form of control applications in the automotive domain.</p>
+</section>
+<section id="control-systems-with-time-delays" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="control-systems-with-time-delays"><span class="header-section-number">8.7</span> Control Systems with Time-Delays</h2>
+<p>In the previous sections, the basic structure of control systems, especially closed-loop control systems, has been described. Furthermore, the mathematical models that allow a precise description of the dynamic behavior of systems have been described. This also included systems that include a time delay. It has been shown that constant time delays can be accounted for as a parameter in space state description models that are used to model the structure and behavior of a process.</p>
+<p>In the following, two cases with respect to time delays in closed-loop control applications are distinguished: firstly, the effect of a time delay of a plant on controller design, and secondly the effects of a time delay in a discrete-time realization of a closed-loop controller on the controlled plant.</p>
+<section id="time-delays-in-the-plant" class="level4" data-number="8.7.0.1">
+<h4 data-number="8.7.0.1" class="anchored" data-anchor-id="time-delays-in-the-plant"><span class="header-section-number">8.7.0.1</span> Time-Delays in the Plant</h4>
+<p><a href="#fig-control-system-with-compensation-of-plant-time-delay" class="quarto-xref">Figure&nbsp;<span>8.8</span></a> (see next page) depicts an example closed-loop control system where the plant process has a constant time delay. This time delay is denoted _{Plant}. It is effective on the signal path from the input signal to the output signal of the plant.</p>
+<div id="fig-control-system-with-compensation-of-plant-time-delay" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-control-system-with-compensation-of-plant-time-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/ControlSystemWithTimeDelay_PlantDelay.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;8.8: Closed-loop control system with time delay in plant process"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/ControlSystemWithTimeDelay_PlantDelay.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-control-system-with-compensation-of-plant-time-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.8: Closed-loop control system with time delay in plant process
+</figcaption>
+</figure>
+</div>
+<p>Time-delays in plant processes are present when the signal transportation and transformation from an input to an output takes a considerable amount of time. Example systems are mass transportation systems (e.g., a conveyor belt) or systems where the sensor and the actuator are located far apart (e.g., satellite positioning control from ground station).</p>
+<p>Time-delays in the plant can be accounted for by using special control architecture concepts such as a Smith-predicator <span class="citation" data-cites="WittenmarkAstrom1990">(<a href="references.html#ref-WittenmarkAstrom1990" role="doc-biblioref">Åström and Wittenmark 1997</a>)</span>. The Smith-predicator makes a prediction of the future development of the control variable. For this purpose, the individual parts with and without dead-time of the process are considered individually, and a model of the delay is incorporated in the the controller.</p>
+<p>Time-delays in plants can thus be compensated by incorporating them in the design of the controller.</p>
+</section>
+<section id="sec-control-theory-time-delays-in-the-controller-implementation" class="level4" data-number="8.7.0.2">
+<h4 data-number="8.7.0.2" class="anchored" data-anchor-id="sec-control-theory-time-delays-in-the-controller-implementation"><span class="header-section-number">8.7.0.2</span> Time-Delays in the Controller Implementation</h4>
+<p>Due to the fact that discrete-time controllers are implemented in digital computer systems in terms of clocked hardware and software, inevitable delays are introduced into the controller. Such delays are commonly subsumed as computational delays.</p>
+<p><a href="#fig-control-system-with-implementation-induced-time-delay" class="quarto-xref">Figure&nbsp;<span>8.9</span></a> depicts an example closed-loop control system with a time delay (or for short) between the plant output signal y(t) and the plant input signal u(t). The time delay denotes the effective time delay between related sampling and actuation instants and is also referred to as <em>feedback path delay</em> or <em>feedback loop delay</em> (<span class="citation" data-cites="Toerngren1995a">(<a href="references.html#ref-Toerngren1995a" role="doc-biblioref">Törngren 1995</a>)</span>, <span class="citation" data-cites="Toerngren1995b">(<a href="references.html#ref-Toerngren1995b" role="doc-biblioref">Törngren 27-29. Sept. 1995</a>)</span>, <span class="citation" data-cites="Toerngren1998">(<a href="references.html#ref-Toerngren1998" role="doc-biblioref">Törngren 1998</a>)</span>).</p>
+<div id="fig-control-system-with-implementation-induced-time-delay" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-control-system-with-implementation-induced-time-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/ControlSystemWithTimeDelay_ControlDelay.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;8.9: Closed-loop control system with time delay in sensor, controller and actuator processes"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/ControlSystemWithTimeDelay_ControlDelay.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-control-system-with-implementation-induced-time-delay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.9: Closed-loop control system with time delay in sensor, controller and actuator processes
+</figcaption>
+</figure>
+</div>
+<p>Time delays that are effective on the feedback path and thus on related sensor data acquisition and output data actuation actions can have negative effects such as deteriorated control quality or even loss of control.</p>
+<p>The assumptions of the mathematical models (e.g., state space description models) by which the dynamic behavior of a system is described translate into timing requirements for the realization of a control system in digital hardware and software. These timing requirements are:</p>
+<div class="controlapptimingreq">
+<p>In a discrete-time realization of a control application, the feedback path delay from a sensor to an actuator must be minimized. Formally, this is expressed by . <span id="timingreq:Minimization of end-to-end delays" data-label="timingreq:Minimization of end-to-end delays"></span></p>
+</div>
+<p>If the minimized delay cannot be neglected in controller design then it must be incorporated in the controller design. This, however, requires the feedback path delay to be constant such that it can be incorporated in the mathematical model for the controller and thus leads to the following timing requirement:</p>
+<div class="controlapptimingreq">
+<p>In a discrete-time realization of a control application, if feedback path delay from a sensor to an actuator is not negligible, then the end-to-end delay must be maintained constant to ease its compensation. Formally, this can be expressed as = const. <span id="timingreq:Maintenance of constant end-to-end delays" data-label="timingreq:Maintenance of constant end-to-end delays"></span></p>
+</div>
+<p>Note that these two timing requirements are alternatives and cannot be specified for a control application at the same time.</p>
+</section>
+</section>
+<section id="closed-loop-control-system-architectures" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="closed-loop-control-system-architectures"><span class="header-section-number">8.8</span> Closed-Loop Control System Architectures</h2>
+<p>In the previous sections, the structure of control systems which consist of a control loop with a single sensor and a single actuator have been considered. In this section, a more complex control system architecture is additionally explored and described. From that, two further timing requirements are derived.</p>
+<dl>
+<dt>Depending on the number of input signals and output signals, control systems can be classified into <em>single-input-single-output (SISO)</em> and <em>multiple-inputs-multiple-outputs (MIMO)</em> systems in the extreme, or any mixed form of single input/output and multiple input/output in between (i.e., SIMO and MISO).</dt>
+<dd>
+
+</dd>
+</dl>
+<section id="single-input-single-output-siso-systems" class="level4" data-number="8.8.0.1">
+<h4 data-number="8.8.0.1" class="anchored" data-anchor-id="single-input-single-output-siso-systems"><span class="header-section-number">8.8.0.1</span> Single-Input-Single-Output (SISO) Systems</h4>
+<p>The closed-loop control systems discussed so far have been SISO closed-loop control systems.</p>
+<p>SISO systems can be described by state space description models where the input signals and output signals are scalars. The theory for linear time-invariant control systems assumes the timing requirements 1 (equidistant input sampling) and 2 (equidistant output production), 3 and 4 (minimal/constant feedback path delay) to be satisfied by a discrete-time realization.</p>
+<p>As has been shown in section <a href="#sec-control-theory-state-space-description-models" class="quarto-xref"><span>8.3.0.1</span></a>, a constant feedback path delay = const can be compensated during controller design while variable delays are more complex and should generally be avoided.</p>
+</section>
+<section id="sec-control-theory-multiple-input-multiple-output-mimo-systems" class="level4" data-number="8.8.0.2">
+<h4 data-number="8.8.0.2" class="anchored" data-anchor-id="sec-control-theory-multiple-input-multiple-output-mimo-systems"><span class="header-section-number">8.8.0.2</span> Multiple-Input-Multiple-Output (MIMO) Systems</h4>
+<p><a href="#fig-structure-of-a-multiple-input-multiple-output-mimo-closed-loop-control-system" class="quarto-xref">Figure&nbsp;<span>8.10</span></a> depicts the structure of a MIMO closed-loop control system. Compared to the SISO closed-loop control system, m different physical quantities which are produced by the plant as outputs y_{1}(t), y_{2}(t) y_{m}(t) are sensed by m dedicated sensors and fed to the controller. The controller then produces n different input signals u_{1}(t), u_{2}(t) u_{n}(t) which are effected on the plant by n actuators. Conceptually, there are thus n<sub></sub>m signal paths leading from the output signals of the process y_{i}(t), i {1..m} to the computed input signals u_{j}(t), j {1..n}. These n<sub></sub>m signal paths are feedback paths that can be considered individually or in relation to each other.</p>
+<div id="fig-structure-of-a-multiple-input-multiple-output-mimo-closed-loop-control-system" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-structure-of-a-multiple-input-multiple-output-mimo-closed-loop-control-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/ClosedLoopControlSystem_MIMO.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;8.10: Structure of a MIMO closed-loop control system"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/ClosedLoopControlSystem_MIMO.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-structure-of-a-multiple-input-multiple-output-mimo-closed-loop-control-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.10: Structure of a MIMO closed-loop control system
+</figcaption>
+</figure>
+</div>
+<p>MIMO closed-loop control systems can be described by state space description models where the input signals and output signals are vectors of adequate dimension (i.e., , , etc.). This implies that in the state-space description model, the respective matrices also have adequate dimension. Note that the structure of the MIMO system depicted in <a href="#fig-structure-of-a-multiple-input-multiple-output-mimo-closed-loop-control-system" class="quarto-xref">Figure&nbsp;<span>8.10</span></a> can be represented in the same way as the SISO system when the scalar signals are represented as vectors. A representation of signals in MIMO systems as vectors makes sense if the signals are of the same physical type (e.g., wheel speed velocities with unit km/h, measures from redundant sensors, etc.) and can be subsumed for a more succinct graphical representation of the control system structure.</p>
+<p>In MIMO systems, two additional timing requirements can be expressed compared to SISO systems. If the output or input signals of a physical process (y_{i}(t) and u_{j}(t), respectively) are of the same physical kind (e.g., the wheel speeds from the four wheels of a passenger vehicle) they in general have the same physical dynamics. This implies the following two timing requirements:</p>
+<div class="controlapptimingreq">
+<p>The measurement variables of the physical process need to be sensed in such a way that they are in synchrony with each other and form a temporally consistent basis for the input signal computations within the controller. For this, the time delays from each of the sensors to the controller must be less than a specified maximum time delay. Formally, this can be expressed as , where d_{Sensor i Controller} denotes the delay from the acquisition of an input data at sensor i to the arrival of the data at the controller.</p>
+</div>
+<div class="controlapptimingreq">
+<p>The control signals which are computed by the controller must be temporally consistent and effected in synchrony with each other on the plant process by the actuators. For this, the time delays from the controller to each of the actuators must be less than a specified maximum time delay. Formally, this can be expressed as where d_{Controller Actuator j } denotes the delay from the production of a data at the controller to the effectuation of the data at actuator j .</p>
+</div>
+<p>If the input or output signals are of different physical kinds (e.g., pressures, temperatures, etc.) they can have different physical dynamics. The timing requirements are then rather individual timing requirements which depend on the causal relation between individual output signals y_{i}(t), i<sub></sub>{1..m} and input signals u_{j}(t), j<sub></sub>{1..n}.</p>
+<p>Examples for MIMO control systems in the automotive domain are the anti-lock braking (ABS) system or the electronic stability program (ESP). In both, the wheel speeds of all four wheels of a passenger vehicle are sensed by individual wheel speed sensors and fed to the controller. The controller then processes the measured wheel speed signals and decides whether a control action to stabilize the vehicle needs to be performed or not. This results in individual output signals for the wheel brake actuators attached to the individual wheels of the vehicle. In the case of a control action, the wheel brake actuators perform a braking action based on the control signal. For control signal computation, it is important that the acquired wheel speeds from all four wheels are temporally consistent. For control signal actuation, it is important that the computed control signals are effectuated in synchrony on the plant. Otherwise, undesired effects can occur due to unsynchronized braking actions.</p>
+<!-- Explicit placeholders for source references without permitted raster/code assets. -->
+<div id="fig-relation-of-input-and-output-signals-in-a-linear-system" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-relation-of-input-and-output-signals-in-a-linear-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/LinearPhysicalSystem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="relation of input and output signals in a linear system"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/LinearPhysicalSystem.png" class="img-fluid figure-img"></a></p>
+<figcaption>relation of input and output signals in a linear system</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/NonLinearPhysicalSystem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="relation of input and output signals in a linear system"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/NonLinearPhysicalSystem.png" class="img-fluid figure-img"></a></p>
+<figcaption>relation of input and output signals in a linear system</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relation-of-input-and-output-signals-in-a-linear-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.11: relation of input and output signals in a linear system
+</figcaption>
+</figure>
+</div>
+<div id="fig-relation-of-input-and-output-signals-in-a-non-linear-system" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-relation-of-input-and-output-signals-in-a-non-linear-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/NonLinearPhysicalSystem.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="relation of input and output signals in a non linear system"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/SystemClassification/NonLinearPhysicalSystem.png" class="img-fluid figure-img"></a></p>
+<figcaption>relation of input and output signals in a non linear system</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-relation-of-input-and-output-signals-in-a-non-linear-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.12: relation of input and output signals in a non linear system
+</figcaption>
+</figure>
+</div>
+<div id="fig-unit-step-response-of-a-second-order-system-continuous-time-domain" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-unit-step-response-of-a-second-order-system-continuous-time-domain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_ContinuousTime2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="unit step response of a second order system continuous time domain"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_ContinuousTime2.png" class="img-fluid figure-img"></a></p>
+<figcaption>unit step response of a second order system continuous time domain</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_DiscreteTime1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="unit step response of a second order system continuous time domain"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_DiscreteTime1.png" class="img-fluid figure-img"></a></p>
+<figcaption>unit step response of a second order system continuous time domain</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unit-step-response-of-a-second-order-system-continuous-time-domain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.13: unit step response of a second order system continuous time domain
+</figcaption>
+</figure>
+</div>
+<div id="fig-unit-step-response-of-a-second-order-system-discrete-time-domain" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-unit-step-response-of-a-second-order-system-discrete-time-domain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_DiscreteTime1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="unit step response of a second order system discrete time domain"><img src="assets/chapters/control-theory/Foundations/ControlSystemsBW/UnitStepResponse_DiscreteTime1.png" class="img-fluid figure-img"></a></p>
+<figcaption>unit step response of a second order system discrete time domain</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unit-step-response-of-a-second-order-system-discrete-time-domain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.14: unit step response of a second order system discrete time domain
+</figcaption>
+</figure>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-WittenmarkAstrom1990" class="csl-entry" role="listitem">
+Åström, Karl Johan, and Björn Wittenmark. 1997. <em><span class="nocase">Computer Controlled Systems: Theory and Design</span></em>. Prentice Hall Information and System Sciences Series. Prentice Hall.
+</div>
+<div id="ref-ControlSystemDesign2000" class="csl-entry" role="listitem">
+Goodwin, Graham C., Stefan F. Graebe, and Mario E. Salgado. 2000. <em>Control System Design</em>. Prentice Hall, <a href="http://www.csd.newcastle.edu.au/">http://www.csd.newcastle.edu.au/</a>.
+</div>
+<div id="ref-SchumacherLeonhard2003" class="csl-entry" role="listitem">
+Schumacher, Walter, and Werner Leonhard. 2003. <em><span class="nocase">Grundlagen der Regelungstechnik</span></em>. <span>Institut für Regelungstechnik, Technische Universität Braunschweig</span>.
+</div>
+<div id="ref-Toerngren1995b" class="csl-entry" role="listitem">
+Törngren, Martin. 27-29. Sept. 1995. <span>“On the Modeling of Distributed Real-Time Control Systems.”</span> <em>Proc. 13th IFAC Workshop on Distributed Computer Control Systems, Toulouse-Blagnac, France</em>, 27-29. Sept. 1995.
+</div>
+<div id="ref-Toerngren1995a" class="csl-entry" role="listitem">
+Törngren, Martin. 1995. <span>“<span class="nocase">Modeling and Design of Distributed Real-Time Control Applications</span>.”</span> PhD thesis, <span>Department of Machince Design, The Royal Institute of Technology, Stockholm, Sweden</span>.
+</div>
+<div id="ref-Toerngren1998" class="csl-entry" role="listitem">
+Törngren, Martin. 1998. <span>“<span class="nocase">Fundamentals of Implementing Real-Time Control Applications in Distributed Computer Systems</span>.”</span> <em>Real-Time Systems</em> (Norwell, MA, USA) 14 (3): 219–50. https://doi.org/<a href="http://dx.doi.org/10.1023/A:1007964222989">http://dx.doi.org/10.1023/A:1007964222989</a>.
+</div>
+<div id="ref-Unbehauen2000" class="csl-entry" role="listitem">
+Unbehauen, Heinz. 2000. <em>Regelungstechnik i + II</em>. Vieweg+Teubner Verlag.
+</div>
+<div id="ref-WittenmarkNilssonToerngren1996" class="csl-entry" role="listitem">
+Wittenmark, Björn, Johan Nilsson, and Martin Törngren. 1996. <span>“<span class="nocase">Timing Problems in Real-time Control Systems</span>.”</span> <em>Proceedings of the American Control Conference</em>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./related-work.html" class="pagination-link" aria-label="Related Work">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./foundations.html" class="pagination-link" aria-label="Timing Foundations">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

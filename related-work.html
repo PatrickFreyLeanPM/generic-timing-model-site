@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Related Work – A Timing Model for Real-Time Control-Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./control-theory.html" rel="next">
+<link href="./motivation-and-goals.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ed7344add5f1663e434276306a2aa159.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./related-work.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Timing Model for Real-Time Control-Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Abstract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kurzfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kurzfassung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Acknowledgments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivation-and-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./related-work.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./control-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autosar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./thesis-contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./event-trace-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-meta-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">AUTOSAR Meta-Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-graphical-notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">AUTOSAR Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-rte-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">AUTOSAR RTE API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-vfb-tracing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">AUTOSAR VFB Tracing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-timing-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">AUTOSAR Timing Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#control-engineering-domain" id="toc-control-engineering-domain" class="nav-link active" data-scroll-target="#control-engineering-domain"><span class="header-section-number">7.1</span> Control Engineering Domain</a></li>
+  <li><a href="#telecommunication-domain" id="toc-telecommunication-domain" class="nav-link" data-scroll-target="#telecommunication-domain"><span class="header-section-number">7.2</span> Telecommunication Domain</a></li>
+  <li><a href="#aerospace-domain" id="toc-aerospace-domain" class="nav-link" data-scroll-target="#aerospace-domain"><span class="header-section-number">7.3</span> Aerospace Domain</a></li>
+  <li><a href="#automotive-domain" id="toc-automotive-domain" class="nav-link" data-scroll-target="#automotive-domain"><span class="header-section-number">7.4</span> Automotive Domain</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="chapter-related-work"></a></p>
+<p>In this chapter, relevant related work from different domains of real-time computer systems (telecommunication domain, aerospace domain, automotive domain) and the control engineering domain is discussed. <a href="#fig-overview-on-relevant-related-work" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> shows an overview on the considered related work as well as the projects it originates from on a timeline. The projects are either specific targeted research projects by individual researchers, groups or companies, or public funded projects and standardization initiatives by industrial and academic consortia. In the following, the scope of these projects and their relations is also described.</p>
+<div id="fig-overview-on-relevant-related-work" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-on-relevant-related-work-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/related-work/RelatedWork/Overview4a.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;7.1: Overview on relevant related work"><img src="assets/chapters/related-work/RelatedWork/Overview4a.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-on-relevant-related-work-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Overview on relevant related work
+</figcaption>
+</figure>
+</div>
+<section id="control-engineering-domain" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="control-engineering-domain"><span class="header-section-number">7.1</span> Control Engineering Domain</h2>
+<p>Relevant research in the control engineering domain that deals with timing aspects of control applications has been performed more or less independent from the work conducted in the other domains. It is, however, well known in the control engineering domain that there can be negative influences on the control performance due to effects that can occur in a potentially distributed real-time computer systems <span class="citation" data-cites="Toerngren1998">(<a href="references.html#ref-Toerngren1998" role="doc-biblioref">Törngren 1998</a>)</span>. Such effects can blocking and preemptions of tasks and network messages, depending on the chosen scheduling strategy and their configuration. The performance-degrading effects can be non-zero constant or even time-varying delays that are effective on the feedback path, sampling jitter at the sensor(s) or actuation jitter at the actuator(s) as well as unsynchronized sampling or actuation actions if multiple sensor or actuator devices are employed. In the following, relevant related work from the control engineering domain is discussed that take timing aspects both from the control engineering perspective as well as the real-time computer systems perspective into consideration.</p>
+<section id="törngrens-work" class="level5" data-number="7.1.0.0.1">
+<h5 data-number="7.1.0.0.1" class="anchored" data-anchor-id="törngrens-work"><span class="header-section-number">7.1.0.0.1</span> Törngren’s Work</h5>
+<p>Based on the fundamentals of input-sampled discrete-time control theory, Törngren <span class="citation" data-cites="Toerngren1995a">(<a href="references.html#ref-Toerngren1995a" role="doc-biblioref">Törngren 1995</a>)</span> has firstly researched the modeling and design of discrete-time control applications <span class="citation" data-cites="AstromWittenmark1996">(<a href="references.html#ref-AstromWittenmark1996" role="doc-biblioref">Åstrøm and Wittenmark 1996</a>)</span> and their realization as distributed real-time computer systems and secondly effects induced by the latter on the control performance.</p>
+<p>Törngren defined a minimal yet sufficient framework of concepts for the modeling of the structure of control applications and the specification of their triggering behavior. The modeling concepts are based on the notion of <em>logical functions</em> that can be hierarchically aggregated. Besides that, Törngren also described what kinds of application-specific timing requirements need to be considered for control applications and how these could be represented as annotations to control application models described by means of the framework. The timing requirements described by Törngren, i.e.</p>
+<ul>
+<li><p>negligibly small or constant feedback path delay</p></li>
+<li><p>equidistant sampling and actuation actions</p></li>
+<li><p>synchronization between related sampling or actuation actions if multiple sensors or actuators are employed</p></li>
+</ul>
+<p>are the same that we derive from discrete-time control theory in section <a href="./control-theory.html#chapter-control-theory">Control Theory</a>.</p>
+<p>The link between control application design and real-time computer system implementation is the assumption that logical functions are realized by real-time tasks that are scheduled under fixed priority preemptive scheduling strategy. Törngren’s approach for the determination of timing properties is then a formula-based approach that takes specific scheduling-induced effects (blocking, preemption) of the real-time computer system into account. For an evaluation of the degree of fulfillment of the timing requirements in AUTOSAR&nbsp;systems, the approach, however, cannot be directly applied as Törngren’s framework and the concepts of AUTOSAR&nbsp;are not directly compatible.</p>
+<p>As an important observation, Törngren notes that there is an obvious gap between the control engineering and the real-time systems disciplines as discrete-time control theory and the real-time computer science have evolved separately over the years. A good overview of the framework by Törngren can be found in <span class="citation" data-cites="Toerngren1998">(<a href="references.html#ref-Toerngren1998" role="doc-biblioref">Törngren 1998</a>)</span>.</p>
+<p>The concept of describing the structure and triggering behavior of control applications by means of logical functions has later been adapted in the EAST-ADL&nbsp;(see related work in the automotive domain).</p>
+</section>
+<section id="work-by-nilsson-bastian-and-wittenmark" class="level5" data-number="7.1.0.0.2">
+<h5 data-number="7.1.0.0.2" class="anchored" data-anchor-id="work-by-nilsson-bastian-and-wittenmark"><span class="header-section-number">7.1.0.0.2</span> Work by Nilsson, Bastian and Wittenmark</h5>
+<p>In <span class="citation" data-cites="WittenmarkNilssonToerngren1996">(<a href="references.html#ref-WittenmarkNilssonToerngren1996" role="doc-biblioref">Wittenmark et al. 1996</a>)</span>, Nilsson, Wittenmark and Törngren describe timing problems of real-time control applications. Based on that, Nilsson <span class="citation" data-cites="Nilsson1998">(<a href="references.html#ref-Nilsson1998" role="doc-biblioref">Nilsson 1998</a>)</span> has researched the effects of time delays in networked control systems, i.e.&nbsp;control systems that are realized as a distributed embedded real-time computer system.</p>
+<p>Based on Nilsson’s work, Bastian <span class="citation" data-cites="Bastian1998">(<a href="references.html#ref-Bastian1998" role="doc-biblioref">Bastian 1998</a>)</span> has analyzed time delays in control loops. Control applications that can be analyzed by Bastian’s approach must fit into a specific layered structure, meaning that not all possible kinds of control applications can be analyzed.</p>
+<p>For the determination of timing properties such as the feedback path delay, Bastian introduces a formula-based approach where probability distributions for the time delays are derived. Histograms are employed to show the results of this statistical analysis. The approach assumes that all parts of a control application (i.e., sensor, controller and actuator) are executed periodically and communicate in either a synchronous or asynchronous way, depending on the relation of their triggering rates.</p>
+<p>Bastian derives timing properties also from simulations that implicitly assume a global, ideal clock. The results are visualized as runtime-oriented diagram — also referred to as time histories of delays in <span class="citation" data-cites="Wittenmark2001a">(<a href="references.html#ref-Wittenmark2001a" role="doc-biblioref">Wittenmark 2001</a>)</span> — where the development of the determined path delays are shown over time. The latter kind of diagram is akin to our Timing Oscilloscope Diagrams. Bastian and Wittenmark, however, only display path delays over time whereas we employ Timing Oscilloscope Diagrams also for the visualization of effective sampling and actuation rates as well as the synchronization between input data acquisitions by multiple sensors or output data effectuation by multiple actuators. Furthermore, it is not described how these diagrams are constructed.</p>
+</section>
+<section id="other-work" class="level5" data-number="7.1.0.0.3">
+<h5 data-number="7.1.0.0.3" class="anchored" data-anchor-id="other-work"><span class="header-section-number">7.1.0.0.3</span> Other Work</h5>
+<p>In the control engineering domain, further work has then been conducted in another direction. Cervin <span class="citation" data-cites="Cervin2003">(<a href="references.html#ref-Cervin2003" role="doc-biblioref">Cervin 2003</a>)</span> proposes the approach of feedback-scheduling where the scheduler of a real-time computer system is perceived as a process that can be dynamically controlled. The approach requires that important scheduling parameters such as the period of a task or its priority can be adjusted online, i.e.&nbsp;during runtime, in order to compensate for overload situations or degraded performance of the control applications executed by the real-time computer system. These parameters, however, cannot be adjusted in practical industrial OSEK-&nbsp;or AUTOSAR-based systems as these systems employ a static scheduling strategy (fixed priority preemptive) where the parameters are fixed before runtime. The work of Colom <span class="citation" data-cites="Colom2002">(<a href="references.html#ref-Colom2002" role="doc-biblioref">Colom 2002</a>)</span> goes into a similar direction.</p>
+</section>
+</section>
+<section id="telecommunication-domain" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="telecommunication-domain"><span class="header-section-number">7.2</span> Telecommunication Domain</h2>
+<p>Since the 1970’s, much research has been performed in the area of performance analysis of parallel and distributed computer systems. Parallel computer systems are computer systems that have more than one processing unit in a computational node. Distributed computer systems consist of multiple computational nodes that are interconnected by a network. Parallel and distributed computer systems have been developed for applications where the computation power of computer systems with a single processor was not sufficient, e.g.&nbsp;computationally intensive problems such weather forecasting, or where the application required equipment that is spatially distributed, e.g.&nbsp;the terminal stations of a banking system.</p>
+<p>In the 1980s, the telecommunications domain was the first domain to employ parallel and distributed systems in commercial products subject to mass-production (e.g., digital telephone systems). In the automotive domain, the vehicles’ electric/electronic systems have evolved to a complex distributed computer system since the early 1990s. Recently, parallel computer systems also found their way into the electric/electronic system in the form of dual-core and later multi-core electronic control units<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>Comprehensive work towards the performance analysis of parallel and distributed computer systems has been conducted since the mid 1970s to the mid 1990s at the Friedrich-Alexander University in Erlangen-Nürnberg. In the following, performance analysis of parallel and distributed computer systems is discussed based on their research that later mainly addressed the telecommunication domain.</p>
+<section id="monitoring-based-performance-analysis-of-parallel-and-distributed-computer-systems" class="level5" data-number="7.2.0.0.1">
+<h5 data-number="7.2.0.0.1" class="anchored" data-anchor-id="monitoring-based-performance-analysis-of-parallel-and-distributed-computer-systems"><span class="header-section-number">7.2.0.0.1</span> Monitoring-Based Performance Analysis of Parallel and Distributed Computer Systems</h5>
+<p>A widely employed approach to evaluate the performance of a parallel and distributed computer system is to analyze its dynamic runtime-behavior with the help of monitoring or simulation. In contrast to static analysis approaches that are based on abstracted data (e.g., best-case and worst-case execution times as in scheduling analysis approaches), monitoring-based approaches allow to observe the actually appearing behavior in a system and its timing. This is useful not only for debugging-purposes, but also for the exact determination of timing properties. This allows the evaluation of the degree of fulfillment of timing requirements at each point in time during the runtime of the system.</p>
+<p>The foundations for performance analysis of parallel and distributed computer systems are based on careful considerations of the causal and temporal ordering of events that can be monitored in such systems. It is important that the events are ordered correctly even if they are monitored in different parts of the distributed system such that safe conclusions can be drawn between causes and effects.</p>
+<p>In order to monitor the dynamic behavior of a parallel and distributed computer system, a monitoring system consisting of specific technical equipment and a software for the analysis of the monitored events is required.</p>
+<p><a href="#fig-conceptual-architecture-of-distributed-monitoring-systems" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> shows a conceptual architecture of monitoring systems for parallel and distributed computer systems.</p>
+<div id="fig-conceptual-architecture-of-distributed-monitoring-systems" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-conceptual-architecture-of-distributed-monitoring-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/related-work/RelatedWork/ArchitectureOfDistributedMonitoringSystems.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;7.2: Conceptual architecture of distributed monitoring systems (figure adapted from [@KlarEtAl1995])"><img src="assets/chapters/related-work/RelatedWork/ArchitectureOfDistributedMonitoringSystems.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-conceptual-architecture-of-distributed-monitoring-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Conceptual architecture of distributed monitoring systems (figure adapted from <span class="citation" data-cites="KlarEtAl1995">(<a href="references.html#ref-KlarEtAl1995" role="doc-biblioref">Klar et al. 1995</a>)</span>)
+</figcaption>
+</figure>
+</div>
+<p>The main parts of such a system are:</p>
+<ul>
+<li><p>A parallel, distributed monitoring system that seamlessly integrates with the parallel and distributed computer system that is to be monitored, the so-called object system. For this purpose, the “Zählmonitor” (ZM)-termed monitoring system was developed at the University of Erlangen-Nürnberg. ZM4 is the latest and most universal<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> version in a series of developments.</p></li>
+<li><p>A flexible analysis software by which the event traces from the monitoring system can be analyzed and where the results are adequately visualized. For this purpose, the analysis software package SIMPLE <span class="citation" data-cites="SIMPLEUsersGuide">(<a href="references.html#ref-SIMPLEUsersGuide" role="doc-biblioref">Mohr 1992b</a>)</span> was developed.</p></li>
+</ul>
+<p>Such a monitoring system can in principle also be used for object systems such as AUTOSAR-compliant electric/electronic vehicle systems.</p>
+<p>In our own work, we focus on</p>
+<ul>
+<li><p>the generation of software instrumentations that can be used for performance analysis in monitoring and real-time simulations of AUTOSAR&nbsp;systems. The instrumentation forms part of the monitoring system but integrates with the object system.</p></li>
+<li><p>the analysis of the event trace files obtained through monitoring or simulation and the application-specific interpretation of analysis results towards control application timing.</p></li>
+</ul>
+<p>The parts highlighted in grey in <a href="#fig-conceptual-architecture-of-distributed-monitoring-systems" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> are the fields where our work provides conceptual contributions.</p>
+</section>
+<section id="contributions-by-mohr" class="level5" data-number="7.2.0.0.2">
+<h5 data-number="7.2.0.0.2" class="anchored" data-anchor-id="contributions-by-mohr"><span class="header-section-number">7.2.0.0.2</span> Contributions by Mohr</h5>
+<p>Based on the distributed monitor system ZM4, Mohr <span class="citation" data-cites="Mohr1992">(<a href="references.html#ref-Mohr1992" role="doc-biblioref">Mohr 1992a</a>)</span> has developed a flexible software for the analysis of event trace files called SIMPLE <span class="citation" data-cites="SIMPLEUsersGuide">(<a href="references.html#ref-SIMPLEUsersGuide" role="doc-biblioref">Mohr 1992b</a>)</span>. Mohr describes the principal architecture of such an analysis software based on a layered software architecture (see <a href="#fig-layered-software-architecture-for-event-based-analysis-systems" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>). The lowest layer is the monitor layer where events are obtained from the object system and stored in event trace files. Mohr describes how event records and event trace files should be constructed such that it can be unambiguously identified when (time) and where (location) a specific event occurred. In order to obtain a single consistent event trace file from event trace files from the monitoring of a distributed computer system, Mohr describes how event trace files obtained from multiple computational nodes can be merged. This is the task of the data access layer. The selection layer offers functionality to navigate within a event trace file. The tool support layer provides general utility functions such as statistical functions. The tool layer implements the different ways how event traces can be analyzed. This includes event trace validation, statistical analyses, and visualizations of the runtime behavior of the system. SIMPLE offers different kinds of statistical diagrams (e.g., histograms) and runtime-oriented diagrams (e.g., state-time diagrams, Gantt diagrams) to visualize analysis results.</p>
+<div id="fig-layered-software-architecture-for-event-based-analysis-systems" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-layered-software-architecture-for-event-based-analysis-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/related-work/RelatedWork/ArchitectureOfAnalysisSoftware3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;7.3: Layered software architecture for event-based analysis systems (figure adapted from [@Mohr1992])"><img src="assets/chapters/related-work/RelatedWork/ArchitectureOfAnalysisSoftware3.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-layered-software-architecture-for-event-based-analysis-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: Layered software architecture for event-based analysis systems (figure adapted from <span class="citation" data-cites="Mohr1992">(<a href="references.html#ref-Mohr1992" role="doc-biblioref">Mohr 1992a</a>)</span>)
+</figcaption>
+</figure>
+</div>
+<p>The focus of our work is mostly on the tool layer where we provide new algorithms to analyze chains of cause and effect and new forms of runtime-oriented diagrams (Timing Oscilloscope Diagrams) to adequately visualize the results. The latter are comparable to the runtime-oriented diagrams provided by SIMPLE, however, they have been tailored to show the timing properties of control applications rather than reactive real-time applications as in the case of SIMPLE.</p>
+</section>
+<section id="contributions-by-lemmen" class="level5" data-number="7.2.0.0.3">
+<h5 data-number="7.2.0.0.3" class="anchored" data-anchor-id="contributions-by-lemmen"><span class="header-section-number">7.2.0.0.3</span> Contributions by Lemmen</h5>
+<p>Lemmen <span class="citation" data-cites="Lemmen2000">(<a href="references.html#ref-Lemmen2000" role="doc-biblioref">Lemmen 2000</a>)</span> developed concepts to extend the monitoring-based performance analysis as described by Klar et al. <span class="citation" data-cites="KlarEtAl1995">(<a href="references.html#ref-KlarEtAl1995" role="doc-biblioref">Klar et al. 1995</a>)</span> through a specification-driven concept that allows to obtain an instrumentation for the relevant events and actions of an object system based on a formal specification.</p>
+<p>In the telecommunication domain, the Specification and Description Language (SDL) <span class="citation" data-cites="SDL1992">(<a href="references.html#ref-SDL1992" role="doc-biblioref">CCITT 1992a</a>)</span> is used to specify the structure and execution behavior of systems under development. SDL employs processes that communicate via messages. Message Sequence Charts (MSC) <span class="citation" data-cites="MSC1992">(<a href="references.html#ref-MSC1992" role="doc-biblioref">CCITT 1992b</a>)</span> are used in combination with SDL to describe the sequence of messages exchanged between system components as well as the internal states of relevant processes based on a logical time axis. MSCs specify the causal relations between messages and processes.</p>
+<p>Lemmen’s concepts complement the functional specification means provided by SDL/MSC such that the relevant events and actions that need to be monitored for an adequate behavioral abstraction of the object system can be automatically obtained.</p>
+<p>As telecommunication systems modeled by means of SDL/MSC are inherently reactive real-time computer systems (parallel and distributed), work towards the formal description of timing requirements has only be conducted for this class of real-time applications. Timing requirements of control applications have not been considered.</p>
+</section>
+<section id="contributions-by-münzenberger" class="level5" data-number="7.2.0.0.4">
+<h5 data-number="7.2.0.0.4" class="anchored" data-anchor-id="contributions-by-münzenberger"><span class="header-section-number">7.2.0.0.4</span> Contributions by Münzenberger</h5>
+<p>Based on the foundations of event-based monitoring of parallel and distributed computer systems, i.e.&nbsp;events and the causal and temporal ordering principles of these, Münzenberger et al. <span class="citation" data-cites="MuenzenbergerEtAl2002">(<a href="references.html#ref-MuenzenbergerEtAl2002" role="doc-biblioref">Münzenberger et al. 2002</a>)</span> introduce a formal clock model that allows an exact characterization of different types of clocks (ideal clock, real clocks, discrete and derived counters). The formal clock model is the basis for the simulation of the timing behavior of parallel and distributed computer systems and consequently for the possibility to quickly and efficiently conduct performance evaluations in the planing phase and parallel to the development phase of such systems. The formal clock model is introduced in more detail in section <a href="timing-requirements.html#sec-timing-requirements-clocks" class="quarto-xref"><span>12.3</span></a> and used as a basis for our timing model for AUTOSAR.</p>
+<p>Münzenberger <span class="citation" data-cites="Muenzenberger2004">(<a href="references.html#ref-Muenzenberger2004" role="doc-biblioref">Ralf Münzenberger 2004</a>)</span> furthermore uses the formal clock model as a basis to specify real-time requirements based on events. Events are bound to clocks that are formally characterized such that the readings of the clock (i.e., the time-stamps of the events) become comparable, enabling the determination of timing properties. Furthermore, effects such as clock drift can be analyzed.</p>
+<p>The concepts introduced by Münzenberger for the specification of timing requirements assumes that events of a <em>releasing event class</em> are related to events of a <em>demanded event class</em> through a logical condition and associated with a time bound. The concept is suited for reactive real-time applications such as those found in the telecommunications domain. Münzenberger has integrated his concept of formally specified clocks and the specification of timing requirements based on events bound to clocks with SDL. While the concept allows the specification of timing requirements for reactive real-time applications. it is not directly suited for control applications as with the two event classes alone that are used in a timing requirement specification (releasing events, demanded events), signal paths cannot be adequately specified. For this, transitive causal relations between events need to be considered which are not supported.</p>
+</section>
+</section>
+<section id="aerospace-domain" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="aerospace-domain"><span class="header-section-number">7.3</span> Aerospace Domain</h2>
+<p>Within the Aerospace domain, there is one notable stream of research and standardization in the field of distributed embedded real-time computer systems that also deals with timing aspects to some extent: These are MetaH and AADL.</p>
+<section id="metah-by-honeywell" class="level5" data-number="7.3.0.0.1">
+<h5 data-number="7.3.0.0.1" class="anchored" data-anchor-id="metah-by-honeywell"><span class="header-section-number">7.3.0.0.1</span> MetaH by Honeywell</h5>
+<p>MetaH is a language and toolset for modeling the software- and hardware-related artifacts of an embedded real-time application, and for the integration of both into a complete system. The concepts were originally developed by Honeywell Technology in the late 1980’s. The language and toolset has been developed within a Domain-Specific Software Architecture program funded by DARPA between 1991 and 1996. In a follow-up project between 1997 and 1999 in the Evolutionary Design of Complex Systems program, the MetaH toolset was extended.</p>
+<p>At the time of the development of MetaH, available commercial tools were primarily tailored for the telecommunications domain <span class="citation" data-cites="MetaH2000">(<a href="references.html#ref-MetaH2000" role="doc-biblioref">Software Engineering Institute (SEI) of Carnegie Mellon University 2000</a>)</span>. MetaH was developed to target the Aerospace domain where it also had its widest applications, mainly in demonstrator projects, but not in commercial products. Since the beginning of the 2000’s, MetaH has first been renamed to the Avionics Architecture &amp; Design Language (AADL) which has then been renamed to Architecture Analysis &amp; Design Language (AADL). The latter is standardized and further developed by the Society of Automotive Engineers (SAE). A technical and historical overview on MetaH and the transition to AADL can be found in <span class="citation" data-cites="MetaH2000">(<a href="references.html#ref-MetaH2000" role="doc-biblioref">Software Engineering Institute (SEI) of Carnegie Mellon University 2000</a>)</span>.</p>
+</section>
+<section id="architecture-analysis-and-design-language-by-society-of-automotive-engineers" class="level5" data-number="7.3.0.0.2">
+<h5 data-number="7.3.0.0.2" class="anchored" data-anchor-id="architecture-analysis-and-design-language-by-society-of-automotive-engineers"><span class="header-section-number">7.3.0.0.2</span> Architecture Analysis and Design Language by Society of Automotive Engineers</h5>
+<p>The Architecture Analysis and Design Language (AADL, <span class="citation" data-cites="AADL">(<a href="references.html#ref-AADL" role="doc-biblioref">Society of Automotive Engineers (SAE), n.d.</a>)</span>, <span class="citation" data-cites="AADLFeilerEtAl">(<a href="references.html#ref-AADLFeilerEtAl" role="doc-biblioref">Feiler et al. 2006</a>)</span>) is a domain-specific language for the description of software-based embedded real-time applications, originally developed for the aerospace domain, but in principle also applicable to the automotive domain. It is the successor of MetaH and standardized in the Society of Automotive Engineers (SAE) standard AS5506 <span class="citation" data-cites="AADL_AS5506">(<a href="references.html#ref-AADL_AS5506" role="doc-biblioref">Society of Automotive Engineers (SAE) 2004</a>)</span>.</p>
+<p>AADL&nbsp;provides concepts for modeling the software- and hardware-related artifacts of an embedded real-time application, and for the integration of both into a complete system. Systems described by means of AADL&nbsp;can be analyzed with respect to different non-functional properties such as performance and timing, but also safety, security and energy consumption. Performance evaluations based on simulation and/or monitoring are, however, not addressed by AADL.</p>
+<p>AADL&nbsp;models are described by means of <em>components</em>, where a component belongs to one of three categories: application software, execution platform, or composite.</p>
+<p>A specific concept of AADL&nbsp;is the concept for modeling so-called <em>flows</em>. A flow is an externally observable information path in a system. In application software components, flows are described by means of <em>flow sources</em>, <em>flow paths</em> and <em>flow sinks</em>. Flow paths can be annotated with timing properties to express the time it takes for data to travel along the path.</p>
+<p>In <span class="citation" data-cites="AADLFlowLatencyAnalysis">(<a href="references.html#ref-AADLFlowLatencyAnalysis" role="doc-biblioref">Feiler and Hansson 2007</a>)</span>, Feiler and Hansson present a flow latency analysis framework for AADL&nbsp;that allows the determination of “the end-to-end latency and age of signal stream data as well as their jitter.” The flow latency analysis framework targets control applications as these have timing requirements firstly on the latency between correlated sampling and actuation actions between sensors and actuators and secondly on the maintenance of constant sampling and actuation rates.</p>
+<p>While the flow analysis framework addresses the right application-specific timing requirements for discrete-time control applications, it fails to provide a suitable means for the exact determination of the corresponding timing properties: firstly, only best-case and worst-case analyses can be conducted through which the application-specific timing requirements of control applications are not adequately addressed, and secondly only a limited set of AADL&nbsp;systems can be analyzed as the formula-based approach does not consider all modeling options that AADL&nbsp;provides. Furthermore, the calculations performed by the flow latency analysis plug-in of OSATE, the &nbsp;Open Source AADL&nbsp;Tool Environment, which provides an implementation of the flow analysis framework are hardly retraceable.</p>
+<p>Similar to AUTOSAR&nbsp;and EAST-ADL, AADL&nbsp;employs a component-based approach that allows the structuring of an application into components that can be hierarchically aggregated. The concept of flow paths that is included in AADL&nbsp;is also hierarchical as flow paths through a component can be composed from other flow paths of contained components. We provide a similar concept for AUTOSAR&nbsp;for the formal description of signal paths. This allows an adequate description of application-specific timing requirements, especially those of control applications.</p>
+</section>
+</section>
+<section id="automotive-domain" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="automotive-domain"><span class="header-section-number">7.4</span> Automotive Domain</h2>
+<p>In the automotive domain, due to the high pressure to reduce costs, vehicle manufacturers (OEMs) and their Tier-1 suppliers tightly collaborate. Much work is performed in joint initiatives such as public funded projects for applied research or standardization initiatives to agree on common concepts. The joint initiatives are conducted by consortia of both industrial partners (OEMs, Tier-1 suppliers, tool vendors), research institutes and universities. In the following, the scopes and relations of several of these initiatives that are relevant for our work are described.</p>
+<section id="east-eea-east-adl" class="level5" data-number="7.4.0.0.1">
+<h5 data-number="7.4.0.0.1" class="anchored" data-anchor-id="east-eea-east-adl"><span class="header-section-number">7.4.0.0.1</span> EAST-EEA&nbsp;(EAST-ADL)</h5>
+<p>In the early 2000’s, the automotive industry was facing the problem of growing complexity in automotive electric/electronic systems development. Software was in general specifically developed for single-purpose, dedicated electronic control units (ECUs). Application software realizing vehicle functions (e.g., control applications) that were in principal independent of a specific vehicle could neither be reused in other projects nor easily be migrated to another ECU. Reasons for this are microcontroller-specific implementations as well as a tight coupling of the application software realizing vehicle functions and the platform software of the ECU on which the application software is executed. In order to manage the growing development complexity, new concepts tailored for the automotive domain were required. A consortium of several industrial companies (OEMs, Tier-1’s, tool vendors) as well as research institutes and universities was established, and a joint public funded research project called EAST-EEA&nbsp;<span class="citation" data-cites="EAST-EEA2005">(<a href="references.html#ref-EAST-EEA2005" role="doc-biblioref">ITEA Project No. 00009 2005a</a>)</span> was conducted from 2001 to 2004.</p>
+<p>At its center, the EAST-EEA&nbsp;project defined an <em>ontology of system models</em>, i.e.&nbsp;a set of system models that built on each other, each representing the relevant aspects for the development of electronic vehicle features and functions of a complete vehicle at a different level of abstraction. A system model on a certain level of abstraction is interpreted as the system being represented at a specific stage of a development. The ontology of system models comprised five abstraction levels: vehicle feature level, analysis level, design level, implementation level and operational level. The architectures on the analysis and design level represent the functionalities of a vehicle in different granularities by means of logical functions. The architecture on the implementation level represents the functionalities in terms of software and hardware entities. The operational level contains the actual artifacts representing the electric/electronic vehicle system, i.e.&nbsp;the hardware platforms and the code that is running on them.</p>
+<p>The modeling concepts for describing the different architectures are described in the EAST-ADL&nbsp;<span class="citation" data-cites="EAST-EEA2004">(<a href="references.html#ref-EAST-EEA2004" role="doc-biblioref">ITEA Project No. 00009 2005b</a>)</span>, the architecture description language defined by the EAST-EEA&nbsp;project. Influences from Törngren’s work can be found in the modeling concepts for function architectures <span class="citation" data-cites="EAST-EEA2004">(<a href="references.html#ref-EAST-EEA2004" role="doc-biblioref">ITEA Project No. 00009 2005b</a>)</span>. Logical functions are used to specify the structure and triggering behavior of the vehicle functions to be realized in the electric/electronic (E(/E) system (e.g, control applications). However, as the means to specify application-specific timing requirements where informal in Törngren’s work, these were not introduced into the EAST-ADL.</p>
+<p>Besides the modeling concepts that are part of the EAST-ADL, the EAST-EEA&nbsp;project also defined a middleware-centric ECU software architecture for automotive electronic control units (ECUs) <span class="citation" data-cites="EAST-EEA2003">(<a href="references.html#ref-EAST-EEA2003" role="doc-biblioref">Thurner et al. 2003</a>)</span>. The idea was to separate and thus decouple the application-software that realizes the vehicle functions from the underlying platform software (operating system, communication stack, I/O drivers) by means of a middleware transparent to the application software. This enables the reuse of application software in different development platforms and over different projects as well as ease the migration of application software between electronic control units. The middleware-centric ECU software architecture was then a primary target for standardization by the AUTOSAR&nbsp;initiative.</p>
+<p>A limitation of the EAST-ADL&nbsp;is that it does not contain any concepts for the description of application-specific timing requirements or how any timing related engineering information could be handled.</p>
+</section>
+<section id="atesst-east-adl2" class="level5" data-number="7.4.0.0.2">
+<h5 data-number="7.4.0.0.2" class="anchored" data-anchor-id="atesst-east-adl2"><span class="header-section-number">7.4.0.0.2</span> ATESST&nbsp;(EAST-ADL2)</h5>
+<p>The ATESST&nbsp;project <span class="citation" data-cites="ATESST">(<a href="references.html#ref-ATESST" role="doc-biblioref">The ATESST Consortium 2006 - 2008</a>)</span> was the successor of the EAST-EEA&nbsp;project and was conducted from 2006 to 2008. At that time, the AUTOSAR&nbsp;consortium has already released concepts that formerly formed substantial aspects of the EAST-EEA&nbsp;system model. These are firstly concepts used on the implementation level and the operational level, and secondly the notion of the layered ECU software architecture. Furthermore, other standardization bodies such as the Object Management Group (OMG) have released updates of the Unified Modeling Language (UML2.0) <span class="citation" data-cites="UML20Superstructure">(<a href="references.html#ref-UML20Superstructure" role="doc-biblioref">Object Management Group (OMG) 2005</a>)</span> as well as a specific profile called &nbsp;(Systems Modeling Language) <span class="citation" data-cites="OMG_SYSML10">(<a href="references.html#ref-OMG_SYSML10" role="doc-biblioref">Object Management Group (OMG) 2008</a>)</span> for systems engineering.</p>
+<p>The objectives of the ATESST&nbsp;project were thus:</p>
+<ul>
+<li><p>to align the concepts of the EAST-ADL&nbsp;from the EAST-EEA&nbsp;project with the latest concepts of the AUTOSAR&nbsp;standard at that time. For this, the meta-modeling approach chosen by AUTOSAR&nbsp;for the formalization of its concepts was adapted to the EAST-ADL, and the proprietary concepts on the operational level and implementation level of the EAST-EEA&nbsp;system model were replaced by the corresponding AUTOSAR&nbsp;concepts.</p></li>
+<li><p>to align the concepts of the EAST-ADL&nbsp;with the concepts of . This was achieved by basing the functional modeling concepts of the EAST-ADL&nbsp;on concepts lend from &nbsp;through the integration of both meta-models.</p></li>
+<li><p>to align the EAST-ADL&nbsp;with . A -profile was defined such that the EAST-ADL2&nbsp;could be used in off-the-shelf &nbsp; modeling tools that support &nbsp;profiles.</p></li>
+</ul>
+<p>The efforts of the ATESST&nbsp;project resulted in the updated version of the EAST-ADL, the EAST-ADL2&nbsp;<span class="citation" data-cites="ATESST2008">(<a href="references.html#ref-ATESST2008" role="doc-biblioref">ITEA Project No. 00009 2008</a>)</span>.</p>
+<p>The EAST-ADL2&nbsp;also contains further concepts that go beyond the original concepts of the EAST-ADL&nbsp;and AUTOSAR&nbsp;<span class="citation" data-cites="FreyEtAl2008">(<a href="references.html#ref-FreyEtAl2008" role="doc-biblioref">Frey et al. 2008</a>)</span>. This includes a concept for describing timing requirements orthogonal to functional models (analysis and design level) or software architecture models (implementation level, i.e.&nbsp;AUTOSAR). Timing requirements are annotated to system model artifacts by means of chains of concatenated events where the events point to ports of the function or software entities. While the general ideas go in the right direction, the solutions provided in the EAST-ADL2&nbsp;are, however, technically not sound as the concepts to express chains of cause and effects are not precise. For example, it is not possible to generate an instrumentation for simulation or monitoring such that the degree of fulfillment of the timing requirements can be evaluated.</p>
+<p>The notion of refinement of system models (i.e., from an analysis level model over a design level model to an implementation level model) is also reflected in how timing requirements are treated: timing requirements from a system model on a higher architecture abstraction level are to be refined into timing requirements on a system model on a lower architecture abstraction level.</p>
+<p>A concrete concept for the determination of timing properties — be the concept based on analysis, simulation, or monitoring — is, however, missing in the EAST-ADL2. The EAST-ADL2&nbsp;thus only insufficiently supports the use-case of evaluating the degree of fulfillment of application-specific timing requirements.</p>
+</section>
+<section id="autosar" class="level5" data-number="7.4.0.0.3">
+<h5 data-number="7.4.0.0.3" class="anchored" data-anchor-id="autosar"><span class="header-section-number">7.4.0.0.3</span> AUTOSAR</h5>
+<p>In 2003, the AUTomotive Open System ARchitecture (AUTOSAR) initiative <span class="citation" data-cites="AUTOSAR">(<a href="references.html#ref-AUTOSAR" role="doc-biblioref">AUTOSAR 2006</a>)</span> was established as an industrial standardization organization. The goal was to standardize substantial non-competitive aspects of automotive embedded systems development in order to reduce development complexity and consequently development time and costs. AUTOSAR&nbsp;is the successor of several previously existing automotive standards such as OSEK/VDX <span class="citation" data-cites="OSEKVDX">(<a href="references.html#ref-OSEKVDX" role="doc-biblioref">OSEK Steering Committee</a>)</span>, CAN <span class="citation" data-cites="CAN_ISO11898">(<a href="references.html#ref-CAN_ISO11898" role="doc-biblioref">Standardization (ISO) 2003-2007</a>)</span> <span class="citation" data-cites="CAN_SAEJ2284">(<a href="references.html#ref-CAN_SAEJ2284" role="doc-biblioref">Automotive Engineers (SAE) International 2002</a>)</span>, Flexray <span class="citation" data-cites="Flexray">(<a href="references.html#ref-Flexray" role="doc-biblioref">FlexRay Consortium</a>)</span>, and LIN <span class="citation" data-cites="LIN">(<a href="references.html#ref-LIN" role="doc-biblioref">LIN Consortium</a>)</span>, and integrates them into a rigorous industry standard. While the concepts of these standards where integrated into AUTOSAR, the previous standardization bodies discontinued the further development of their concepts (e.g., OSEK/VDX).</p>
+<p>The main achievements of AUTOSAR&nbsp;are</p>
+<ul>
+<li><p>the standardized, layered ECU software architecture with its middleware layer, the so-called Runtime Environment (RTE),</p></li>
+<li><p>a software component technology for the description of application software, supporting hierarchical software architectures and different communication patterns,</p></li>
+<li><p>and a methodology that describes how to built AUTOSAR-compliant systems.</p></li>
+</ul>
+<p>For the middleware-based, layered ECU software architecture, AUTOSAR&nbsp;was inspired by ideas from the EAST-EEA&nbsp;project. However, not all concepts developed within the EAST-EEA&nbsp;project were adapted. For example, the concepts for functional modeling that were part of the EAST-ADL&nbsp;were not considered. The focus of AUTOSAR&nbsp;is on the lower abstraction levels of the EAST-EEA&nbsp;system model, i.e.&nbsp;implementation level and operational level.</p>
+<p>For its software component technology, AUTOSAR&nbsp;was inspired by concepts of the MSR-SW&nbsp;standard <span class="citation" data-cites="MSRSW_v2.3.0">(<a href="references.html#ref-MSRSW_v2.3.0" role="doc-biblioref">Manufacturer Supplier Relationship (MSR) Consortium, MEDOC Group 2004</a>)</span>. MSR-SW&nbsp;contains concepts for the modeling of hierarchical application software architectures and an XML-based data exchange format to ease the exchange of engineering information between vehicle manufacturers and suppliers. However, MSR-SW&nbsp;is restricted to single-ECU systems while AUTOSAR&nbsp;addresses single-ECU systems and distributed systems.</p>
+<p>The AUTOSAR&nbsp;initiative has undertaken several approaches towards the definition of concepts that form a timing model. However, none of these approaches has led to sound concepts yet that enable developers of AUTOSAR&nbsp;systems to evaluate the degree of fulfillment of application-specific timing requirements. In the following, the approaches are briefly discussed.</p>
+<p>In 2004/2005, a first internal working group was established that discussed problems and potential solutions around the description of timing requirements and the determination of timing properties. The group, however, failed to provide a solution that was officially part of the standard. It was argued that the problems were subject to research and could not be solved directly by the standardization body. However, as no intermediate results (e.g., a problem specification report) were released by AUTOSAR, the research communities could not attack this problem directly and propose a solution. Timing remained an open problem.</p>
+<p>Towards the release 3.0/3.1 of AUTOSAR&nbsp;(2006), a Timing Model for AUTOSAR&nbsp;has been proposed as part of the specification of the Virtual Functional Bus (VFB) <span class="citation" data-cites="AUTOSAR_R30_VFB">(<a href="references.html#ref-AUTOSAR_R30_VFB" role="doc-biblioref">AUTOSAR 2008</a>)</span>. However, this timing model has been explicitly marked as being informal and provided for information only. We have identified several problems with respect to the proposed concepts for the timing model. First of all, the concrete events that are described in the timing model are not precise. It is unclear when (time) and where (location) these events occur in an AUTOSAR&nbsp;system. This can lead to ambiguous signal path descriptions. Another problem with respect to the AUTOSAR&nbsp;communication patterns is that only two out of three communication patterns are considered (Inter-Runnable communication is not treated). A further problem is that possible effects of the implicit and explicit Sender/Receiver communication patterns on the timing behavior are not covered. The latter, however, is important to adequately deal with differences in the timing behavior due to the concrete choice of Sender/Receiver communication pattern. The timing model furthermore lacks concepts to express application-specific timing requirements such as those that we derived for control applications. It is thus not possible to specify application-specific timing requirements of this important class of real-time applications. Also, it is unclear how corresponding timing properties can be determined such that the degree of fulfillment of the timing requirements can be evaluated.</p>
+<p>From 2007 to 2009, a joint public funded project called &nbsp;(TIming MODel) <span class="citation" data-cites="TIMMO">(<a href="references.html#ref-TIMMO" role="doc-biblioref">TIMMO (TIming MODel) 2007 - 2009</a>)</span> was conducted by a consortium of industrial partners of the automotive domain (OEMs, Tier-1’s, tool vendors) and universities. The objective was to define a timing model for automotive embedded systems development and to describe a methodology how timing-related engineering information could be handled over the development phases. Rather than inventing a new architecture description language, it was decided to take the EAST-ADL2&nbsp;and AUTOSAR&nbsp;as a reference architecture and to define new concepts based on these.</p>
+<p>The results of the &nbsp;project are firstly the Timing Augmented Description Language () that is based on EAST-ADL2&nbsp;and AUTOSAR, and secondly a methodology that describes how to apply the .</p>
+<p>The &nbsp;contains concepts to describe timing requirements based on chains of events, also referred to as <em>timing-chains</em>. The &nbsp;specific events that are used by timing chains refer to structural elements in an EAST-ADL2&nbsp;function architecture in an AUTOSAR&nbsp;software architecture. The problem with this is that there is no clear foundation for when and where these events occur, or for how such events can be monitored. Indeed, when it comes to monitoring such kinds of events in a real-time system, there are many open questions such as where to place instrumentation instructions in the source code of an AUTOSAR&nbsp;system.</p>
+<p>The concept of &nbsp;timing chains is to concatenate segments of timing chains to timing chains reaching from a sensor to an actuator. Unfortunately, the developed concepts do not integrate well with the concepts that allow the establishment of function hierarchies in EAST-ADL2&nbsp;or software component hierarchies in AUTOSAR. This is problematic as it is then not possible to further use this information, e.g.&nbsp;in order to obtain an instrumentation for monitoring or simulation.</p>
+<p>The &nbsp;methodology describes how engineering information is derived and passed over between the different stages of a development. For the latter, the abstraction levels of the EAST-ADL2&nbsp;were interpreted as different stages of a development.</p>
+<p>In 2008/2009, a second internal working group was established within the AUTOSAR&nbsp;consortium. Due to a vivid exchange between this second internal working group and the &nbsp; project, the AUTOSAR&nbsp;concepts are very akin to the &nbsp;concepts. The results of that working group now form part of the most recent release 4.0 of the AUTOSAR&nbsp;standard (begin of 2010). The concepts, however, suffer from the same deficiencies as the .</p>
+<p>In summary, we can state that there have been several approaches towards a timing model for AUTOSAR, however, none of them has provided a sound solution yet. The idea to describe timing requirements based on chains of events that denote signal paths is in principle the same as we follow in our work. However, while our work targets the simulation and monitoring with the help of instrumentations that are generated from a formal specification in order to then analyze the event trace files and determine appropriate timing properties, the existing ideas try to integrate concepts from formal timing analysis approaches (e.g.&nbsp;scheduling analysis). The latter, however, does not work out properly as the approach has only conceptually been described so far, but not technically evaluated or demonstrated. The technical realization of these ideas is also not satisfying as it is unclear how to work with the information that can be specified by the official AUTOSAR&nbsp;or &nbsp;concepts. The integration of the new timing model concepts with existing concepts from AUTOSAR&nbsp;is also not very well achieved as it entails ambiguities. Furthermore, the considered timing requirements only focus on reactive real-time applications and do not adequately consider application-specific timing requirements of control applications which are important in the automotive domain.</p>
+</section>
+<section id="other-related-work-and-tools" class="level5" data-number="7.4.0.0.4">
+<h5 data-number="7.4.0.0.4" class="anchored" data-anchor-id="other-related-work-and-tools"><span class="header-section-number">7.4.0.0.4</span> Other Related Work and Tools</h5>
+<p>Besides the so far discussed related work, there is further related work that has been conducted and which should be mentioned. Also, there are tools that are based on similar concepts compared to AUTOSAR&nbsp;as well as tools that are comparable to the monitoring-based performance analysis tools in the telecommunication domain. These are also described in the following.</p>
+</section>
+<section id="ascet" class="level5" data-number="7.4.0.0.5">
+<h5 data-number="7.4.0.0.5" class="anchored" data-anchor-id="ascet"><span class="header-section-number">7.4.0.0.5</span> ASCET</h5>
+<p>ASCET&nbsp;<span class="citation" data-cites="ASCET">(<a href="references.html#ref-ASCET" role="doc-biblioref">ETAS GmbH 2010</a>)</span> is tool suite from ETAS GmbH for the specification, design and implementation (by means of automatic code generation) of automotive ECU software. ASCET&nbsp;is based on concepts developed by Eppinger <span class="citation" data-cites="Eppinger1993">(<a href="references.html#ref-Eppinger1993" role="doc-biblioref">Eppinger 1993</a>)</span> and Bosch Corporate Research (Bosch CR) in the late 1980’s and early 1990’s.</p>
+<p>For behavioral specifications, ASCET&nbsp;provides graphical means in terms of block diagram and state machine specifications (akin to Matlab/Simulink <span class="citation" data-cites="TheMathworks_Simulink">(<a href="references.html#ref-TheMathworks_Simulink" role="doc-biblioref">The MathWorks a</a>)</span> and Stateflow <span class="citation" data-cites="TheMathworks_Stateflow">(<a href="references.html#ref-TheMathworks_Stateflow" role="doc-biblioref">The MathWorks b</a>)</span> from The MathWorks), or the proprietary Embedded Software Description Language (ESDL)&nbsp;as a textual notation. For the specification of software architectures, ASCET&nbsp;provides own modeling concepts to abstract from C-code implementations. These concepts are used in combination with each other in a specific way: an ASCET-project represents an ECU software development project that consists of single-instantiable components termed ASCET-modules. ASCET-classes are components that can be instantiated one or multiple times within such modules. ASCET-modules contain so-called processes that operate on messages that live in a global name-space and that can be send or received by processes in other modules.</p>
+<p>ASCET&nbsp;is akin to AUTOSAR&nbsp;in multiple senses:</p>
+<ul>
+<li><p>Firstly, ASCET&nbsp;provides means to specify hierarchical software architectures by means of components. Modules and classes are comparable with atomic and composite software components in AUTOSAR.</p></li>
+<li><p>Secondly, ASCET&nbsp;contains a concept to prevent from data-inconsistencies that can occur due to read/write conflicts of processes intending to access the same message in parallel. The concept is to automatically provide message-copies to processes where a potential read/write conflict can occur. The message-copies are automatically provided through code generation. A similar concept is realized by the Runtime Environment in AUTOSAR&nbsp;ECU systems when Runnable Entities communicate via implicit Sender/Receiver communication.</p></li>
+</ul>
+<p>While ASCET&nbsp;is akin to AUTOSAR, however, it does not provide concepts to specify application-specific timing requirements either. It is thus not possible to adapt a an existing solution from ASCET&nbsp;to AUTOSAR.</p>
+</section>
+<section id="spidertitus" class="level5" data-number="7.4.0.0.6">
+<h5 data-number="7.4.0.0.6" class="anchored" data-anchor-id="spidertitus"><span class="header-section-number">7.4.0.0.6</span> Spider/TITUS</h5>
+<p>The Spider/TITUS tool suite <span class="citation" data-cites="EisenmannEtAl1997">(<a href="references.html#ref-EisenmannEtAl1997" role="doc-biblioref"><span class="nocase">al.</span> 1997</a>)</span> was developed in a joint project between ETAS GmbH, Vector Informatik GmbH and Daimler AG and addressed the need for a divide and conquer approach for the application software of distributed automotive ECU software. While the Spider/TITUS tools suite has several concepts which are conceptually akin to AUTOSAR, e.g.&nbsp;components that can be hierarchically aggregated into a software architecture, it was never developed as a commercial product and remained a research prototype tool. The Spider/TITUS tool suite does also not provide concepts to describe application-specific timing requirements. It is thus also not possible to adapt an existing solution to AUTOSAR.</p>
+</section>
+<section id="performance-analysis-tools-in-the-automotive-industry" class="level5" data-number="7.4.0.0.7">
+<h5 data-number="7.4.0.0.7" class="anchored" data-anchor-id="performance-analysis-tools-in-the-automotive-industry"><span class="header-section-number">7.4.0.0.7</span> Performance Analysis Tools in the Automotive Industry</h5>
+<p>Although monitoring-based performance analysis is not widely employed in the automotive industry, there exist tools that allow to monitor and debug automotive ECU systems. For example, &nbsp;<span class="citation" data-cites="RTA_TRACE">(<a href="references.html#ref-RTA_TRACE" role="doc-biblioref">ETAS GmbH 2006</a>)</span> from ETAS GmbH is a monitoring solution for OSEK-based automotive electronic control units. The monitoring instrumentation directly integrates with the real-time operating systems such that interesting events such as the start or termination of tasks can be monitored.</p>
+<p>In principle, &nbsp;has a similar architecture compared to ZM4/SIMPLE, except that it targets single ECU systems rather than distributed and parallel computer systems. While an extension of &nbsp;towards parallel and distributed real-time systems would be possible, it is not the objective of our work.</p>
+<p>As the efforts to develop a distributed monitoring system such as ZM4 based on &nbsp;is very high (e.g., the high efforts in developing suitable hardware interfaces), we have focussed on single-ECU AUTOSAR&nbsp;systems and used &nbsp;for our experiments and the case study. For distributed AUTOSAR&nbsp;systems, our concept requires a distributed monitoring system as for example ZM4. The analysis algorithms that we developed could be integrated in SIMPLE. As an alternative, &nbsp;could be extended by concepts to establish a global time base based on synchronized measurement clocks. As interface to the ECU, an ETK-device<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> could be used. ETK-devices are widely used as high-performance ECU access devices together with measurement and calibration software in order to adjust the parameters of automotive vehicle functions.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-EisenmannEtAl1997" class="csl-entry" role="listitem">
+<span class="nocase">al., J. Eisenmann et.</span> 1997. <span>“<span class="nocase">Entwurf und Implementierung von Fahrzeugsteuerungsfunktionen auf Basis der TITUS Client Server Architektur</span>.”</span> <em>VDI Berichte</em> 1374: 399–425.
+</div>
+<div id="ref-AstromWittenmark1996" class="csl-entry" role="listitem">
+Åstrøm, Karl Johan, and Björn Wittenmark. 1996. <em><span class="nocase">Computer-Controlled Systems: Theory and Design</span></em>. 3rd edition. <span>Prentice Hall</span>.
+</div>
+<div id="ref-CAN_SAEJ2284" class="csl-entry" role="listitem">
+Automotive Engineers (SAE) International, Society of. 2002. <em><span class="nocase">High Speed CAN (HSC) for Vehicle Applications</span></em>. Society of Automotive Engineers (SAE) International.
+</div>
+<div id="ref-AUTOSAR" class="csl-entry" role="listitem">
+AUTOSAR. 2006. <em><span>AUTomotive Open System Architecture</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_R30_VFB" class="csl-entry" role="listitem">
+AUTOSAR. 2008. <em><span class="nocase">Specification of the Virtual Functional Bus (Release 3.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-Bastian1998" class="csl-entry" role="listitem">
+Bastian, Ben. 1998. <span>“<span class="nocase">Analysis of time delays in synchronous control loops</span>.”</span> Master thesis, Department of Automatic Control, Lund Institute of Technology, Lund, Sweden.
+</div>
+<div id="ref-SDL1992" class="csl-entry" role="listitem">
+CCITT. 1992a. <em><span class="nocase">Recommendation Z.100: Specification and Description Language (SDL), Blue Book</span></em>. <span>ITU General Secretariat — Sales Section, Place des Nations, CH-1211 Geneva 20</span>.
+</div>
+<div id="ref-MSC1992" class="csl-entry" role="listitem">
+CCITT. 1992b. <em><span>Recommendation Z.120: Message Sequence Charts (MSC)</span></em>. <span>ITU General Secretariat — Sales Section, Place des Nations, CH-1211 Geneva 20</span>.
+</div>
+<div id="ref-Cervin2003" class="csl-entry" role="listitem">
+Cervin, Anton. 2003. <span>“<span class="nocase">Integrated Control and Real-Time Scheduling</span>.”</span> PhD thesis, <span>Department of Automatic Control, Lund University of Technology, Lund</span>.
+</div>
+<div id="ref-Colom2002" class="csl-entry" role="listitem">
+Colom, Pau Martı́. 2002. <span>“<span class="nocase">Analysis and Design of Real-Time Control Systems with Varying Control Timing Constraints</span>.”</span> PhD Thesis, Departament d’Enginyeria de Sistema, Automàtica i Informàtica Industrial, Universitat Politècnica de Catalunya.
+</div>
+<div id="ref-Eppinger1993" class="csl-entry" role="listitem">
+Eppinger, Andreas. 1993. <span>“<span class="nocase">Computer–Integrated System Technology with ASCET</span>.”</span> Dissertation, University of Paderborn.
+</div>
+<div id="ref-RTA_TRACE" class="csl-entry" role="listitem">
+ETAS GmbH. 2006. <em><span>RTA-TRACE (Version 2.1.1) User Guide</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-ASCET" class="csl-entry" role="listitem">
+ETAS GmbH. 2010. <em><span>ASCET (Version 6.1)</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-AADLFeilerEtAl" class="csl-entry" role="listitem">
+Feiler, Peter, David Gluch, and John Hudak. 2006. <em>The Architecture Analysis &amp; Design Language (AADL): An Introduction</em>. Software Engineering Institute.
+</div>
+<div id="ref-AADLFlowLatencyAnalysis" class="csl-entry" role="listitem">
+Feiler, Peter, and Jörgen Hansson. 2007. <em><span class="nocase">Flow Latency Analysis with the Architecture Analysis &amp; Design Language (AADL)</span></em>. Software Engineering Institute.
+</div>
+<div id="ref-Flexray" class="csl-entry" role="listitem">
+FlexRay Consortium. <em><span>FlexRay - Communication System For Advanced Automitive Control Applications</span></em>. <a href="http://www.flexray.com/">Http://www.flexray.com/</a>.
+</div>
+<div id="ref-FreyEtAl2008" class="csl-entry" role="listitem">
+Frey, Patrick, Philippe Cuenot, Henrik Lönn, Rolf Johansson, and Martin Törngren. 2008. <span>“<span>Engineering Support For Automotive Embedded Systems - Beyond AUTOSAR</span>.”</span> <em><span class="nocase">Proceedings of the FISITA 2008 World Automotive Conference.</span></em>
+</div>
+<div id="ref-EAST-EEA2005" class="csl-entry" role="listitem">
+ITEA Project No. 00009. 2005a. <em><span class="nocase">Embedded Architecture and Software Technology - Embedded Electronic Architecture (EAST-EEA)</span></em>. Http://www.east-eea.net/.
+</div>
+<div id="ref-EAST-EEA2004" class="csl-entry" role="listitem">
+ITEA Project No. 00009. 2005b. <em><span class="nocase">Embedded Architecture and Software Technology - Embedded Electronic Architecture (EAST-EEA)</span></em>. {Deliverable D3.6}.
+</div>
+<div id="ref-ATESST2008" class="csl-entry" role="listitem">
+ITEA Project No. 00009. 2008. <em><span class="nocase">Advancing Traffic Efficiency and Safety through Software Technology (ATESST)</span></em>. {Deliverable D3.1}.
+</div>
+<div id="ref-KlarEtAl1995" class="csl-entry" role="listitem">
+Klar, Reiner, Peter Dauphin, Franz Hartleb, et al. 1995. <em>Messung Und Modellierung Paralleler Und Verteilter Rechensysteme</em>. B.G. Teubner, Stuttgart.
+</div>
+<div id="ref-Lemmen2000" class="csl-entry" role="listitem">
+Lemmen, Frank. 2000. <span>“<span class="nocase">Spezifikationsbasiertes Monitoring zur Integration der Leistungsbewertung in den formalen Entwurf von Kommunikationssystemen</span>.”</span> Dissertation, <span>Institut für mathematische Maschinen und Datenverarbeitung</span>.
+</div>
+<div id="ref-LIN" class="csl-entry" role="listitem">
+LIN Consortium. <em><span>LIN – Local Interconnect Network</span></em>. <a href="http://www.lin-subbus.org/">Http://www.lin-subbus.org/</a>.
+</div>
+<div id="ref-MSRSW_v2.3.0" class="csl-entry" role="listitem">
+Manufacturer Supplier Relationship (MSR) Consortium, MEDOC Group. 2004. <em>MSRSW V2.3.0</em>. Manufacturer Supplier Relationship (MSR) Consortium.
+</div>
+<div id="ref-Mohr1992" class="csl-entry" role="listitem">
+Mohr, Bernd. 1992a. <span>“<span class="nocase">Ereignisbasierte Rechneranalysesysteme zur Bewertung paralleler und verteilter Systeme</span>.”</span> Dissertation, <span>Institut für Mathematische Maschinen und Datenverarbeitung (Informatik), Friedrich-Alexander-Universität Erlangen-Nürnberg</span>.
+</div>
+<div id="ref-SIMPLEUsersGuide" class="csl-entry" role="listitem">
+Mohr, Bernd. 1992b. <em><span class="nocase">SIMPLE - User’s Guide Version 5.3</span></em>. Interner Bericht 3/92. Universität Erlangen-Nürnberg, IMMD VII.
+</div>
+<div id="ref-MuenzenbergerEtAl2002" class="csl-entry" role="listitem">
+Münzenberger, Ralf, Matthias Dörfel, Frank Slomka, and Richard Hofmann. 2002. <span>“<span class="nocase">A New Time Model for the Specification, Design, Validation and Synthesis of Embedded Real-Time Systems</span>.”</span> <em><span class="nocase">DATE ’02: Proceedings of the conference on Design, Automation and Test in Europe</span></em> (Washington, DC, USA), 1095.
+</div>
+<div id="ref-Nilsson1998" class="csl-entry" role="listitem">
+Nilsson, Johan. 1998. <span>“<span class="nocase">Real-Time Control Systems with Delays</span>.”</span> PhD thesis, Department of Automatic Control, Lund Institute of Technology, Lund, Sweden.
+</div>
+<div id="ref-UML20Superstructure" class="csl-entry" role="listitem">
+Object Management Group (OMG). 2005. <em><span>Unified Modeling Language: Superstructure Specification</span></em>.
+</div>
+<div id="ref-OMG_SYSML10" class="csl-entry" role="listitem">
+Object Management Group (OMG). 2008. <em><span>Systems Modeling Language (SysML), Version 1.1</span></em>. November. Object Management Group (OMG).
+</div>
+<div id="ref-OSEKVDX" class="csl-entry" role="listitem">
+OSEK Steering Committee. <em><span class="nocase">OSEK Open systems and the corresponding interfaces for automotive electronics</span></em>. <a href="http://www.osek-vdx.org/">Http://www.osek-vdx.org/</a>.
+</div>
+<div id="ref-Muenzenberger2004" class="csl-entry" role="listitem">
+Ralf Münzenberger. 2004. <span>“<span class="nocase">Spezifikation der zeitlichen Aspekte von Echtzeitsystemen am Beispiel von SDL</span>.”</span> Dissertation, University of Erlangen-Nuremberg, Department of Computer Networks; Communication Systems.
+</div>
+<div id="ref-AADL_AS5506" class="csl-entry" role="listitem">
+Society of Automotive Engineers (SAE). 2004. <em><span>SAE Standards: AS5506, Architecture Analysis &amp; Design Language (AADL)</span></em>.
+</div>
+<div id="ref-AADL" class="csl-entry" role="listitem">
+Society of Automotive Engineers (SAE). n.d. <em><span>Architecture Analysis &amp; Design Language (AADL)</span></em>. <a href="http://www.aadl.info/">Http://www.aadl.info/</a>.
+</div>
+<div id="ref-MetaH2000" class="csl-entry" role="listitem">
+Software Engineering Institute (SEI) of Carnegie Mellon University. 2000. <em><span class="nocase">Technical and Historical Overview of MetaH</span></em>. <a href="http://aadl.sei.cmu.edu/">Http://aadl.sei.cmu.edu/</a>.
+</div>
+<div id="ref-CAN_ISO11898" class="csl-entry" role="listitem">
+Standardization (ISO), International Organization for. 2003-2007. <em><span class="nocase">ISO 11898-(1-5) Road vehicles - Controller area network (CAN)</span></em>. International Organization for Standardization (ISO).
+</div>
+<div id="ref-ATESST" class="csl-entry" role="listitem">
+The ATESST Consortium. 2006 - 2008. <em><span class="nocase">Advancing Traffic Efficiency and Safety through Software Technology (ATESST). Strategic Targetted Research Project (STReP) in the 6th Framework Programme of the European Commission.</span></em>
+</div>
+<div id="ref-TheMathworks_Simulink" class="csl-entry" role="listitem">
+The MathWorks. a. <em>Simulink</em>. <a href="http://www.mathworks.com/">Http://www.mathworks.com/</a>.
+</div>
+<div id="ref-TheMathworks_Stateflow" class="csl-entry" role="listitem">
+The MathWorks. b. <em>Stateflow</em>. <a href="http://www.mathworks.com/">Http://www.mathworks.com/</a>.
+</div>
+<div id="ref-EAST-EEA2003" class="csl-entry" role="listitem">
+Thurner, T., J. Eisenmann, U. Freund, et al. 2003. <span>“<span class="nocase">The EAST-EEA project - a middleware based software architecture for networked electronic control units in vehicles</span>.”</span> <em>Electronic Systems for Vehicles</em> VDI Berichte 1789: 545–63.
+</div>
+<div id="ref-TIMMO" class="csl-entry" role="listitem">
+TIMMO (TIming MODel). 2007 - 2009. <em><span>ITEA 2 Project Nr. 06005</span></em>. <a href="http://www.timmo.org/">Http://www.timmo.org/</a>. <a href="\href{http://www.timmo.org/}{http://www.timmo.org/}">\href{http://www.timmo.org/}{http://www.timmo.org/}</a>.
+</div>
+<div id="ref-Toerngren1995a" class="csl-entry" role="listitem">
+Törngren, Martin. 1995. <span>“<span class="nocase">Modeling and Design of Distributed Real-Time Control Applications</span>.”</span> PhD thesis, <span>Department of Machince Design, The Royal Institute of Technology, Stockholm, Sweden</span>.
+</div>
+<div id="ref-Toerngren1998" class="csl-entry" role="listitem">
+Törngren, Martin. 1998. <span>“<span class="nocase">Fundamentals of Implementing Real-Time Control Applications in Distributed Computer Systems</span>.”</span> <em>Real-Time Systems</em> (Norwell, MA, USA) 14 (3): 219–50. https://doi.org/<a href="http://dx.doi.org/10.1023/A:1007964222989">http://dx.doi.org/10.1023/A:1007964222989</a>.
+</div>
+<div id="ref-Wittenmark2001a" class="csl-entry" role="listitem">
+Wittenmark, Björn. 2001. <span>“<span class="nocase">Sample-Induced Delays in Synchronous Multirate Systems</span>.”</span> <em>European Control Conference</em> (Porto, Portugal).
+</div>
+<div id="ref-WittenmarkNilssonToerngren1996" class="csl-entry" role="listitem">
+Wittenmark, Björn, Johan Nilsson, and Martin Törngren. 1996. <span>“<span class="nocase">Timing Problems in Real-time Control Systems</span>.”</span> <em>Proceedings of the American Control Conference</em>.
+</div>
+</div>
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>In release 4.0 of the AUTOSAR&nbsp;standard that was published in early 2010, the concepts of a multi-core real-time operating system are standardized.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Universal in terms of supported hardware and software interfaces to different kinds of object systems.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>ETK=Emulator-Tastkopf (dt.) / Emulator Probe (eng.)<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./motivation-and-goals.html" class="pagination-link" aria-label="Motivation and Goals">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./control-theory.html" class="pagination-link" aria-label="Control Theory">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

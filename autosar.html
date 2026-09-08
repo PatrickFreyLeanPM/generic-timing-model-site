@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; AUTOSAR – A Timing Model for Real-Time Control-Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./thesis-contributions.html" rel="next">
+<link href="./foundations.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ed7344add5f1663e434276306a2aa159.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./autosar.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Timing Model for Real-Time Control-Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Abstract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kurzfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kurzfassung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Acknowledgments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivation-and-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./related-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./control-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autosar.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./thesis-contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./event-trace-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-meta-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">AUTOSAR Meta-Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-graphical-notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">AUTOSAR Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-rte-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">AUTOSAR RTE API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-vfb-tracing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">AUTOSAR VFB Tracing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-timing-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">AUTOSAR Timing Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">10.1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#sec-autosar-development-approach-of-autosar" id="toc-sec-autosar-development-approach-of-autosar" class="nav-link" data-scroll-target="#sec-autosar-development-approach-of-autosar"><span class="header-section-number">10.1.1</span> Development Approach of AUTOSAR</a></li>
+  <li><a href="#organization-of-concepts-in-the-autosar-meta-model" id="toc-organization-of-concepts-in-the-autosar-meta-model" class="nav-link" data-scroll-target="#organization-of-concepts-in-the-autosar-meta-model"><span class="header-section-number">10.1.2</span> Organization of Concepts in the AUTOSAR&nbsp;Meta-Model</a></li>
+  <li><a href="#sec-autosar-the-type-prototype-concept-and-its-implications" id="toc-sec-autosar-the-type-prototype-concept-and-its-implications" class="nav-link" data-scroll-target="#sec-autosar-the-type-prototype-concept-and-its-implications"><span class="header-section-number">10.1.3</span> The Type/Prototype Concept and its Implications</a></li>
+  </ul></li>
+  <li><a href="#standardized-layered-software-architecture-for-electronic-control-units" id="toc-standardized-layered-software-architecture-for-electronic-control-units" class="nav-link" data-scroll-target="#standardized-layered-software-architecture-for-electronic-control-units"><span class="header-section-number">10.2</span> Standardized, Layered Software Architecture for Electronic Control Units</a></li>
+  <li><a href="#sec-autosar-development-methodology" id="toc-sec-autosar-development-methodology" class="nav-link" data-scroll-target="#sec-autosar-development-methodology"><span class="header-section-number">10.3</span> Development Methodology</a>
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview"><span class="header-section-number">10.3.1</span> Overview</a></li>
+  <li><a href="#software-architecture-and-system-topology-description" id="toc-software-architecture-and-system-topology-description" class="nav-link" data-scroll-target="#software-architecture-and-system-topology-description"><span class="header-section-number">10.3.2</span> Software Architecture and System Topology Description</a></li>
+  <li><a href="#sec-autosar-system-configuration-mappings" id="toc-sec-autosar-system-configuration-mappings" class="nav-link" data-scroll-target="#sec-autosar-system-configuration-mappings"><span class="header-section-number">10.3.3</span> System Configuration (Mappings)</a></li>
+  <li><a href="#ecu-configuration-and-software-build" id="toc-ecu-configuration-and-software-build" class="nav-link" data-scroll-target="#ecu-configuration-and-software-build"><span class="header-section-number">10.3.4</span> ECU Configuration and Software Build</a></li>
+  </ul></li>
+  <li><a href="#sec-autosar-virtual-functional-bus-view-and-system-view" id="toc-sec-autosar-virtual-functional-bus-view-and-system-view" class="nav-link" data-scroll-target="#sec-autosar-virtual-functional-bus-view-and-system-view"><span class="header-section-number">10.4</span> Virtual Functional Bus View and System View</a></li>
+  <li><a href="#concepts-of-the-software-component-technology" id="toc-concepts-of-the-software-component-technology" class="nav-link" data-scroll-target="#concepts-of-the-software-component-technology"><span class="header-section-number">10.5</span> Concepts of the Software Component Technology</a>
+  <ul class="collapse">
+  <li><a href="#definition-of-software-structures" id="toc-definition-of-software-structures" class="nav-link" data-scroll-target="#definition-of-software-structures"><span class="header-section-number">10.5.1</span> Definition of Software Structures</a></li>
+  <li><a href="#definition-of-the-behavior-of-software-components" id="toc-definition-of-the-behavior-of-software-components" class="nav-link" data-scroll-target="#definition-of-the-behavior-of-software-components"><span class="header-section-number">10.5.2</span> Definition of the Behavior of Software Components</a></li>
+  </ul></li>
+  <li><a href="#communication-patterns" id="toc-communication-patterns" class="nav-link" data-scroll-target="#communication-patterns"><span class="header-section-number">10.6</span> Communication Patterns</a>
+  <ul class="collapse">
+  <li><a href="#sec-autosar-communication-patterns-in-general" id="toc-sec-autosar-communication-patterns-in-general" class="nav-link" data-scroll-target="#sec-autosar-communication-patterns-in-general"><span class="header-section-number">10.6.1</span> Communication Patterns in General</a></li>
+  <li><a href="#communication-patterns-in-different-views" id="toc-communication-patterns-in-different-views" class="nav-link" data-scroll-target="#communication-patterns-in-different-views"><span class="header-section-number">10.6.2</span> Communication Patterns in Different Views</a></li>
+  </ul></li>
+  <li><a href="#virtual-functional-bus-tracing-mechanism" id="toc-virtual-functional-bus-tracing-mechanism" class="nav-link" data-scroll-target="#virtual-functional-bus-tracing-mechanism"><span class="header-section-number">10.7</span> Virtual Functional Bus Tracing Mechanism</a>
+  <ul class="collapse">
+  <li><a href="#trace-events" id="toc-trace-events" class="nav-link" data-scroll-target="#trace-events"><span class="header-section-number">10.7.1</span> Trace Events</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="chapter-autosar"></a></p>
+<section id="introduction" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">10.1</span> Introduction</h2>
+<p>In 2003, the AUTomotive Open System ARchitecture (AUTOSAR) development partnership <span class="citation" data-cites="AUTOSAR">(<a href="references.html#ref-AUTOSAR" role="doc-biblioref">AUTOSAR 2006a</a>)</span> has been established by several major OEM vehicle manufactures and Tier-1 automotive suppliers. The objective of this still ongoing alliance is “to develop and establish a de-facto open industry standard for automotive E/E architecture” which serves as “a basic infrastructure for the management of functions within both future applications and standard software modules <span class="citation" data-cites="AUTOSAR">(<a href="references.html#ref-AUTOSAR" role="doc-biblioref">AUTOSAR 2006a</a>)</span>.”</p>
+<p>The initiative is motivated and driven by the increasing complexity of automotive E/E systems and its development in multi-party development projects with its multiple and diverse supplier and stakeholder relationships. As all OEM vehicle manufacturers and Tier-1 automotive suppliers are facing the same challenge of mastering the development complexity, the common objective is to develop a foundational framework for automotive E/E software development. This is achieved by collaborating on the standardization of its common basic functionalities while enabling the development of innovative vehicle functions at the same time.</p>
+<p>The results of the AUTOSAR&nbsp;initiative shall enable a modular and flexible realization of software-based vehicle functions in a multi-party development environment. Furthermore, they shall allow the reuse software functions across multiple products at both OEM vehicle manufacturers and Tier-1 suppliers and allow for different allocations of software functions onto ECUs.</p>
+<p>The main achievements of the AUTOSAR&nbsp;initiative comprise:</p>
+<p>Standardized, Layered ECU Software Architecture<br>
+AUTOSAR&nbsp;proposes a standardized, layered ECU software architecture which distinguishes three major software layers: an application software layer (ASL), a middleware layer which is termed Runtime Environment (RTE), and a basic software layer (BSL). The application software is described by means of an own software component technology (see next issue). The middleware layer both conceptually and physically (i.e., in terms of source code) separates the application software from the ECU platform software infrastructure. The basic software layer forms the ECU basic software infrastructure and provides ECU specific services to the application software via the RTE. AUTOSAR&nbsp;defines standardized application programming interfaces (APIs) to increase inter-operability and ease exchangeability of basic software modules from different vendors. The standardized, layered ECU software architecture is further described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p>Software-Component Technology<br>
+The AUTOSAR&nbsp;software technology enables a component-based description, implementation and integration of the application software for automotive embedded functions. The software component technology is founded around the description of software components with clear interface specifications for signal exchange and service invocation. Furthermore, it allows the establishment of logical hierarchies of software components towards a system-wide software architecture. It also provides concepts for a separation of structure and behavior of software components. Together with the middleware layer, the runtime-environment (RTE), it enables a deployment-independent development of software components with the possibility of reallocation of software components within the vehicle network and their reuse across multiple ECU platforms and E/E system development projects. The AUTOSAR&nbsp;software component technology is further described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p>Standardized Development Methodology<br>
+The AUTOSAR&nbsp;development methodology describes how an AUTOSAR-based E/E system can be built. To support multi-party development environments, AUTOSAR&nbsp;defines two architecture views for the two most important development phases: the Virtual Functional Bus (VFB) view for the planning phase, and the System view for the realization phase. The development methodology is further described in section <a href="timing-requirements.html#sec-timing-requirements-development-methodology" class="quarto-xref"><span>12.7.2</span></a>, and the two views are presented in section <a href="#sec-autosar-virtual-functional-bus-view-and-system-view" class="quarto-xref"><span>10.4</span></a>.</p>
+<section id="sec-autosar-development-approach-of-autosar" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="sec-autosar-development-approach-of-autosar"><span class="header-section-number">10.1.1</span> Development Approach of AUTOSAR</h3>
+<p>The AUTOSAR&nbsp;initiative develops its concepts using a UML2-based meta-modeling approach in order to define the relationships and semantics of its software component technology for modeling software-based systems. For this purpose, AUTOSAR&nbsp;has adopted the hierarchy of meta-models corresponding to the four-layer meta-model hierarchy of the Object Management Group (OMG) <span class="citation" data-cites="OMG_UML_InfrastructureSpecification_v2.0">(<a href="references.html#ref-OMG_UML_InfrastructureSpecification_v2.0" role="doc-biblioref">Object Management Group (OMG) 2004</a>)</span> and extended the modeling concepts for UML2 basic class diagrams with an additional concept on the UML2 meta-model level (MOF/M3 level) <span class="citation" data-cites="PagelBroerkens2006">(<a href="references.html#ref-PagelBroerkens2006" role="doc-biblioref">Pagel and Brörkens 2006</a>)</span>. Furthermore, guidelines <span class="citation" data-cites="AUTOSAR_R30_TemplateUMLProfileAndModelingGuide">(<a href="references.html#ref-AUTOSAR_R30_TemplateUMLProfileAndModelingGuide" role="doc-biblioref">AUTOSAR 2008</a>)</span> have been defined which specify how the AUTOSAR&nbsp;concepts in the meta-model are to be modeled.</p>
+<p>When extensions to existing AUTOSAR&nbsp;concepts are defined, these need to be introduced in the AUTOSAR&nbsp;meta-model on the respective meta-model levels and aligned with the existing concepts. This ensures a formal specification of syntax and semantics for the new concepts and a seamless integration with existing concepts in AUTOSAR.</p>
+</section>
+<section id="organization-of-concepts-in-the-autosar-meta-model" class="level3" data-number="10.1.2">
+<h3 data-number="10.1.2" class="anchored" data-anchor-id="organization-of-concepts-in-the-autosar-meta-model"><span class="header-section-number">10.1.2</span> Organization of Concepts in the AUTOSAR&nbsp;Meta-Model</h3>
+<p>AUTOSAR&nbsp;specifies its concepts in so called <em>templates</em>. A template organizes a set of artifacts which semantically closely relate to each other. Links between artifacts that are defined in different templates naturally exist. The rationale for defining the artifacts in different templates is that conceptually they are created and used in different development phases.</p>
+<p>In principle, six AUTOSAR&nbsp;templates are distinguished plus the Generic Structure package from which all templates inherit some fundamentals.</p>
+<p><a href="#fig-autosar-template-dependencies" class="quarto-xref">Figure&nbsp;<span>10.1</span></a> shows how the AUTOSAR&nbsp;templates are related to each other.</p>
+<div id="fig-autosar-template-dependencies" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-autosar-template-dependencies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Templates/AUTOSAR_Template_Dependencies_BW2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;10.1: Dependencies between AUTOSAR templates"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Templates/AUTOSAR_Template_Dependencies_BW2.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-autosar-template-dependencies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: Dependencies between AUTOSAR templates
+</figcaption>
+</figure>
+</div>
+<p>The relations are established by the relationships of the contained meta-model classes for AUTOSAR&nbsp;elements. The relationship of the Generic Structure is not shown explicitly as the AUTOSAR&nbsp;elements defined there are used in all templates.</p>
+<p>In the following, the content of the most important AUTOSAR&nbsp;templates for our purposes is briefly outlined:</p>
+<p>Generic Structure<br>
+The Generic Structure defines the infrastructure for AUTOSAR&nbsp;artifacts and templates. This comprises the definition of abstract superclasses from which all other classes for AUTOSAR&nbsp;artifacts inherit.</p>
+<p>Software Component Template<br>
+The Software Component Template is the most prominent AUTOSAR&nbsp;template. It specifies the concepts for the software component technology, including the concepts to define indivisible software components with precise interface definitions, the ability to establish component hierarchies (i.e., logical, hierarchical software structures), and the definition of the internal behavior of software components. Other concepts include the definition of modes in which software components are active, and the specification of the resource consumption of software components.</p>
+<p>ECU Resource Template<br>
+The ECU Resource Template defines the concepts to model hardware entities, i.e., ECUs, and the parts which they are made of (processing units, memories, I/O ports and pins, etc.). Especially the properties of hardware elements (e.g., voltage ranges, frequency ranges, etc.) can be described by means of the ECU Resource Template.</p>
+<p>System Template<br>
+The System Template is the central template which defines the concepts for the specification of the artifacts of a hardware system topology, including all parts such as instances of ECUs and communication clusters, the individual parts which these are made of and how they are related. Furthermore, the System Template contains the main anchor for an AUTOSAR&nbsp;system and defines the relations for mapping software components to computational nodes (ECUs), and how the logical communication between software components that are deployed on distinct ECUs is resolved as inter-ECU communication via system signals and network frames.</p>
+<p>When extensions to AUTOSAR&nbsp;are defined, these need to be aligned with the partitioning of the AUTOSAR&nbsp;concepts in the different existing templates. This ensures that the newly introduced concepts are seamlessly integrated with the existing concepts and aligned with the development phases in which information from the single templates is used.</p>
+</section>
+<section id="sec-autosar-the-type-prototype-concept-and-its-implications" class="level3" data-number="10.1.3">
+<h3 data-number="10.1.3" class="anchored" data-anchor-id="sec-autosar-the-type-prototype-concept-and-its-implications"><span class="header-section-number">10.1.3</span> The Type/Prototype Concept and its Implications</h3>
+<p>Throughout all definitions of concepts, AUTOSAR&nbsp;makes exhaustive use of a specific concept called the <em>type/prototype concept</em>. The type/prototype concept is used for the definition of reusable types of software-related development artifacts and their instantiation in concrete contexts. This has some implications on how AUTOSAR&nbsp;models are created, and also how references between single AUTOSAR&nbsp;artifacts need to be described.</p>
+<p>All AUTOSAR&nbsp;elements which can be defined stand-alone represent <em>type</em> definitions. Each type definition can be instantiated in a context where the instantiated artifact is referred to as a <em>prototype</em>. The most obvious and understandable application of this concept is how hierarchies of software components are defined in AUTOSAR&nbsp;models: First, a set of atomic software component types need to be defined. These are self-contained and can be instantiated as so-called component prototypes in a composition type, thus defining a hierarchical component type.</p>
+<p>In general, the distinction of whether an AUTOSAR&nbsp;modeling artifact denotes a type or a prototype is clear from the name of the modeling artifact: either the term “type” or “prototype” is used as a suffix, e.g., as in AtomicSoftwareComponentType or ComponentPrototype. However, the application of the type/prototype concept is not obvious for all AUTOSAR&nbsp;artifacts, i.e., not all AUTOSAR&nbsp;artifacts have such a suffix. For instance, an ECUType is referred to as ECU (i.e., without the suffix “type”) in the ECU Resource Template while they are instantiated to ECUInstances (i.e., instead of suffix “prototype”) in the SystemTemplate.</p>
+<p>The consequent application of the type/prototype concept has some implications on how to deal with AUTOSAR&nbsp;modeling artifacts, especially when references are required to such artifacts. In order to refer to an AUTOSAR&nbsp;modeling artifact being a type, the reference concept provided by UML2 is sufficient. For this purposes, AUTOSAR&nbsp; specializes the UML2 association relationship to an “isOfType” (<em>TypeRef</em>) relationship. As the hierarchy of AUTOSAR&nbsp;artifacts can be arbitrarily deep, and as types can be used for typing prototypes multiple times in different contexts, a more powerful concept to refer to concrete instances (prototypes) of AUTOSAR&nbsp;artifacts is required than what is provided by UML2 class diagrams <span class="citation" data-cites="PagelBroerkens2006">(<a href="references.html#ref-PagelBroerkens2006" role="doc-biblioref">Pagel and Brörkens 2006</a>)</span>. For this purpose, AUTOSAR&nbsp;introduced the concept of “instance references” (<em>InstanceRefs</em>) that allow to precisely denote the context in which an AUTOSAR&nbsp;artifact is instantiated. This allows the unambiguous identification and referencing of AUTOSAR&nbsp;artifacts within the definition of other AUTOSAR&nbsp;artifacts over all hierarchies, or in UML2 terms, part-of-parts boundaries.</p>
+<p>When extensions to AUTOSAR&nbsp;are defined, the implications of the type/prototype concept need to be evaluated thoroughly, and the extension concepts potentially need to be extended to also apply the type/prototype concept. This ensures the compatibility of the newly developed concepts with the existing AUTOSAR&nbsp;concepts.</p>
+</section>
+</section>
+<section id="standardized-layered-software-architecture-for-electronic-control-units" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="standardized-layered-software-architecture-for-electronic-control-units"><span class="header-section-number">10.2</span> Standardized, Layered Software Architecture for Electronic Control Units</h2>
+<p>A fundamental concept of AUTOSAR&nbsp;is the separation of the application software from the ECU software infrastructure. This is achieved by defining a layered ECU software architecture with three main layers.</p>
+<p><a href="#fig-the-layered-ecu-software-architecture-according-to-autosar-coarse-grain-overview" class="quarto-xref">Figure&nbsp;<span>10.2</span></a> depicts an overview of the layered ECU software architecture as defined by AUTOSAR&nbsp;<span class="citation" data-cites="AUTOSAR_LayeredSoftwareArchitecture">(<a href="references.html#ref-AUTOSAR_LayeredSoftwareArchitecture" role="doc-biblioref">AUTOSAR 2006f</a>)</span>.</p>
+<div id="fig-the-layered-ecu-software-architecture-according-to-autosar-coarse-grain-overview" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-the-layered-ecu-software-architecture-according-to-autosar-coarse-grain-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/LayeredECUSoftwareArchitecture/AUTOSAR_LayeredECUSoftwareArchitecture_Abstract1_BW3_light.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;10.2: Layered ECU software architecture according to AUTOSAR [@AUTOSAR_TechnicalOverview]"><img src="assets/chapters/autosar/Foundations/AUTOSAR/LayeredECUSoftwareArchitecture/AUTOSAR_LayeredECUSoftwareArchitecture_Abstract1_BW3_light.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-the-layered-ecu-software-architecture-according-to-autosar-coarse-grain-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: Layered ECU software architecture according to AUTOSAR <span class="citation" data-cites="AUTOSAR_TechnicalOverview">(<a href="references.html#ref-AUTOSAR_TechnicalOverview" role="doc-biblioref">AUTOSAR 2006e</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>The three major software layers are:</p>
+<p>Application (Software) Layer (ASL)<br>
+This layer contains application as well as sensor and actuator software components with potentially interacting behaviors which collaboratively establish a specific function or functionality.</p>
+<p>Middleware Layer termed Runtime Environment (RTE)<br>
+This middleware layer separates the application software from basic infrastructure services. This enables ECU independent development of software components as local and remote inter-component communication is routed through the RTE and thus transparent for the single software components.</p>
+<p>Basic Software (BSW) Layer<br>
+This layer contains basic software modules which provide various services (resource management, remote communication, memory access, I/O) through standardized interfaces to the application software components. This enables to abstract from the concrete hardware of the microcontroller.</p>
+<p>The basic software layer is further divided into sublayers in which the basic software modules are organized according to their degree of hardware and platform abstraction. These sublayers are the <em>Services Layer</em>, the <em>ECU Abstraction Layer</em> and the <em>Microcontroller Abstraction Layer (MCAL)</em> (from top to bottom in <a href="#fig-the-layered-ecu-software-architecture-according-to-autosar-coarse-grain-overview" class="quarto-xref">Figure&nbsp;<span>10.2</span></a>).</p>
+</section>
+<section id="sec-autosar-development-methodology" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-autosar-development-methodology"><span class="header-section-number">10.3</span> Development Methodology</h2>
+<p>AUTOSAR&nbsp;defines “a common technical approach for some steps of system development <span class="citation" data-cites="AUTOSAR_Methodology">(<a href="references.html#ref-AUTOSAR_Methodology" role="doc-biblioref">AUTOSAR 2006g</a>)</span>” which is commonly referred to as the <em>AUTOSAR&nbsp; development methodology</em>. The AUTOSAR&nbsp;development methodology defines work products and their content as well as the activities which relate work products to each other, covering the steps which are required to come “from a system-level configuration to the generation of an ECU executable <span class="citation" data-cites="AUTOSAR_Methodology">(<a href="references.html#ref-AUTOSAR_Methodology" role="doc-biblioref">AUTOSAR 2006g</a>)</span>.” This means that in contrast to a process definition only dependencies between work products and activities are described.</p>
+<p>In the following sections, the different phases of the AUTOSAR&nbsp;development methodology are briefly outlined.</p>
+<section id="overview" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="overview"><span class="header-section-number">10.3.1</span> Overview</h3>
+<p>AUTOSAR&nbsp;defines several development steps to proceed from the specification and configuration of a logical application software architecture to its implementation on the basis of concrete ECUs and vehicle bus systems. The latter provides the computation and communication infrastructure for the embedded applications. A central phase in an AUTOSAR&nbsp;system development is the system configuration which incorporates design decisions for software to hardware mapping and entailing data mappings. It is then possible to extract all relevant information to configure and build a single ECU. As each ECU software architecture is organized according to the AUTOSAR&nbsp;layered ECU software architecture, the basic software and the middleware layer provide the ECU software infrastructure for the application software.</p>
+<p><a href="#fig-overview-of-autosar-methodology-system-specific-part" class="quarto-xref">Figure&nbsp;<span>10.3</span></a> and <a href="#fig-overview-of-autosar-methodology-ecu-specific-part" class="quarto-xref">Figure&nbsp;<span>10.4</span></a> depict an overview of the AUTOSAR&nbsp;development methodology with the major steps described in this section.</p>
+<div id="fig-overview-of-autosar-methodology-system-specific-part" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-autosar-methodology-system-specific-part-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/AUTOSAR_Methodology_Part1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;10.3: Overview of AUTOSAR methodology - Planning phase"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/AUTOSAR_Methodology_Part1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-autosar-methodology-system-specific-part-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: Overview of AUTOSAR methodology - Planning phase
+</figcaption>
+</figure>
+</div>
+<div id="fig-overview-of-autosar-methodology-ecu-specific-part" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-autosar-methodology-ecu-specific-part-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/AUTOSAR_Methodology_Part2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;10.4: Overview of AUTOSAR methodology - Realization phase"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/AUTOSAR_Methodology_Part2.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-autosar-methodology-ecu-specific-part-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.4: Overview of AUTOSAR methodology - Realization phase
+</figcaption>
+</figure>
+</div>
+<p>The methodology describes the work products (e.g., AUTOSAR&nbsp;XML files with specific information as content, source code files generated by an AUTOSAR-compliant tool or provided by an implementor, etc.) which are required as input to conduct a single activity (i.e., a development step) and the work products which are “generated” by an activity. Activities are often supported by special purpose tools referred to as “guidelines”, e.g.&nbsp;an <em>authoring tool</em> for the specification and design of software components and software architectures, or <em>generation tools</em> for the OS, RTE or parts of the COM stack (basic software generators).</p>
+<p>In the following, the main steps of the AUTOSAR&nbsp;development methodology are discussed. These are the specification of the logical software architecture and the hardware system topology, the system configuration procedure, and the ECU configuration and build process.</p>
+</section>
+<section id="software-architecture-and-system-topology-description" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="software-architecture-and-system-topology-description"><span class="header-section-number">10.3.2</span> Software Architecture and System Topology Description</h3>
+<p>The first steps when building an AUTOSAR-based E/E system comprises the specification of a software architecture for the applications of the AUTOSAR&nbsp;system. This is achieved by defining software component types, their interfaces and ports, and by instantiating these in the context of higher order software component types (compositions) to establish a software hierarchy. The top of this software hierarchy forms the logical software architecture of the E/E system and is termed <em>top-level composition</em>. <a href="#fig-example-logical-software-architecture" class="quarto-xref">Figure&nbsp;<span>10.5</span></a> depicts an example software architecture specification for a simple application.</p>
+<div id="fig-example-logical-software-architecture" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-example-logical-software-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/SoftwareSystem_Example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;10.5: Example logical software architecture"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/SoftwareSystem_Example.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example-logical-software-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.5: Example logical software architecture
+</figcaption>
+</figure>
+</div>
+<p>The means to describe a logical software architecture are defined in the Software Component Template and are described in more detail in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p>In parallel to the specification of the logical software architecture, the hardware system topology on which the application software shall be executed must be specified. This is performed by using the concepts defined in the ECU Resource Template and the System Template (Topology part). <a href="#fig-example-system-topology-ecu-instances-and-communication-buses" class="quarto-xref">Figure&nbsp;<span>10.6</span></a> depicts an example system topology description for a simple E/E system.</p>
+<div id="fig-example-system-topology-ecu-instances-and-communication-buses" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-example-system-topology-ecu-instances-and-communication-buses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/SystemTopology_Example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;10.6: Example system topology"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/SystemTopology_Example.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example-system-topology-ecu-instances-and-communication-buses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.6: Example system topology
+</figcaption>
+</figure>
+</div>
+<p>Note that in the first development phase, the software architecture and the hardware topology are developed independently from each other, enabling a hardware-software co-design.</p>
+</section>
+<section id="sec-autosar-system-configuration-mappings" class="level3" data-number="10.3.3">
+<h3 data-number="10.3.3" class="anchored" data-anchor-id="sec-autosar-system-configuration-mappings"><span class="header-section-number">10.3.3</span> System Configuration (Mappings)</h3>
+<p>There are several design decisions that need to be taken at the transition from the logical software architecture and a system topology specification to a technical realization of an AUTOSAR&nbsp;system. These are constituted by two so-called <em>mappings</em>:</p>
+<ol type="1">
+<li>The mapping of software components to ECUs: This is basically an assignment of which code structures (i.e., instances of software components) and executable entities operating on these code structures (i.e., the contained threads of control) are to be executed in which computational node (ECU). These mappings are referred to as <em>SWC-to-ECU-mappings</em>.</li>
+</ol>
+<p>The mapping of software components to ECUs entails further mappings such as the mapping of data elements of the logical communication between two software components to system signals being send over the vehicle networks. For two communicating threads of control of two distinct atomic software components, this results either in intra-ECU or inter-ECU communication. Conceptually, there are two kinds of mappings:</p>
+<ol start="2" type="1">
+<li>The mapping of data elements (Sender/Receiver communication) and operation arguments (Client/Server communication) to system signals (primitive data types) and system signal groups (complex data types such as arrays and records). These mappings are generalized as <em>data-mappings</em>.</li>
+</ol>
+<p>Implicitly, these mappings need to be established in sequence: First, software component instances need to be mapped to concrete ECU instances to decide upon intra-ECU or inter-ECU communication, and then the communicated data elements and operation arguments need to be mapped to system signals.</p>
+<p><a href="#fig-mapping-of-logical-software-architecture-to-system-topology-swc-to-ecu-and-data-mappings" class="quarto-xref">Figure&nbsp;<span>10.7</span></a> depicts the mapping decisions for the example AUTOSAR&nbsp;system.</p>
+<div id="fig-mapping-of-logical-software-architecture-to-system-topology-swc-to-ecu-and-data-mappings" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mapping-of-logical-software-architecture-to-system-topology-swc-to-ecu-and-data-mappings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/SystemMapping_Example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;10.7: Mapping of logical software architecture to system topology: SWC-to-ECU and data mappings"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Methodology/SystemMapping_Example.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapping-of-logical-software-architecture-to-system-topology-swc-to-ecu-and-data-mappings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.7: Mapping of logical software architecture to system topology: SWC-to-ECU and data mappings
+</figcaption>
+</figure>
+</div>
+<p>The two mappings, the <em>SWC-to-ECU mapping</em> and the <em>data mappings</em>, then result in a set of so-called <em>ECU extracts</em> of the system topology (see <a href="#fig-overview-of-autosar-methodology-system-specific-part" class="quarto-xref">Figure&nbsp;<span>10.3</span></a>). An ECU extract describes the ECU-specific extract of the logical software architecture and the data mappings that are relevant for an ECU system.</p>
+<p>In order to obtain a technical realization of an AUTOSAR&nbsp;system, further configurations need to be performed for each ECU extract. These are described in the next section.</p>
+</section>
+<section id="ecu-configuration-and-software-build" class="level3" data-number="10.3.4">
+<h3 data-number="10.3.4" class="anchored" data-anchor-id="ecu-configuration-and-software-build"><span class="header-section-number">10.3.4</span> ECU Configuration and Software Build</h3>
+<p>Per ECU, so-called basic software configurations <em>(BSW configurations)</em> need to be established for each basic software module <em>(BSW module)</em> used in the technical implementation of an AUTOSAR&nbsp;ECU system (see <a href="#fig-overview-of-autosar-methodology-ecu-specific-part" class="quarto-xref">Figure&nbsp;<span>10.4</span></a>).</p>
+<p>In the following, we briefly describe the configurations for the most important basic software modules: the operating system (OS), the runtime environment (RTE), and the communication stack (COM).</p>
+<p>Operating System (OS)<br>
+To configure the operating system of an AUTOSAR-compliant ECU system, operating system objects such as OS-tasks, interrupt-service routines (ISRs), etc. need to be defined. This also includes the specification of their configuration parameters which decide upon their scheduling. For an OS-task, this for example includes the priority, the number of possible activations, etc. Other parameters such as when OS-tasks need to be activated are automatically determined by the RTE generator based on the ECU configuration information of which RunnableEntities are assigned to which OS-tasks.</p>
+<p>Runtime Environment (RTE)<br>
+The configuration of the RTE of an AUTOSAR-compliant ECU system comprises specific general configurations which influence the generation of the runtime environment. Important configurations include</p>
+<ul>
+<li><p>the assignment of the RunnableEntities of the mapped AtomicSoftwareComponent instances to OS-tasks</p></li>
+<li><p>the assignment of data elements (Sender/Receiver communication) and operation arguments (Client/Server communication) to COM signals (see BSW module COM in the AUTOSAR&nbsp;layered ECU software architecture)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p></li>
+</ul>
+<p>Other configurations include the enabling/disabling of the generation of so-called VFB trace hooks which can be used to monitor all interaction of the application software with the RTE. This is important for our Timing Model for AUTOSAR and its concrete application for specification-based performance analysis by means of monitoring or simulation.</p>
+<p>Communication Stack (COM)<br>
+In order to configure the communication stack of an AUTOSAR-compliant ECU system, several BSW modules need to be configured, depending on the type of the bus system used. AUTOSAR&nbsp;specifies BSW modules that allow remote communication over vehicle bus networks using the CAN, Flexray, MOST or LIN protocol. Depending on the type of network, a large number of configuration parameters need to be specified. This is not further described in this thesis. Further information can be found in the AUTOSAR&nbsp;specification documents on the communication stack <span class="citation" data-cites="AUTOSAR">(<a href="references.html#ref-AUTOSAR" role="doc-biblioref">AUTOSAR 2006a</a>)</span>.</p>
+<p>The basic software configurations are work products which are required as input to generate the source code of the basic software modules. Code generation for the basic software modules is performed by module- and potentially microcontroller-specific basic software generation tools, e.g., an RTE generator <span class="citation" data-cites="RTA_RTE">(<a href="references.html#ref-RTA_RTE" role="doc-biblioref">ETAS GmbH 2006</a>)</span>.</p>
+</section>
+</section>
+<section id="sec-autosar-virtual-functional-bus-view-and-system-view" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="sec-autosar-virtual-functional-bus-view-and-system-view"><span class="header-section-number">10.4</span> Virtual Functional Bus View and System View</h2>
+<p>Closely related to the development methodology, AUTOSAR&nbsp;defines two perspectives or <em>views</em> on an AUTOSAR&nbsp;system: a logical perspective and a technical, i.e.&nbsp;implementation-specific, perspective. The logical perspective is termed the <em>Virtual Functional Bus (VFB) view</em>, the technical perspective does not have a definite term of its own but is often referred to as <em>System view</em>.</p>
+<p>The main difference between both perspectives is that in the logical software architecture perspective (VFB view), specific information which is available in the technical software architecture perspective (System view) is not present. This kind of information is the result of design decisions taken at the transition from the logical software architecture to the technical software architecture, and these decisions are constituted by the mappings and configurations described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>. The views thus also implicity relate to different development phases.</p>
+<p>According to the AUTOSAR&nbsp;meta-model specification <span class="citation" data-cites="AUTOSAR_R20_MetaModel">(<a href="references.html#ref-AUTOSAR_R20_MetaModel" role="doc-biblioref">AUTOSAR 2006b</a>)</span>, in the VFB view, no information which relates to the deployment of software components to ECUs is available. This means that all mapping-dependent information needs to be abstracted away from the technical perspective of an AUTOSAR&nbsp;system, only leaving a limited set of AUTOSAR&nbsp;concepts to describe the logical software architecture of an AUTOSAR&nbsp;system and the software entities therein. The VFB view of an AUTOSAR&nbsp;system serves two purposes:</p>
+<ol type="1">
+<li><p>To describe individual AtomicSoftwareComponentTypes such that a C code contract can be established between the specifier of the software component and the implementor.</p></li>
+<li><p>To ensure that the software components which are used in a software architecture can successfully be integrated without failures due to problems with the interfaces of the software structures (i.e., interface problems are addressed). This requires that the interfaces of the ports of connected software components are compatible to ensure that the structural interfaces on the C code level are compliant.</p></li>
+</ol>
+<p>The first issue requires all AUTOSAR&nbsp;concepts of the Software Component Template to describe an individual AtomicSoftwareComponentType. This also includes the InternalBehavior of AtomicSoftwareComponentTypes as without that information, no C code contract can be generated.</p>
+<p>The second issue requires the AUTOSAR&nbsp;concepts which allow to define a software component hierarchy. These are explained in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p>The VFB view thus refers to an AUTOSAR&nbsp;system only consisting of its logical software architecture. <a href="#fig-example-logical-software-architecture" class="quarto-xref">Figure&nbsp;<span>10.5</span></a> shows the VFB view of our AUTOSAR&nbsp;system example. The System view refers to an AUTOSAR&nbsp;system consisting of its logical software architecture being mapped onto a hardware system topology, including all ECU-specific configurations. For our example AUTOSAR&nbsp;system, this corresponds to what is shown in <a href="#fig-mapping-of-logical-software-architecture-to-system-topology-swc-to-ecu-and-data-mappings" class="quarto-xref">Figure&nbsp;<span>10.7</span></a>.</p>
+</section>
+<section id="concepts-of-the-software-component-technology" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="concepts-of-the-software-component-technology"><span class="header-section-number">10.5</span> Concepts of the Software Component Technology</h2>
+<p>The application software of an AUTOSAR&nbsp;system is described by means of the concepts of the software component technology defined by AUTOSAR. As outlined in section <a href="#sec-autosar-the-type-prototype-concept-and-its-implications" class="quarto-xref"><span>10.1.3</span></a>, the AUTOSAR&nbsp;concepts make exhaustive use of the <em>type/prototype concept</em>. In the following, the core concepts of the AUTOSAR&nbsp;software component technology are described with an explicit consideration of the type/prototype concept. Further information can be found in the Software Component Template specification <span class="citation" data-cites="AUTOSAR_SoftwareComponentTemplate">(<a href="references.html#ref-AUTOSAR_SoftwareComponentTemplate" role="doc-biblioref">AUTOSAR 2006h</a>)</span>.</p>
+<section id="definition-of-software-structures" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="definition-of-software-structures"><span class="header-section-number">10.5.1</span> Definition of Software Structures</h3>
+<p>In order to define the structure of a real-time application that is to be realized in an AUTOSAR&nbsp;system, the AUTOSAR&nbsp;software component technology provides concepts. <a href="#fig-components-ports-and-interfaces-and-connectors" class="quarto-xref">Figure&nbsp;<span>10.8</span></a> shows an overview of the concepts. These are described in more detail in the following.</p>
+<div id="fig-components-ports-and-interfaces-and-connectors" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-components-ports-and-interfaces-and-connectors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/GraphicalNotation/ComponentsPortsInterfacesConnectors.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;10.8: Components, Ports and Interfaces, and Connectors"><img src="assets/chapters/autosar/Foundations/AUTOSAR/GraphicalNotation/ComponentsPortsInterfacesConnectors.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-components-ports-and-interfaces-and-connectors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.8: Components, Ports and Interfaces, and Connectors
+</figcaption>
+</figure>
+</div>
+<p><span id="sec:Components" data-label="sec:Components"></span></p>
+<p><strong>Components</strong> Software components in AUTOSAR&nbsp;are first defined as stand-alone <em>ComponentTypes</em> and then used in logical, hierarchical structures as <em>ComponentPrototypes</em>. The two most important ComponentTypes are the <em>AtomicSoftwareComponentType</em> and the <em>CompositionType</em>. Other ComponentTypes are the <em>ServiceComponentType</em> and the <em>SensorActuatorSoftwareComponentType</em> (both specializations of AtomicSoftwareComponentType), and the <em>CalPrmComponentType</em><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>.</p>
+<p>An AtomicSoftwareComponentType denotes a structural software entity which cannot be further decomposed with respect to the deployment to a computational node of an E/E system. In contrast to that, the CompositionType denotes a logical ComponentType which contains instances of other ComponentTypes and the connections that establish communication relations between them. An instance of a ComponentType in the context of a CompositionType is termed <em>ComponentPrototype</em>. As the ComponentPrototype references its ComponentType, logical hierarchies of software structures can be established.</p>
+<p>It is important to note that the CompositionTypes are purely logical containers for ComponentPrototypes and the connections between them. CompositionTypes are thus a means which allow the structuring of a software architecture. When it comes to the implementation in software, they do not have any representation in code and thus do not bear any implementation or runtime overhead.</p>
+<p><a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-components" class="quarto-xref">Figure&nbsp;<span>A.1</span></a> in Appendix <a href="./appendix-autosar-meta-model.html#appendix-autosar-meta-model">AUTOSAR Meta-Model</a> shows the relevant excerpt from the AUTOSAR&nbsp;meta-model for components.</p>
+<p><span id="sec:Ports and Interfaces" data-label="sec:Ports and Interfaces"></span></p>
+<p><strong>Ports and Interfaces</strong> To allow software components to communicate with each other, AUTOSAR&nbsp;specifies ports which are typed by an interface. In AUTOSAR&nbsp;terminology, this translates to ComponentTypes specifying one or more <em>PortPrototypes</em> which are typed by a <em>PortInterface</em><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. The specification of such PortPrototypes is part of the definition of a ComponentType.</p>
+<p>There are two specializations for a PortPrototype: the <em>RPortPrototype</em> (or <em>RPort</em>, for short) and the <em>PPortPrototype</em> (<em>PPort</em>). An RPortPrototype is a requiring port of a software component. A PPortPrototype is a providing of a software component.</p>
+<p>AUTOSAR&nbsp;supports two kinds of communication paradigms for the communication between software components:</p>
+<ul>
+<li><p>Direct and unidirectional signal exchange from a sender software component to a receiver software component. This is referred to as <em>Sender/Receiver communication</em> in AUTOSAR.</p></li>
+<li><p>Bidirectional service invocation of a client software component at a server software component. This is termed <em>Client/Server communication</em> in AUTOSAR.</p></li>
+</ul>
+<p>In the first case, the respective ports of the communicating software components need to be typed by a <em>SenderReceiverInterface</em>, in the second case they need to be typed by a <em>ClientServerInterface</em>. In the AUTOSAR&nbsp;meta-model, both are specializations of the abstractly defined PortInterface.</p>
+<p>A SenderReceiverInterface is a collection of so-called <em>DataElementPrototypes</em> (DataElements, for short). A DataElementPrototype is a named element which is typed by a primitive or complex <em>DataType</em>.</p>
+<p>A ClientServerInterface is a collection of <em>OperationPrototypes</em> (Operations, for short). Each OperationPrototype has itself an ordered list of <em>ArgumentPrototypes</em> (Arguments) which can have either the directions <em>in</em>, <em>inout</em> or <em>out</em>. Similar to DataElementPrototypes, ArgumentPrototypes are typed by DataTypes.</p>
+<p>By means of PortPrototypes and PortInterfaces, the structural interface for AUTOSAR&nbsp;software components can be specified. <a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-ports-and-interfaces" class="quarto-xref">Figure&nbsp;<span>A.2</span></a> and <a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-data-types" class="quarto-xref">Figure&nbsp;<span>A.3</span></a> in Appendix <a href="./appendix-autosar-meta-model.html#appendix-autosar-meta-model">AUTOSAR Meta-Model</a> show the relevant excerpts from the AUTOSAR&nbsp;meta-model for ports and interfaces as well as data types.</p>
+<p><span id="sec:Connectors" data-label="sec:Connectors"></span></p>
+<p><strong>Connectors</strong> The communication between software components is expressed via <em>ConnectorPrototypes</em>. These are defined in the context of a CompositionType and establish the connections between the ComponentPrototypes by referring to the two PortPrototypes which are involved in the communication. Due to the fact that CompositionTypes are pure logical structuring means, and due to the fact that AUTOSAR&nbsp;allows the construction of hierarchical software architectures by means of component type definition and instantiation, two kinds of ConnectorPrototypes are distinguished: <em>AssemblyConnectorPrototypes</em> and <em>DelegationConnectorPrototypes</em>.</p>
+<p>To establish a Sender/Receiver communication between two software components, an AssemblyConnectorPrototype is used. Similarly, to establish a Client/Server communication between two software components, an AssemblyConnectorPrototype is used to specify the connection between a RPortPrototype of a ComponentPrototype which acts as a client and a PPortPrototype which acts as a server.</p>
+<p>In order to delegate communication data through the logical component hierarchy, DelegationConnectorPrototypes are used. A DelegationConnectorPrototype establishes a connection between a PortPrototype of the containing CompositionType and a PortPrototype of a contained ComponentPrototype. Two kinds of communication delegation can be distinguished: input delegation and output delegation.</p>
+<p>To allow for two PortPrototypes being connected by a ConnectorPrototype, the PortInterfaces of the PortPrototypes must be <em>compatible</em>. This means that both PortInterfaces must be of the same kind (i.e., either a SenderReceiverInterface or a ClientServerInterface). When an AssemblyConnectorPrototype establishes a connection between a PPortPrototype and a RPortPrototype, the SenderReceiverInterface of the PPortPrototype must contain the same or more DataElementPrototypes as the SenderReceiverInterface of the RPortPrototype. In the case of a DelegationConnectorPrototype, the PortInterfaces must be exactly compatible (i.e., same DataElementPrototypes in the case of a SenderReceiverInterface or same OperationPrototypes, including ArgumentPrototypes, in the case of a ClientServerInterface). These rules are referred to as <em>interface compatibility rules</em> and must be obeyed when constructing software hierarchies and architectures with AUTOSAR&nbsp;software components.</p>
+<p><a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-connectors" class="quarto-xref">Figure&nbsp;<span>A.4</span></a> in Appendix <a href="./appendix-autosar-meta-model.html#appendix-autosar-meta-model">AUTOSAR Meta-Model</a> shows the relevant excerpts from the AUTOSAR&nbsp;meta-model for connectors.</p>
+</section>
+<section id="definition-of-the-behavior-of-software-components" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="definition-of-the-behavior-of-software-components"><span class="header-section-number">10.5.2</span> Definition of the Behavior of Software Components</h3>
+<p>So far, only the structure of software components which mainly comprises the interfaces and the data therein has been considered. In order to perform computations on this data, behavioral entities which have access to the interfaces of the software components need to be considered. AUTOSAR&nbsp;conceptually separates the description of the structural part of a software component from the description of its internal behavior. In this section, the behavioral definition of an AtomicSoftwareComponent is described and discussed. <a href="#fig-runnableentities-declaration-of-data-accessess-and-service-provisions-needs-rteevents" class="quarto-xref">Figure&nbsp;<span>10.9</span></a> shows an overview of the concepts for the specification of the so-called <em>InternalBehavior</em> of an AtomicSoftwareComponent.</p>
+<div id="fig-runnableentities-declaration-of-data-accessess-and-service-provisions-needs-rteevents" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-runnableentities-declaration-of-data-accessess-and-service-provisions-needs-rteevents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/GraphicalNotation/InternalBehaviorRunnableEntitiesDataAccessesServiceProvisionNeedsRTEEvents.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;10.9: RunnableEntities, Declaration of Data Accessess and Service Provisions/Needs, RTEEvents"><img src="assets/chapters/autosar/Foundations/AUTOSAR/GraphicalNotation/InternalBehaviorRunnableEntitiesDataAccessesServiceProvisionNeedsRTEEvents.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-runnableentities-declaration-of-data-accessess-and-service-provisions-needs-rteevents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.9: RunnableEntities, Declaration of Data Accessess and Service Provisions/Needs, RTEEvents
+</figcaption>
+</figure>
+</div>
+<p>As described in section <a href="case-study.html#sec-case-study-structure" class="quarto-xref"><span>15.4.1</span></a>, an AtomicSoftwareComponentType is an indivisible software structure with respect to the deployment to a computational node in the vehicle E/E system. In contrast to CompositionTypes, AtomicSoftwareComponentTypes (as well as SensorActuatorSoftwareComponentTypes) are the software structures which have a direct counterpart in a software implementation in terms of source code or binary data. In terms of code, each instance of an AtomicSoftwareComponentType is represented by a data structure which is termed <em>Component (Instance) Data Structure</em>, or CDS (CIDS) for short. The term Instance in CIDS is due to the fact that an AtomicSoftwareComponentType can be instantiated multiple times (if specified so) and deployed on the same ECU. Thus, to distinguish between multiple instances, an instance handle is generally required in the source code.</p>
+<p><strong>RunnableEntities</strong> The <em>InternalBehavior</em> of an AtomicSoftwareComponentType describes the behavioral entities and their properties which implement the algorithms of an application. These entities are software functions which operate on the software structure of an AtomicSoftwareComponentType, the CIDS. In AUTOSAR, these entities are referred to as <em>RunnableEntities</em>, or <em>Runnables</em> for short.</p>
+<p>Note that a single AtomicSoftwareComponentType can contain more than one RunnableEntity in its InternalBehavior. <a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-internal-behavior-and-runnableentity" class="quarto-xref">Figure&nbsp;<span>A.5</span></a> in Appendix <a href="./appendix-autosar-meta-model.html#appendix-autosar-meta-model">AUTOSAR Meta-Model</a> shows the relevant excerpts from the AUTOSAR&nbsp;meta-model for InternalBehavior and RunnableEntities.</p>
+<p><strong>Declaration of Data Accesses and Service Provisions/Needs</strong> The communication between the RunnableEntities of AtomicSoftwareComponents is established via the RTE of an AUTOSAR&nbsp;ECU system. In fact, the RTE manages the CIDS of all instantiated components on an ECU and provides an API which must be used by the RunnableEntities to read/write data or initiate/respond to service invocations. As the RTE is generated for each ECU, and as its implementation depends upon the deployed software structures, the software components must declare how they intend to interact with the RTE.</p>
+<p>In case of Sender/Receiver communication, a RunnableEntity can declare read and/or write access to the DataElementPrototypes of the SenderReceiverInterfaces of the PortPrototypes. In case of Client/Server communication, a RunnableEntity can declare that it implements a server response which is provided as an OperationPrototype , or that it intends to call a service which is required as an OperationPrototype.</p>
+<p>For the two communication paradigms (i.e., Sender/Receiver communication and Client/Server communication), different specializations of the data accesses do exist. These are further discussed in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a> in general and under the specific aspects of the VFB view and the System view.</p>
+<p>Note that in principle, multiple RunnableEntities can specify access to the same DataElementPrototype (reading or writing). Furthermore, the specifications of the data accesses are completely independent from implementation aspects such as when and how often a RunnableEntity performs a read or write action, calls or provides a service.</p>
+<p><span id="sec:Events which activate RunnableEntities" data-label="sec:Events which activate RunnableEntities"></span></p>
+<p><strong>Activation of RunnableEntities through RTEEvents</strong> Another important concept are <em>RTEEvents</em> which specify how a RunnableEntity should be invoked at runtime, or when it shall be activated as a response to an event which occurs within an AUTOSAR&nbsp;system. It is the responsibility of the RTE of an AUTOSAR&nbsp;ECU system to manage the triggering events for RunnableEntities and to adequately activate the respective RunnableEntities.</p>
+<p>AUTOSAR&nbsp;defines eight RTEEvents for different kinds of activation semantics of a RunnableEntity. The events can be classified as follows:</p>
+<div class="tabular">
+<p>|p0.22|p0.18|p0.5| <strong>Category</strong> &amp; <strong>RTEEvent</strong> &amp; <strong>Semantics</strong><br>
+&amp; &amp; Activation of referenced RunnableEntity …<br>
+<strong>General</strong> &amp; TimingEvent &amp; … at a specified periodic rate<br>
+<strong>Sender/Receiver communication</strong> &amp; DataReceived-Event &amp; … upon reception of a new value in a referenced DataElementPrototype<br>
+&amp; DataSentEvent &amp; … upon successful completion of sending a new value in a referenced DataElementPrototype<br>
+&amp; DataReceived-ErrorEvent &amp; … upon an error in the reception of a new value in a referenced DataElementPrototype<br>
+<strong>Client/Server communication</strong> &amp; Operation-InvokedEvent &amp; … upon the invocation of a referenced OperationPrototype<br>
+&amp; Asynchronous-ServerCall-ReturnsEvent&amp; … upon the return of an asynchronous server call<br>
+<strong>Mode Management</strong> &amp; ModeSwitch-Event &amp; … upon the initiation of mode switch in the ECU state manager<br>
+&amp; ModeSwitch-AckEvent &amp; … upon the acknowledgement of a successful mode switch by the ECU state manager</p>
+</div>
+<p>Note that in principle, multiple RTEEvents can be specified for a RunnableEntity. <a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-rteevents" class="quarto-xref">Figure&nbsp;<span>A.6</span></a> shows the relevant excerpts from the AUTOSAR&nbsp;meta-model for RTEEvents.</p>
+<p><strong>Other concepts: InterRunnableVariables, ExclusiveAreas</strong> In the InternalBehavior, so-called <em>InterRunnableVariables</em> can be declared which are used for the communication between RunnableEntities belonging to the same AtomicSoftwareComponentType. RunnableEntities can themselves declare reading or writing access to these InterRunnableVariables. Inter-Runnable communication can be considered as a special form of Sender/Receiver communication where the two communicating RunnableEntities belong to the InternalBehavior of the same AtomicSoftwareComponentType. Inter-Runnable communication is further described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p>Another concepts are <em>ExclusiveAreas</em> which denote shared resources within an atomic software component can be used to prevent from multiple RunnableEntities accessing the same code at the same time.</p>
+<p><span id="sec:Implementation" data-label="sec:Implementation"></span></p>
+<p><strong>Implementation</strong> Each InternalBehavior of an AtomicSoftwareComponentType can have multiple different <em>Implementations</em>. During the ECU configuration, exactly one implementation must be chosen for each component instance deployed on the ECU. The Implementation gives information about which source or object code files implement an AtomicSoftwareComponentType and an associated InternalBehavior, and on which files or libraries the Implementation depends . If object code is referred, the certain properties of the <em>Compiler</em> (name, vendor, version) used to build the binary software can be described to as well.</p>
+</section>
+</section>
+<section id="communication-patterns" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="communication-patterns"><span class="header-section-number">10.6</span> Communication Patterns</h2>
+<p>AUTOSAR&nbsp;distinguishes three major communication patterns to specify the communication between the behavioral entities of software components. These communication patterns are the Sender/Receiver communication pattern, the Client/Server communication pattern and the Inter-Runnable communication pattern. The third communication pattern can be considered as a special kind of Sender/Receiver communication which allows direct communication between RunnableEntities belonging to the same AtomicSoftwareComponentType.</p>
+<p><a href="#fig-examples-for-sender-receiver-client-server-and-inter-runnable-communication" class="quarto-xref">Figure&nbsp;<span>10.10</span></a> depicts an example for Sender/Receiver communication, Client/Server communication and Inter-Runnable communication between two RunnableEntities of two (respectively one) software components.</p>
+<div id="fig-examples-for-sender-receiver-client-server-and-inter-runnable-communication" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-examples-for-sender-receiver-client-server-and-inter-runnable-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/ClientServer/ClientServer_Example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Examples for Sender/Receiver, Client/Server and Inter-Runnable communication"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/ClientServer/ClientServer_Example.png" class="img-fluid figure-img"></a></p>
+<figcaption>Examples for Sender/Receiver, Client/Server and Inter-Runnable communication</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/Interrunnable/InterRunnable_Example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Examples for Sender/Receiver, Client/Server and Inter-Runnable communication"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/Interrunnable/InterRunnable_Example.png" class="img-fluid figure-img"></a></p>
+<figcaption>Examples for Sender/Receiver, Client/Server and Inter-Runnable communication</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/SenderReceiver/SenderReceiver_Example.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Examples for Sender/Receiver, Client/Server and Inter-Runnable communication"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/SenderReceiver/SenderReceiver_Example.png" class="img-fluid figure-img"></a></p>
+<figcaption>Examples for Sender/Receiver, Client/Server and Inter-Runnable communication</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-examples-for-sender-receiver-client-server-and-inter-runnable-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.10: Examples for Sender/Receiver, Client/Server and Inter-Runnable communication
+</figcaption>
+</figure>
+</div>
+<p>For each of the communication patterns, further specializations exist, e.g., for how the RunnableEntities access the DataElementPrototypes on the ports of the software components they belong to. This has a fundamental influence on when a communication is established and becomes effective and thus, it is relevant for timing.</p>
+<p>In the following sections, the communication patterns and their occurrences are described and discussed in detail. Section <a href="#sec-autosar-communication-patterns-in-general" class="quarto-xref"><span>10.6.1</span></a> presents the general notion of the communication patterns and explains under which circumstances they are valid at all<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. With respect to the AUTOSAR&nbsp;development methodology and the two views (see section <a href="#sec-autosar-virtual-functional-bus-view-and-system-view" class="quarto-xref"><span>10.4</span></a>), the communication patterns need to be considered under these different views as well. The reason is that these two views reflect different levels of detail about an AUTOSAR&nbsp;software architecture at different phases of a development (i.e., planning phase vs.&nbsp;integration and realization phase). Section <a href="./autosar.html#chapter-autosar">AUTOSAR</a> discusses these differences.</p>
+<section id="sec-autosar-communication-patterns-in-general" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="sec-autosar-communication-patterns-in-general"><span class="header-section-number">10.6.1</span> Communication Patterns in General</h3>
+<p>In the following, the general properties of the communication patterns are discussed. The relevant excerpt from the AUTOSAR&nbsp;meta-model is shown in <a href="appendix-autosar-meta-model.html#fig-meta-model-excerpt-for-communication-patterns" class="quarto-xref">Figure&nbsp;<span>A.7</span></a> in Appendix <a href="./appendix-autosar-meta-model.html#appendix-autosar-meta-model">AUTOSAR Meta-Model</a>.</p>
+<section id="senderreceiver-communication" class="level4" data-number="10.6.1.1">
+<h4 data-number="10.6.1.1" class="anchored" data-anchor-id="senderreceiver-communication"><span class="header-section-number">10.6.1.1</span> Sender/Receiver Communication</h4>
+<p>The Sender/Receiver communication pattern (see example in figure <em>Sender/Receiver communication</em>) is used to asynchronously distribute information from a sender component to one or more receiver components (1:n communication)<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. The communication is asynchronous because the providing actions of the SenderSWC and the requiring actions of the ReaderSWC are not synchronized and completely independent from each other.</p>
+<p>In the SenderSWC, the sending of the data element a is performed by the WriterRE which performs a write action onto data element a. In the ReceiverSWC, the reception of the data element a is achieved by the ReaderRE which performs a read action onto data element a. The specification of the read and write actions are denoted by the arrows from the RunnableEntities to the DataElementPrototypes in the PortPrototypes.</p>
+<p>AUTOSAR&nbsp;distinguishes two specializations of the Sender/Receiver communication pattern: <em>implicit</em> Sender/Receiver communication and <em>explicit</em> Sender/Receiver communication. Explicit Sender/Receiver communication is further distinguished into queued communication with so-called <em>event semantics</em> and unqueued communication with so-called <em>data semantics</em>. The general distinction of these specializations lies in how data consistency is achieved between multiple communicating RunnableEntities in an implementation. Note that for Sender/Receiver communication with data semantics, the provider is termed <em>writer</em> while the requester is termed <em>reader</em>; for Sender/Receiver communication with event semantics, the provider is termed <em>sender</em> while the requester is termed <em>receiver</em>.</p>
+<p><strong>Explicit Sender/Receiver Communication</strong> In explicit Sender/Receiver communication, the RunnableEntity which specifies an explicit read or write action to a DataElementPrototype has <em>direct</em> access to the globally visible data value in the CIDS that is managed by the RTE. In principle, each explicit access is different, meaning that for two consecutive explicit read accesses of a RunnableEntity, two different values can be retrieved, depending on the fact whether the data value managed by the RTE has changed between these accesses.</p>
+<p>In explicit Sender/Receiver communication, an explicit read action is specified by a <em>DataReceivePoint</em> in the InternalBehavior of an AtomicSoftwareComponentType. A DataReceivePoint links a RunnableEntity that intends to perform an explicit read action to a DataElementPrototype in a RPortPrototype of the AtomicSoftwareComponentType. Analogously, an explicit write action is specified by a <em>DataSendPoint</em> which establishes a link between a DataElementPrototype in a PPortPrototype and a RunnableEntity.</p>
+<p><strong>Implicit Sender/Receiver Communication</strong> In implicit Sender/Receiver communication, the RunnableEntity which specifies an implicit read or write action to a DataElementPrototype has <em>indirect</em> access to the globally visible data value which is managed by the RTE. The access is indirect as the RunnableEntity operates on a data value which cannot be manipulated by other RunnableEntities during its runtime. This is achieved by providing a <em>copy</em> of the data value managed by the RTE within the context of the OS-task in which the RunnableEntity is executed.</p>
+<p>In implicit Sender/Receiver communication, an implicit read action is specified by a <em>DataReadAccess</em> in the InternalBehavior of an AtomicSoftwareComponentType. A DataReadAccess links a RunnableEntity that intends to perform an implicit read action to a DataElementPrototype in a RPortPrototype of the AtomicSoftwareComponentType. Analogously, a implicit write action is specified by a <em>DataWriteAccess</em> which establishes a link between a DataElementPrototype in a PPortPrototype and a RunnableEntity.</p>
+<p><strong>Possible Occurrences of Sender/Receiver Communication</strong> The occurrence of a Sender/Receiver communication, i.e., how Sender/Receiver communication is established between two communication partners, depends on how the data access is specified for the WriterRE of the the SenderSWC and for the ReaderRE of the ReceiverSWC. Both read and write actions can be specified either according to the <em>implicit</em> or the <em>explicit</em> communication pattern. This also means that explicit and implicit communication can be mixed to some extent as the single communication partners are independent from each other. Furthermore, in the case of explicit communication, the communication can be either specified as queued communication (event semantics) or unqueued communication (data-semantics).</p>
+<p><a href="#tbl-matrix-of-possible-sender-receiver-communication-pattern-occurrences" class="quarto-xref">Table&nbsp;<span>10.1</span></a> depicts a matrix with the possible communication pattern occurrences of the Sender/Receiver communication pattern based on the example described above.</p>
+<div id="tbl-matrix-of-possible-sender-receiver-communication-pattern-occurrences" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-matrix-of-possible-sender-receiver-communication-pattern-occurrences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.1
+</figcaption>
+<div aria-describedby="tbl-matrix-of-possible-sender-receiver-communication-pattern-occurrences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table>
+<caption>
+Possible occurrences of Sender/Receiver communication pattern
+</caption>
+<tbody>
+<tr>
+<td style="text-align: center;">
+<span>5-7</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td colspan="3" style="text-align: center;">
+<strong>ReceiverRE</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<strong>Implicit</strong>
+</td>
+<td colspan="2" style="text-align: center;">
+<strong>Explicit</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<strong>Event</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>1-7</span>
+</td>
+<td rowspan="3" style="text-align: center;">
+<strong>SenderRE</strong>
+</td>
+<td style="text-align: center;">
+<strong>Implicit</strong>
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>3-7</span>
+</td>
+<td style="text-align: center;">
+<strong>Event</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>4-7</span>
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>1-7</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td colspan="7" style="text-align: center;">
+<span class="math inline">✓</span> = combination allowed
+</td>
+</tr>
+<tr>
+<td colspan="7" style="text-align: center;">
+<span class="math inline">−</span> = combination not allowed
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<ul>
+<li><p>For implicit communication only data-semantics (i.e.&nbsp;unqueued communication) is defined. Thus, no communication with event-semantics is shown in <a href="#tbl-matrix-of-possible-sender-receiver-communication-pattern-occurrences" class="quarto-xref">Table&nbsp;<span>10.1</span></a>.</p></li>
+<li><p>In the case of explicit Sender/Receiver communication, the specification of the communication between the SenderSWC and the ReceiverSWC as either being queued (event-semantics) or unqueued (data-semantics) must be consistent for both the SenderSWC and the ReceiverSWC. Thus, those combinations where event-semantics is specified for the SenderSWC and data-semantics is specified for the ReceiverSWC and vice versa are invalid.</p></li>
+</ul>
+</section>
+<section id="inter-runnable-communication" class="level4" data-number="10.6.1.2">
+<h4 data-number="10.6.1.2" class="anchored" data-anchor-id="inter-runnable-communication"><span class="header-section-number">10.6.1.2</span> Inter-Runnable Communication</h4>
+<p>The Inter-Runnable communication pattern (see example in figure <em>Inter-Runnable communication</em>) is used to asynchronously communicate information between two RunnableEntities of the same AtomicSoftwareComponent. The communication is asynchronous because write actions and read actions are not synchronized and completely independent from each other.</p>
+<p>In the example, the WriterRE can perform a write action onto InterRunnableVariable a. The ReaderRE can perform a read action onto the same InterRunnableVariable a.</p>
+<p>A RunnableEntity can declare a read or write access to an InterRunnableVariable by pointing to it through a reference. This is denoted by the arrows in figure <em>Inter-Runnable communication</em>.</p>
+<p><strong>Possible Occurrences of Inter-Runnable Communication</strong> AUTOSAR&nbsp;distinguishes two specializations of the Inter-Runnable communication pattern: implicit Inter-Runnable communication and explicit Inter-Runnable communication. Note that only Inter-Runnable communication with data semantics is specified, no event semantics and thus no communication of queued data. In contrast to Sender/Receiver communication where the providing and requesting actions in a Sender/Receiver communication with data semantics can be any combination of explicit and implicit communication actions, in Inter-Runnable communication, both the WriterRE and the ReaderRE must specify their access method to the InterRunnableVariable according to the same pattern.</p>
+<p><a href="#tbl-matrix-of-possible-inter-runnable-communication-pattern-occurrences" class="quarto-xref">Table&nbsp;<span>10.2</span></a> shows a matrix with the possible communication pattern occurrences of Inter-Runnable communication based on the example described above.</p>
+<div id="tbl-matrix-of-possible-inter-runnable-communication-pattern-occurrences" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-matrix-of-possible-inter-runnable-communication-pattern-occurrences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.2
+</figcaption>
+<div aria-describedby="tbl-matrix-of-possible-inter-runnable-communication-pattern-occurrences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table>
+<caption>
+Possible occurrences of Inter-Runnable communication pattern
+</caption>
+<tbody>
+<tr>
+<td style="text-align: center;">
+<span>5-6</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;">
+<strong>ReaderRE</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<strong>Implicit</strong>
+</td>
+<td style="text-align: center;">
+<strong>Explicit</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>1-6</span>
+</td>
+<td rowspan="2" style="text-align: center;">
+<strong>WriterRE</strong>
+</td>
+<td style="text-align: center;">
+<strong>Implicit</strong>
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>3-6</span>
+</td>
+<td style="text-align: center;">
+<strong>Data</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>1-6</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td colspan="6" style="text-align: center;">
+<span class="math inline">✓</span> = combination allowed
+</td>
+</tr>
+<tr>
+<td colspan="6" style="text-align: center;">
+<span class="math inline">−</span> = combination not allowed
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="clientserver-communication" class="level4" data-number="10.6.1.3">
+<h4 data-number="10.6.1.3" class="anchored" data-anchor-id="clientserver-communication"><span class="header-section-number">10.6.1.3</span> Client/Server Communication</h4>
+<p>The Client/Server communication pattern (see example in <em>Client/Server communication</em>) implements a bidirectional request/response protocol where a client software component (more precisely, a client RunnableEntity) requests a service from a server component (more precisely, a server RunnableEntity).</p>
+<p>The communication is bidirectional as the ClientRE of the ClientSWC first invokes the ServerRE of the ServerSWC which then performs some computational actions and returns the result to the ClientSWC. In the ClientSWC, the invocation of the service is performed by invoking a specific RTE access macro onto the OperationPrototype op. In an implementation, the RTE is then responsible to dispatch the client request (including ArgumentPrototypes) and activate the respective ServerRE via a special RTEEvent, an OperationInvokedEvent (see section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>). The ServerRE can then process the request with the given arguments. The RTE finally delivers the results to the ClientSWC which can process the results. Note that the fetching and processing of the result is performed differently in synchronous and asynchronous Client/Server communication.</p>
+<p>Furthermore,</p>
+<ul>
+<li><p>multiple clients can be connected to one server,</p></li>
+<li><p>clients can make an arbitrary number of service requests to the same server,</p></li>
+<li><p>requests are queued on the server side and processed in first-in-first-out (FIFO) order.</p></li>
+</ul>
+<p>Client/Server communication is further distinguished into synchronous and asynchronous Client/Server communication. In synchronous Client/Server communication, the client invoking the service is blocked until either a response has been received from the server, an infrastructure error is returned or a timeout occurs. In asynchronous Client/Server communication, the client invoking the service is either blocked or not blocked, depending on the configuration how the server result shall be processed. In either case, the infrastructure activates the respective RunnableEntity on the client side which is then responsible for collecting the result.</p>
+<p>In Client/Server communication, a <em>ServerCallPoint</em> needs to be specified in the InternalBehavior of the ClientSWC. A ServerCallPoint establishes a link between an OperationPrototype in a RPortPrototype and the RunnableEntity that intends to call the operation. Note that the ServerCallPoint must be either a <em>SynchronousServerCallPoint</em> or an <em>AsynchronousServerCallPoint</em>, depending on the kind of Client/Server communication. On the server side, an OperationInvokedEvent must be specified in the InternalBehavior of the ServerSWC such that the respective RunnableEntity which implements the server operation is called by the RTE when the operation is invoked by the ClientRE.</p>
+<p><strong>Possible Occurrences of Client/Server Communication</strong> <a href="#tbl-matrix-of-possible-client-server-communication-pattern-occurrences" class="quarto-xref">Table&nbsp;<span>10.3</span></a> depicts a matrix with the possible communication pattern occurrences of the Client/Server communication pattern based on the example described above.</p>
+<div id="tbl-matrix-of-possible-client-server-communication-pattern-occurrences" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-matrix-of-possible-client-server-communication-pattern-occurrences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.3
+</figcaption>
+<div aria-describedby="tbl-matrix-of-possible-client-server-communication-pattern-occurrences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table>
+<caption>
+Possible occurrences of Client/Server communication pattern
+</caption>
+<tbody>
+<tr>
+<td style="text-align: center;">
+<span>6-8</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td colspan="3" style="text-align: center;">
+<strong>ServerRE</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<strong>Synchronous</strong>
+</td>
+<td colspan="2" style="text-align: center;">
+<strong>Asynchronous</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td rowspan="2" style="text-align: center;">
+<strong>Blocking</strong>
+</td>
+<td rowspan="2" style="text-align: center;">
+<strong>Blocking</strong>
+</td>
+<td style="text-align: center;">
+<strong>Non-</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<strong>Blocking</strong>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>1-8</span>
+</td>
+<td rowspan="3" style="text-align: center;">
+<strong>ClientRE</strong>
+</td>
+<td style="text-align: center;">
+<strong>Sync.</strong>
+</td>
+<td colspan="2" style="text-align: center;">
+<strong>Blocking</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>4-8</span>
+</td>
+<td colspan="2" style="text-align: center;">
+<strong>Blocking</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>5-8</span>
+</td>
+<td colspan="2" style="text-align: center;">
+<strong>Non-Blocking</strong>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">−</span>
+</td>
+<td style="text-align: center;">
+<span class="math inline">✓</span>
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: center;">
+<span>1-8</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td colspan="8" style="text-align: center;">
+<span class="math inline">✓</span> = combination allowed
+</td>
+</tr>
+<tr>
+<td colspan="8" style="text-align: center;">
+<span class="math inline">−</span> = combination not allowed
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="communication-patterns-in-different-views" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="communication-patterns-in-different-views"><span class="header-section-number">10.6.2</span> Communication Patterns in Different Views</h3>
+<p>In this section, the differences between the communication patterns with respect to the VFB view and the System view are discussed.</p>
+<p><strong>Communication Patterns on Virtual Functional Bus View</strong> As defined by the AUTOSAR&nbsp;development methodology, no mapping specific information is present under the perspective of the logical software architecture, i.e., the VFB view. This especially implies that</p>
+<ul>
+<li><p>no SWC-to-ECU mappings and thus also no data-mappings are defined. This means that intra-ECU communication cannot be distinguished from inter-ECU communication in the logical software architecture.</p></li>
+<li><p>no OS-tasks are defined. This means that intra-task communication cannot be distinguished from inter-task communication in the logical software architecture.</p></li>
+</ul>
+<p>Due to these facts, the communication patterns considered on the VFB view can also only be perceived as being <em>logical</em>. In principle, a distinction between implicit and explicit Sender/Receiver or Inter-Runnable communication cannot be made due to the missing underlying concepts for how these communication patterns are implemented, especially if certain data-consistency mechanisms such as copies are employed in an implementation or not.</p>
+<p><strong>Communication Patterns on System View</strong> On System view, all mapping specific information such as the SWC-to-ECU mappings and the data-mappings are available (see section <a href="#sec-autosar-system-configuration-mappings" class="quarto-xref"><span>10.3.3</span></a>). Furthermore, in order to build an AUTOSAR&nbsp;ECU software system, configurations such as assignment of RunnableEntities to OS-tasks and the configuration of the basic software modules (i.e, OS, RTE, COM etc.) are required and are thus available. As the full detail of information is available, the communication patterns can be considered in their full details with all their effects.</p>
+<p><strong>Conclusions for Communication Patterns in Different Views</strong> <a href="#fig-influences-of-mapping-decisions-on-the-realizations-of-the-communication-patterns-in-concrete-autosar-implementations" class="quarto-xref">Figure&nbsp;<span>10.11</span></a> (see next page) shows the influences of the decisions taken during system configuration and ECU basic software configurations on the realization of the communication patterns in an AUTOSAR&nbsp;system implementation. Note that these must be evaluated for every single communication that is established between two RunnableEntities.</p>
+<div id="fig-influences-of-mapping-decisions-on-the-realizations-of-the-communication-patterns-in-concrete-autosar-implementations" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-influences-of-mapping-decisions-on-the-realizations-of-the-communication-patterns-in-concrete-autosar-implementations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/CommunicationPattern_Classification3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;10.11: Classification of the different realizations of the communication patterns in concrete AUTOSAR implementations"><img src="assets/chapters/autosar/Foundations/AUTOSAR/Analysis of Communication Patterns/CommunicationPattern_Classification3.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-influences-of-mapping-decisions-on-the-realizations-of-the-communication-patterns-in-concrete-autosar-implementations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.11: Classification of the different realizations of the communication patterns in concrete AUTOSAR implementations
+</figcaption>
+</figure>
+</div>
+<p>Depending on the SWC-to-ECU mapping and the entailing data-mappings, two cases must be distinguished: inter-ECU communication and intra-ECU communication. In intra-ECU communication, two further cases must be distinguished depending on the assignment of RunnableEntities to OS-tasks: intra-task communication and inter-task communication. Especially for the latter case (inter-task communication), AUTOSAR&nbsp;provides specific data consistency mechanisms directly build into the communication patterns of implicit Sender/Receiver and implicit Inter-Runnable communication. For the latter, further cases can be distinguished which highly depend on the configuration information of the operating system. Influencing factors are the assignment of RunnableEntities to OS-tasks, the order of RunnableEntities within OS-tasks, and the properties of the OS-tasks such as their priority, etc.</p>
+<p>Furthermore, the following two issues make it difficult to consistently describe a signal path from a system input at a sensor to a system output at an actuator:</p>
+<ul>
+<li><p>The establishment of a single communication between two RunnableEntities requires the configuration of the respective actions of the two communication partners (e.g., a RunnableEntity sending a DataElementPrototype and another RunnableEntity receiving the same DataElementPrototype). These configurations are independent of each other. This allows a large variety of possible occurrences of communication patterns (e.g, implicit send action and explicit receive action). The main issue is large degree of freedom allowed by AUTOSAR for specifying communication between software components and the complexity of the AUTOSAR&nbsp;concepts.</p></li>
+<li><p>The actual realization of a single communication in terms of an implementation in the source code of an AUTOSAR&nbsp;system depends on decisions such as the system configuration (decides upon inter-ECU or intra-ECU communication) and the ECU basic software configuration (decides upon intra-task communication or inter-task communication). This information is, however, not available in the planning phase, i.e.&nbsp;on the VFB view, when the software architecture and the communication patterns are specified. The main issue is the</p></li>
+</ul>
+</section>
+</section>
+<section id="virtual-functional-bus-tracing-mechanism" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="virtual-functional-bus-tracing-mechanism"><span class="header-section-number">10.7</span> Virtual Functional Bus Tracing Mechanism</h2>
+<p>In <span class="citation" data-cites="AUTOSAR_RuntimeEnvironment">(<a href="references.html#ref-AUTOSAR_RuntimeEnvironment" role="doc-biblioref">AUTOSAR 2006d</a>)</span>, AUTOSAR&nbsp;defines a mechanism which enables developers of AUTOSAR&nbsp;systems to monitor the execution of a running AUTOSAR&nbsp;system. This mechanism is referred to as the <em>Virtual Functional Bus (VFB) Tracing Mechanism</em>. Its implementation is specified as a lightweight instrumentation of the RTE of an AUTOSAR-compliant ECU system. The Virtual Functional Bus Tracing Mechanism “is implemented by a series of “hook” functions that are invoked automatically by the generated RTE when “interesting events” occur. Each hook function corresponds to a single event <span class="citation" data-cites="AUTOSAR_RuntimeEnvironment">(<a href="references.html#ref-AUTOSAR_RuntimeEnvironment" role="doc-biblioref">AUTOSAR 2006d</a>)</span>.”</p>
+<section id="trace-events" class="level3" data-number="10.7.1">
+<h3 data-number="10.7.1" class="anchored" data-anchor-id="trace-events"><span class="header-section-number">10.7.1</span> Trace Events</h3>
+<p>The events and actions which can be monitored by the VFB Tracing Mechanism are referred to as <em>VFB Trace Events</em>. Note that in contrast to the distinction made between instantaneous events and durational actions as in existing related work (Klar et al. <span class="citation" data-cites="KlarEtAl1995">(<a href="references.html#ref-KlarEtAl1995" role="doc-biblioref">Klar et al. 1995</a>)</span>, Münzenberger <span class="citation" data-cites="Muenzenberger2004">(<a href="references.html#ref-Muenzenberger2004" role="doc-biblioref">Ralf Münzenberger 2004</a>)</span>; see also section <a href="./timing-requirements.html#chapter-timing-requirements">Timing Requirements</a>), AUTOSAR&nbsp;uses the term VFB Trace Event to denote both kinds of entities. VFB Trace Events are atomic in the sense as they refer to a single place or action that can be monitored by means of hook functions provided by the VFB Tracing Mechanism.</p>
+<p>The VFB Trace Events events have direct counterparts in the source code of the RTE of an AUTOSAR-compliant ECU system. These counterparts are the APIs which are offered by the RTE to the application software components in order to operate on data that is managed by the RTE. Due to their resemblance with ECU software code, the events can be associated with a precise semantics.</p>
+<p>AUTOSAR&nbsp;defines four different types of VFB Trace Events: <em>RTE API events</em>, <em>RunnableEntity events</em>, <em>COM events</em> and <em>OS events</em>. In the following, these concrete VFB Trace Events are described. <a href="#fig-overview-of-the-vfb-trace-events-in-the-architecture-of-an-autosar-system" class="quarto-xref">Figure&nbsp;<span>10.12</span></a> shows an overview of the VFB Trace Events in the architecture of an AUTOSAR&nbsp;system.</p>
+<div id="fig-overview-of-the-vfb-trace-events-in-the-architecture-of-an-autosar-system" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-the-vfb-trace-events-in-the-architecture-of-an-autosar-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/autosar/Foundations/AUTOSAR/VFBTracingMechanism/VFBTraceEvents_Overview_light.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;10.12: Overview of the VFB Trace Events in the architecture of an AUTOSAR system"><img src="assets/chapters/autosar/Foundations/AUTOSAR/VFBTracingMechanism/VFBTraceEvents_Overview_light.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-the-vfb-trace-events-in-the-architecture-of-an-autosar-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.12: Overview of the VFB Trace Events in the architecture of an AUTOSAR system
+</figcaption>
+</figure>
+</div>
+<section id="runtime-environment-rte-api-events" class="level4" data-number="10.7.1.1">
+<h4 data-number="10.7.1.1" class="anchored" data-anchor-id="runtime-environment-rte-api-events"><span class="header-section-number">10.7.1.1</span> Runtime Environment (RTE) API Events</h4>
+<p>“RTE API trace events occur when an AUTOSAR&nbsp;software-component interacts with the generated RTE API <span class="citation" data-cites="AUTOSAR_RuntimeEnvironment">(<a href="references.html#ref-AUTOSAR_RuntimeEnvironment" role="doc-biblioref">AUTOSAR 2006d</a>)</span>.” By means of the VFB Tracing Mechanism and the RTE API events, all interaction of software components with the RTE can thus be monitored. For each RTE API function, the VFB Tracing Mechanism defines two hook functions, a <em>start hook function</em> and a <em>return hook function</em>. The start hook function is automatically invoked when a RunnableEntity makes a call to a specific RTE API function. The return hook function is automatically invoked just before an RTE API function call returns control to a RunnableEntity.</p>
+<p>The rationale for having two hook functions for what is meant to be a single event (i.e, the occurrence of an RTE API call event) is that an RTE API function implements an action that is composed of one or more instructions in the code. The execution of the latter does take a specific amount of time. The start hook function thus marks the start of the RTE API call action, i.e.&nbsp;the start event occurring at the instant just prior to the invocation of an RTE API call. The return hook function marks the end of the RTE API call action, i.e.&nbsp;the end event occurring at the instant just after the return of the RTE API call to its calling context.</p>
+<p>The API of the VFB Trace hooks for RTE API Events is defined in line with the RTE API itself. I.e., a VFB Trace hook function has the same base signature as the corresponding RTE API function, however, with slight modifications. It starts with the pattern <code>Rte_&lt;API&gt;Hook...</code> where <code>&lt;API&gt;</code> denotes an infix for the respective communication pattern, e.g.&nbsp;<code>Write</code> for an explicit send action or <code>IRead</code> for implicit read action. To unambiguously identify the start hook from the return hook, the VFB Trace hook functions are either suffixed with <code>..._Start</code> or <code>..._Return</code>.</p>
+</section>
+<section id="runnable-entity-events" class="level4" data-number="10.7.1.2">
+<h4 data-number="10.7.1.2" class="anchored" data-anchor-id="runnable-entity-events"><span class="header-section-number">10.7.1.2</span> Runnable Entity Events</h4>
+<p>The VFB Tracing Mechanism defines two hook functions per RunnableEntity which are invoked either just before the start of a RunnableEntity, thus denoting the start of a RunnableEntity, or immediately after the termination of a RunnableEntity, thus denoting the termination of a RunnableEntity. By means of these two hook functions, the life cycle of a RunnableEntity can be monitored.</p>
+<p>The signatures of the two hook functions take the form <code>Rte_Runnable_&lt;SWCType&gt;_&lt;RE&gt;_Start()</code> for the start hook function, and <code>Rte_Runnable_&lt;SWCType&gt;_&lt;RE&gt;_Return()</code> for the return hook function. The infix <code>SWCType</code> denotes the AtomicSoftwareComponentType which contains the RunnableEntity <code>RE</code>. Different instances of the same ComponentType are distinguished with an instance handle that is given as a parameter to the hook function. This is not shown above.</p>
+</section>
+<section id="communication-com-events" class="level4" data-number="10.7.1.3">
+<h4 data-number="10.7.1.3" class="anchored" data-anchor-id="communication-com-events"><span class="header-section-number">10.7.1.3</span> Communication (COM) Events</h4>
+<p>The VFB Tracing Mechanism defines several hook functions to monitor the interaction of software components which are deployed onto distinct ECUs. The hook functions resemble events corresponding to the transmission and reception of signals and signal groups via the remote communication services that are abstracted by the RTE and implemented by the COM stack. The hook functions which enable the monitoring of remote communication are hook functions at the interface of the RTE to the COM module.</p>
+<p>In order to monitor the successful transmission and reception of a signal or signal group between two ECUs it is sufficient to monitor the events when the signal or signal group is sent on the sending ECU side, and when the signal or signal group is received on the receiving ECU side. Other aspects such as signal invalidation or acknowledgement both on sender or receiver ECU side belong to the remote communication protocol realized by the COM stacks and are not of interest for our purposes.</p>
+<p><a href="#tbl-vfb-tracing-com-hook-functions-for-signal-and-signal-group-communication" class="quarto-xref">Table&nbsp;<span>10.4</span></a> provides an overview of the relevant COM hook functions for signal and signal group communication.</p>
+<div id="tbl-vfb-tracing-com-hook-functions-for-signal-and-signal-group-communication" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-vfb-tracing-com-hook-functions-for-signal-and-signal-group-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.4
+</figcaption>
+<div aria-describedby="tbl-vfb-tracing-com-hook-functions-for-signal-and-signal-group-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table>
+<caption>
+VFB Tracing COM hook functions for signal and signal group communication
+</caption>
+<thead>
+<tr>
+<th style="text-align: left;">
+</th>
+<th style="text-align: left;">
+<strong>Sender ECU</strong>
+</th>
+<th style="text-align: left;">
+<strong>Receiver ECU</strong>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">
+<strong>System Signals</strong>
+</td>
+<td style="text-align: left;">
+<code>Rte_ComHook_&lt;signalname&gt;_SigTx</code>
+</td>
+<td style="text-align: left;">
+<code>Rte_ComHook_&lt;signalname&gt;_SigRx</code>
+</td>
+</tr>
+<tr>
+<td style="text-align: left;">
+<strong>System Signal<br> Groups</strong>
+</td>
+<td style="text-align: left;">
+<code>Rte_ComHook_&lt;signalgroup&gt;_SigTx</code>
+</td>
+<td style="text-align: left;">
+<code>Rte_ComHook_&lt;signalgroup&gt;_SigRx</code>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A detailed description of the hook functions and the sequence of actions and events to be monitored for a successful signal or signal group transmission between two ECUs is provided in Appendix <a href="./appendix-autosar-vfb-tracing.html#appendix-autosar-vfb-tracing">AUTOSAR VFB Tracing</a>.</p>
+</section>
+<section id="operating-system-os-events" class="level4" data-number="10.7.1.4">
+<h4 data-number="10.7.1.4" class="anchored" data-anchor-id="operating-system-os-events"><span class="header-section-number">10.7.1.4</span> Operating System (OS) Events</h4>
+<p>Within an AUTOSAR&nbsp;ECU system, the OS is responsible for managing all resources and for invoking the defined tasks according to their configuration. The OS also provides the mechanisms and services to run an RTE-based AUTOSAR&nbsp;system as the RTE employs the mechanisms of the OS to activate the respective RunnableEntities. To monitor the interaction of the OS with the RTE, the VFB Tracing Mechanism defines hook functions which are called</p>
+<ul>
+<li><p>immediately prior to the activation of an OS-task by the RTE: This hook function thus resembles the event when an OS-task is being activated.</p></li>
+<li><p>when an OS-task which is dispatched by the RTE starts execution: This hook function thus resembles the event when an OS-task is being dispatched.</p></li>
+<li><p>immediately before an OS-task attempts to send an OS-event: This hook function thus resembles the event when an OS-task sends an OS-event.</p></li>
+<li><p>when an OS-task attempts to wait for an OS-event: This hook function thus resembles the event when an OS-task is waiting for an OS-event.</p></li>
+</ul>
+<p><a href="#fig-state-transition-models-for-basic-and-extended-tasks-in-osek-vdx-and-autosar-compliant-real-time-operating-systems" class="quarto-xref">Figure&nbsp;<span>10.13</span></a> depicts the state transition diagrams for basic tasks and extended tasks as defined in OSEK/VDX OS <span class="citation" data-cites="OSEK_OS_v2.2.3">(<a href="references.html#ref-OSEK_OS_v2.2.3" role="doc-biblioref">OSEK/VDX Organisation 2005</a>)</span> and AUTOSAR&nbsp;OS <span class="citation" data-cites="AUTOSAR_R20_OS">(<a href="references.html#ref-AUTOSAR_R20_OS" role="doc-biblioref">AUTOSAR 2006c</a>)</span>.</p>
+<div id="fig-state-transition-models-for-basic-and-extended-tasks-in-osek-vdx-and-autosar-compliant-real-time-operating-systems" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-state-transition-models-for-basic-and-extended-tasks-in-osek-vdx-and-autosar-compliant-real-time-operating-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/autosar/AUTOSARTimingModel/OSEvents/OSEK OS Task State Chart - Extended Tasks.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="State transition diagrams for tasks in OSEK/VDX and AUTOSAR compliant RTOS"><img src="assets/chapters/autosar/AUTOSARTimingModel/OSEvents/OSEK OS Task State Chart - Extended Tasks.png" class="img-fluid figure-img"></a></p>
+<figcaption>State transition diagrams for tasks in OSEK/VDX and AUTOSAR compliant RTOS</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-state-transition-models-for-basic-and-extended-tasks-in-osek-vdx-and-autosar-compliant-real-time-operating-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.13: State transition diagrams for tasks in OSEK/VDX and AUTOSAR compliant RTOS
+</figcaption>
+</figure>
+</div>
+<p>The OS-specific hook functions provided by the VFB Tracing Mechanism are thus invoked at transitions activate (1) and start (2) in the state transition model. Note that the VFB Tracing Mechanism does not support a hook function which is invoked at termination of a task or when a task is preempted.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-AUTOSAR" class="csl-entry" role="listitem">
+AUTOSAR. 2006a. <em><span>AUTomotive Open System Architecture</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_R20_MetaModel" class="csl-entry" role="listitem">
+AUTOSAR. 2006b. <em><span class="nocase">Meta-model specification of AUTOSAR (Release R2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_R20_OS" class="csl-entry" role="listitem">
+AUTOSAR. 2006c. <em><span class="nocase">Specification of Operating System (Release 2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_RuntimeEnvironment" class="csl-entry" role="listitem">
+AUTOSAR. 2006d. <em><span class="nocase">Specification of the RTE (Release 2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_TechnicalOverview" class="csl-entry" role="listitem">
+AUTOSAR. 2006e. <em><span>Technical Overview (Release 2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_LayeredSoftwareArchitecture" class="csl-entry" role="listitem">
+AUTOSAR. 2006f. <em><span>The Layered Software Architecture (Release 2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_Methodology" class="csl-entry" role="listitem">
+AUTOSAR. 2006g. <em><span>The Methodology (Release 2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_SoftwareComponentTemplate" class="csl-entry" role="listitem">
+AUTOSAR. 2006h. <em><span>The Software Component Template (Release 2.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-AUTOSAR_R30_TemplateUMLProfileAndModelingGuide" class="csl-entry" role="listitem">
+AUTOSAR. 2008. <em><span class="nocase">Template UML Profile and Modeling Guide (Release 3.0)</span></em>. <a href="http://www.autosar.org/">Http://www.autosar.org/</a>.
+</div>
+<div id="ref-RTA_RTE" class="csl-entry" role="listitem">
+ETAS GmbH. 2006. <em><span>RTA-RTE (Version 2.1) User Guide</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-KlarEtAl1995" class="csl-entry" role="listitem">
+Klar, Reiner, Peter Dauphin, Franz Hartleb, et al. 1995. <em>Messung Und Modellierung Paralleler Und Verteilter Rechensysteme</em>. B.G. Teubner, Stuttgart.
+</div>
+<div id="ref-OMG_UML_InfrastructureSpecification_v2.0" class="csl-entry" role="listitem">
+Object Management Group (OMG). 2004. <em><span>UML Infrastructure Specification (Version 2.0)</span></em>. Object Management Group (OMG).
+</div>
+<div id="ref-OSEK_OS_v2.2.3" class="csl-entry" role="listitem">
+OSEK/VDX Organisation. 2005. <em><span>OSEK Operating System (OS) Specification (Version 2.2.3)</span></em>. OSEK/VDX.
+</div>
+<div id="ref-PagelBroerkens2006" class="csl-entry" role="listitem">
+Pagel, Mike, and Mark Brörkens. 2006. <span>“<span class="nocase">Definition and Generation of Data Exchange Formats in AUTOSAR</span>.”</span> <em>ECMDA-FA</em>, 52–65.
+</div>
+<div id="ref-Muenzenberger2004" class="csl-entry" role="listitem">
+Ralf Münzenberger. 2004. <span>“<span class="nocase">Spezifikation der zeitlichen Aspekte von Echtzeitsystemen am Beispiel von SDL</span>.”</span> Dissertation, University of Erlangen-Nuremberg, Department of Computer Networks; Communication Systems.
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Alternatively, this information can be extracted from the SystemTemplate as well where it is also contained (redundant information in AUTOSAR&nbsp;models).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>a ComponentType for handling calibration parameters<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The type/prototype concept is also consequently applied for PortPrototypes and PortInterfaces, although this is not obvious from the AUTOSAR&nbsp; specification. A PortInterface can be interpreted as a type specification for a PortPrototype, i.e.&nbsp;a PortPrototype instantiates a PortInterface.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>For example, not all possible combinations of independently specified data accesses in a Sender/Receiver communications are valid. Specific combinations are not allowed and lead to invalid AUTOSAR&nbsp;models.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Since AUTOSAR&nbsp;R3.0, n:1 Sender/Receiver communication (i.e., multiple senders and one receiver) is also allowed when the semantics of the communication is that of queued communication.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./foundations.html" class="pagination-link" aria-label="Timing Foundations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./thesis-contributions.html" class="pagination-link" aria-label="Thesis Contributions">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,88 @@
+/* Keep the first release readable and restrained. */
+
+.hero-note {
+  max-width: 52rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 2rem;
+  border-left: 4px solid #2c7fb8;
+  background: #eef6fb;
+  font-size: 1.1rem;
+}
+
+.callout {
+  max-width: 52rem;
+}
+
+/* Thesis-specific blocks converted from the source document. */
+.example,
+.definition,
+.controlapptimingreq {
+  max-width: 58rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.2rem;
+}
+
+.example {
+  border-left: 0.35rem solid #6f9db7;
+  background: #f3f7f9;
+}
+
+.example::before,
+.definition::before,
+.controlapptimingreq::before {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.example::before {
+  content: "Example";
+  color: #416d85;
+}
+
+.definition {
+  border-left: 0.35rem solid #8a9eac;
+  background: #f5f6f7;
+}
+
+.definition::before {
+  content: "Definition";
+  color: #536b78;
+}
+
+.controlapptimingreq {
+  border: 1px solid #c58b35;
+  border-left: 0.35rem solid #b36f00;
+  background: #fff8e8;
+}
+
+.controlapptimingreq::before {
+  content: "Control application timing requirement";
+  color: #8a5700;
+}
+
+.example > :first-child,
+.definition > :first-child,
+.controlapptimingreq > :first-child {
+  margin-top: 0;
+}
+
+.example > :last-child,
+.definition > :last-child,
+.controlapptimingreq > :last-child {
+  margin-bottom: 0;
+}
+
+@media print {
+  .example,
+  .definition,
+  .controlapptimingreq {
+    break-inside: avoid;
+    color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

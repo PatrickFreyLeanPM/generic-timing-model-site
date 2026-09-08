@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; AUTOSAR Instrumentation – A Timing Model for Real-Time Control-Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./event-trace-analysis.html" rel="next">
+<link href="./timing-requirements.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ed7344add5f1663e434276306a2aa159.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./instrumentation.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Timing Model for Real-Time Control-Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./abstract.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Abstract</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./kurzfassung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kurzfassung</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./acknowledgments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Acknowledgments</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./motivation-and-goals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Motivation and Goals</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./related-work.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Related Work</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./control-theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Timing Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autosar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">AUTOSAR</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./thesis-contributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Thesis Contributions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./timing-requirements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./instrumentation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./event-trace-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./case-study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Engine Control Case Study</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Summary and Outlook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-meta-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">AUTOSAR Meta-Model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-graphical-notation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">AUTOSAR Notation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-rte-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">AUTOSAR RTE API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-vfb-tracing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">AUTOSAR VFB Tracing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-autosar-timing-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">AUTOSAR Timing Model</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">13.1</span> Introduction</a></li>
+  <li><a href="#sec-instrumentation-flat-rte-api-actions" id="toc-sec-instrumentation-flat-rte-api-actions" class="nav-link" data-scroll-target="#sec-instrumentation-flat-rte-api-actions"><span class="header-section-number">13.2</span> Derivation of Flat Ordered Sets of Runtime Environment API Actions from Logical Path Specifications</a></li>
+  <li><a href="#sec-instrumentation-concrete-path-specifications" id="toc-sec-instrumentation-concrete-path-specifications" class="nav-link" data-scroll-target="#sec-instrumentation-concrete-path-specifications"><span class="header-section-number">13.3</span> Derivation of Concrete Path Specifications based on Flat Logical Path Specifications</a>
+  <ul class="collapse">
+  <li><a href="#intra-task-communication" id="toc-intra-task-communication" class="nav-link" data-scroll-target="#intra-task-communication"><span class="header-section-number">13.3.1</span> Intra-Task Communication</a></li>
+  <li><a href="#inter-task-communication" id="toc-inter-task-communication" class="nav-link" data-scroll-target="#inter-task-communication"><span class="header-section-number">13.3.2</span> Inter-Task Communication</a></li>
+  <li><a href="#inter-ecu-communication" id="toc-inter-ecu-communication" class="nav-link" data-scroll-target="#inter-ecu-communication"><span class="header-section-number">13.3.3</span> Inter-ECU Communication</a></li>
+  <li><a href="#concrete-path-specifications-for-the-example-autosar-system" id="toc-concrete-path-specifications-for-the-example-autosar-system" class="nav-link" data-scroll-target="#concrete-path-specifications-for-the-example-autosar-system"><span class="header-section-number">13.3.4</span> Concrete Path Specifications for the Example AUTOSAR System</a></li>
+  </ul></li>
+  <li><a href="#sec-instrumentation-generation-of-software-instrumentations-for-simulation-and-monitoring" id="toc-sec-instrumentation-generation-of-software-instrumentations-for-simulation-and-monitoring" class="nav-link" data-scroll-target="#sec-instrumentation-generation-of-software-instrumentations-for-simulation-and-monitoring"><span class="header-section-number">13.4</span> Generation of Software Instrumentations for Simulation and Monitoring</a>
+  <ul class="collapse">
+  <li><a href="#event-logging-mechanisms" id="toc-event-logging-mechanisms" class="nav-link" data-scroll-target="#event-logging-mechanisms"><span class="header-section-number">13.4.1</span> Event-Logging Mechanisms</a></li>
+  <li><a href="#sec-instrumentation-implementation-of-virtual-function-bus-trace-hook-functions" id="toc-sec-instrumentation-implementation-of-virtual-function-bus-trace-hook-functions" class="nav-link" data-scroll-target="#sec-instrumentation-implementation-of-virtual-function-bus-trace-hook-functions"><span class="header-section-number">13.4.2</span> Implementation of Virtual Function Bus Trace Hook Functions</a></li>
+  <li><a href="#sec-instrumentation-integration-into-autosar-development-methodology-and-ecu-software-build-process" id="toc-sec-instrumentation-integration-into-autosar-development-methodology-and-ecu-software-build-process" class="nav-link" data-scroll-target="#sec-instrumentation-integration-into-autosar-development-methodology-and-ecu-software-build-process"><span class="header-section-number">13.4.3</span> Integration into AUTOSAR Development Methodology and ECU Software Build Process</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">AUTOSAR Instrumentation</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a id="chapter-instrumentation"></a></p>
+<section id="introduction" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">13.1</span> Introduction</h2>
+<p>In order to determine the timing properties of real-time applications by means of simulation- and monitoring-based approaches, it is required to capture instances of event and action classes that characterize its behavior. For monitoring approaches that employ software instrumentations, an instrumentation of the code making up the technical real-time system that realizes the application is required to capture instances of events and actions. Other approaches such as hardware-based or hybrid monitoring where an event-detection hardware is used could be employed as well, however, they require more effort to be realized and do not straight-forward integrate with the existing AUTOSAR concepts such as the Virtual Functional Bus Tracing Mechanism. As we are interested in timing requirements that relate to signal paths, such an instrumentation can be derived from signal path specifications by which the relevant event and action classes that need to be monitored are referred. For AUTOSAR systems, the concepts to describe logical PathSpecifications on the basis of the relevant RTEAPIActions have been introduced in chapter <a href="./timing-requirements.html#chapter-timing-requirements">Timing Requirements</a>. To monitor instances of an event or action class, instrumentation code must be placed at the right places of the code of the real-time application. For the instrumentation of an AUTOSAR system, the Virtual Functional Bus Trace hook functions that resemble the respective AUTOSAR-specific event and action classes already denote the right places for the monitoring of their instances. The hook functions need to be adequately implemented such that instances of the latter are captured in an event trace that can then be further analyzed.</p>
+<p>The question that is addressed in this chapter is how an instrumentation can be derived from the PathSpecifications that are described for an AUTOSAR system. These PathSpecifications are first described as logical PathSpecifications that capture logical causal relations based on the RTEAPIActions that lie on the signal path within the logical software architecture of the AUTOSAR system. In order to have all required information for the generation of an instrumentation at hand, at first, a concrete PathSpecification that adequately captures the concrete causal relations between all relevant event and action classes needs to be derived. For that, two steps need to be performed: At first, the logical PathSpecification which is a hierarchical event chain specified in the context of the top-level composition of an AUTOSAR system needs to be converted to a flat ordered set of RTEAPIActions that are referred to on the leaf-level of the event chain hierarchy. Then, additional OSEvents and COMEvents need to be introduced into the flat ordered set of RTEAPIActions to adequately address the consequences of the System Mapping and ECU configuration decisions on the concrete signal paths, i.e.&nbsp;to account for the specifics of intra-task, inter-task and inter-ECU communication. This step is required to ensure direct causal relations between all event and action classes of the concrete PathSpecification. The generation of the software instrumentation of an AUTOSAR system based on a set of concrete PathSpecifications can then be conducted by implementing the respective Virtual Functional Bus Trace hook functions with calls to an additional event logging software.</p>
+<p><a href="#fig-overview-on-specification-based-instrumentation-of-autosar-systems-for-simulation-and-monitoring" class="quarto-xref">Figure&nbsp;<span>13.1</span></a> provides an overview of the approach for the derivation of instrumentations for simulation and monitoring from the PathSpecifications of an AUTOSAR system.</p>
+<div id="fig-overview-on-specification-based-instrumentation-of-autosar-systems-for-simulation-and-monitoring" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-on-specification-based-instrumentation-of-autosar-systems-for-simulation-and-monitoring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/AUTOSARTimingModel/Overview_SpecificationBasedInstrumentationOfAUTOSARSystemsForSimulationAndMonitoring.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;13.1: Overview on specification-based instrumentation of AUTOSAR systems for simulation and monitoring"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/Overview_SpecificationBasedInstrumentationOfAUTOSARSystemsForSimulationAndMonitoring.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-on-specification-based-instrumentation-of-autosar-systems-for-simulation-and-monitoring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: Overview on specification-based instrumentation of AUTOSAR systems for simulation and monitoring
+</figcaption>
+</figure>
+</div>
+<p>In then following, we first describe how a flat ordered set of RTEAPIActions can be derived from a logical PathSpecification (section <a href="./instrumentation.html#sec-instrumentation-flat-rte-api-actions">AUTOSAR Instrumentation</a>). Then, the determination of concrete PathSpecifications from logical PathSpecifications is described (section <a href="./instrumentation.html#sec-instrumentation-flat-rte-api-actions">AUTOSAR Instrumentation</a>). The generation of an instrumentation is described for an example simulation tool (chronSim from INCHRON GmbH) and an example monitoring tool (RTA-TRACE from ETAS GmbH). This is explained in section <a href="#sec-instrumentation-generation-of-software-instrumentations-for-simulation-and-monitoring" class="quarto-xref"><span>13.4</span></a>.</p>
+</section>
+<section id="sec-instrumentation-flat-rte-api-actions" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-instrumentation-flat-rte-api-actions"><span class="header-section-number">13.2</span> Derivation of Flat Ordered Sets of Runtime Environment API Actions from Logical Path Specifications</h2>
+<p>In order to derive a flat ordered set of RTEAPIActions from a logical PathSpecification of an AUTOSAR system, the corresponding CompositeEventChainType that is specified for the top-level composition of the AUTOSAR system needs to be analyzed. A CompositeEventChainType encodes the order information on its referred event and action classes in a hierarchical way. This order information needs to be extracted and for this, a special algorithm is employed. A recursive in-order traversal algorithm that works on the tree-shaped data structure of an hierarchical event chain is introduced as shown in <a href="#lst-algorithm-to-derive-a-flat-ordered-set-of-rteapiactions-from-a-logical-pathspecification" class="quarto-xref">Listing&nbsp;<span>13.11</span></a>.</p>
+<p>To extract the RTEAPIActions on the leaf level in the encoded order, the algorithm performs a recursive in-order traversal on the tree-shaped data structure of the given EventChainType. Depending on the type of the given event chain, either the base case (atomic event chain) or the recursive case (composite event chain) of the algorithm is considered. In the base, i.e.&nbsp;the event chain is an AtomicEventChainType, the ordered set of RTEAPIActions is the ordered set of RTEAPIActions which are directly referred by the AtomicEventChainType. In the recursive case, i.e.&nbsp;the event chain is a CompositeEventChainType, the contained EventChainPrototypes need to be traversed in the order determined by the EventChainConnectorPrototypes, and for each contained EventChainPrototype, the RTEAPIActions on its leaf level need to be determined and appended to the result. This is performed by recursively calling the algorithm. The algorithm finally returns the ordered set of RTEAPIActions. In the following, we will use the term <em>flat logical PathSpecification</em> also synonymously for the flat ordered set of RTEAPIActions that can be determined from a logical PathSpecification.</p>
+<div class="example">
+<p><a href="#fig-logical-software-architecture-of-the-autosar-system-for-the-control-application-example" class="quarto-xref">Figure&nbsp;<span>13.2</span></a> depicts the logical software architecture of the AUTOSAR system for the simple control application. The feedback path of the control application is specified by the PathSpecification ControlApplicationFeedbackPath. Note that in contrast to previously shown figures, the EventChainConnectorPrototypes are explicitly depicted.</p>
+<div id="fig-logical-software-architecture-of-the-autosar-system-for-the-control-application-example" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-logical-software-architecture-of-the-autosar-system-for-the-control-application-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/AUTOSARControlAppExample_PlanningPhase_LogicalSoftwareArchutecture_PathSpecification_WithEventChainConnectors.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;13.2: Logical software architecture of the AUTOSAR system for the control application example"><img src="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/AUTOSARControlAppExample_PlanningPhase_LogicalSoftwareArchutecture_PathSpecification_WithEventChainConnectors.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logical-software-architecture-of-the-autosar-system-for-the-control-application-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.2: Logical software architecture of the AUTOSAR system for the control application example
+</figcaption>
+</figure>
+</div>
+<p>To derive the flat ordered set of RTEAPIActions that equivalently describes logical PathSpecification, the algorithm from <a href="#lst-algorithm-to-derive-a-flat-ordered-set-of-rteapiactions-from-a-logical-pathspecification" class="quarto-xref">Listing&nbsp;<span>13.11</span></a> is applied to the CompositeEventChainType FeedbackPathSpecification. As there are two EventChainConnectorPrototypes, these are evaluated first, and the order of the EventChainPrototypes that the CompositeEventChainType consists of is determined. This results in an ordered set where SensorECPrototype comes before ControllerECPrototype which in turn comes before ActuatorECPrototype. This set is then traversed in order and for each of the EventChainPrototypes, their event chain type is determined and from that, the flat ordered set of RTEAPIActions on their leaf-level is determined. As these are all AtomicEventChainTypes, the ordered set of the RTEAPIActions is directly returned. During the recursive ascendance of the algorithm, this is then used to construct the flat ordered set of RTEAPIActions denoted by the logical PathSpecification. This complies to [Read_yt, Write_yk, Read_yk, Write_uk, Read_uk, Write_ut] for the example.</p>
+</div>
+<p>As an alternative graphical notation to the textual description of the flat ordered set of RTEAPIActions, we employ a simple directed graph where the nodes correspond to the RTEAPIActions and the edges to the logical causal relations between the RTEAPIActions. For the logical PathSpecification of the example AUTOSAR system, the flattened version is shown in <a href="#fig-flat-logical-pathspecification-as-directed-graph-for-the-example-autosar-system" class="quarto-xref">Figure&nbsp;<span>13.3</span></a>.</p>
+<div id="fig-flat-logical-pathspecification-as-directed-graph-for-the-example-autosar-system" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flat-logical-pathspecification-as-directed-graph-for-the-example-autosar-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/FlatLogicalPathSpecification.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;13.3: Flat logical PathSpecification as directed graph for the example AUTOSAR system"><img src="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/FlatLogicalPathSpecification.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flat-logical-pathspecification-as-directed-graph-for-the-example-autosar-system-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.3: Flat logical PathSpecification as directed graph for the example AUTOSAR system
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-instrumentation-concrete-path-specifications" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-instrumentation-concrete-path-specifications"><span class="header-section-number">13.3</span> Derivation of Concrete Path Specifications based on Flat Logical Path Specifications</h2>
+<p>For the instrumentation of all event and action classes that characterize a signal path in an AUTOSAR system, the logical causal relations that are encoded in the logical PathSpecifications on the basis of the logical software architecture need to be translated into concrete causal relations that also hold in the technical realization of the AUTOSAR system.</p>
+<p>As described in the foundations of AUTOSAR, the decisions taken during system configuration and ECU basic software configurations have an influence on the concrete realization of the communication patterns in an AUTOSAR&nbsp;system implementation. This is shown in <a href="autosar.html#fig-influences-of-mapping-decisions-on-the-realizations-of-the-communication-patterns-in-concrete-autosar-implementations" class="quarto-xref">Figure&nbsp;<span>10.11</span></a> in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>. For the three different cases of intra-task, inter-task and inter-ECU communication, the concrete realizations of the communication patterns are discussed.</p>
+<p>It is thus required to adequately treat the special cases of intra-task and inter-task communication as well as inter-ECU communication. Furthermore, special care must be taken for implicit Sender/Receiver and Interrunnable communication. In both cases, the logical causal relations between two RTEAPIActions do not necessarily comply with the concrete causal relations in the technical realization. Implicit communication is realized through a specific implementation concept where copies of the actual data is provided and need to be adequately respected.</p>
+<p>The concrete realizations of the communication patterns are further discussed on the basis of simple examples. Due to the large number of cases that need to be considered, we only provide a discussion for Sender/Receiver communication here. Interrunnable communication can be considered as a special case of Sender/Receiver communication and is explained in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a>. Client/Server communication is treated special in the case of intra-task communication and inter-task communication. The treatment of Client/Server communication is not explicitly explained in detail in this thesis as there are many cases that would need to be distinguished and where the level of detail would go beyond the scope. The different cases discussed for the Sender/Receiver communication example make clear what distinguishes intra-task, inter-task and inter-ECU communication with respect to the concrete realization of the logical communication and the concrete causal relations between event and action classes.</p>
+<p><a href="#fig-example-logical-sender-receiver-communication" class="quarto-xref">Figure&nbsp;<span>13.4</span></a> depicts an example logical software architecture for an AUTOSAR system with a logical Sender/Receiver communication between two RunnableEntities. RE1 performs a write action on data element a that is marked by a SendDataAction Write_a<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. RE2 performs a read action on data element a that is marked by a ReceiveDataAction Read_a<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. The example is used in the following to explain how the concrete causal relations between the two RTEAPIActions Write_a and Read_a are determined based on the mapping and configuration decisions that lead from the logical software architecture to the technical system. These are the design decisions manifested in the System Mapping and ECU Configurations of the single ECUs.</p>
+<div id="fig-example-logical-sender-receiver-communication" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-example-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/LogicalCommunication_SenderReceiverCommunication2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;13.4: Example logical Sender/Receiver communication"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/LogicalCommunication_SenderReceiverCommunication2.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.4: Example logical Sender/Receiver communication
+</figcaption>
+</figure>
+</div>
+<section id="intra-task-communication" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="intra-task-communication"><span class="header-section-number">13.3.1</span> Intra-Task Communication</h3>
+<p>Intra-task communication takes place when two RunnableEntities that communicate with each other according to the Sender/Receiver or Interrunnable communication pattern are assigned to the same OS-task on the same ECU. This requires that the two instances of the software components are mapped to the same ECU. The question is then how this communication is realized and what the concrete causal relations between the RTEAPIActions are.</p>
+<p>In implicit Sender/Receiver communication, for each DataElementPrototype for which an implicit data access is specified (i.e., either a DataReadAccess or DataWriteAccess), a variable is provided that is local to the OS-task where the RunnableEntity that declared the implicit data access is executed. This local variable is termed a <em>task buffer</em>. The provision of OS-task-local copies is a well-known concept to ensure data-consistency in parallel programming, especially in the automotive domain (see message copy concept in <span class="citation" data-cites="SchaeuffeleZurawka2003">(<a href="references.html#ref-SchaeuffeleZurawka2003" role="doc-biblioref">Schäuffele and Zurawka Wiesbaden, 2003</a>)</span>). The value of the task buffer variable is initialized with the latest value from the RTE right after the start of the OS-task that contains the RunnableEntity. It is written back to the RTE right before the termination of an OS-task. The copying of values between the task buffer and the RTE is performed in a thread-safe environment, i.e.&nbsp;interrupts are disabled during the copying process. Due to the fact when the copying takes place, namely right after the start of an OS-task before any RunnableEntity is executed, and right before the termination of an OS-task, after all RunnableEntities have finished, the start and termination of an OS-task can be employed as an alibi place for marking the copy processes.</p>
+<p><a href="#fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-intra-task-communication-of-a-logical-sender-receiver-communication" class="quarto-xref">Figure&nbsp;<span>13.5</span></a> depicts the AUTOSAR system in the realization phase with the configuration decisions (System Mapping, ECU Configuration) that lead to the fact that the logical communication is realized in terms of intra-ECU, intra-task communication. In the OS-configuration, both RunnableEntities RE1 and RE2 are assigned to the same OS-task.</p>
+<div id="fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-intra-task-communication-of-a-logical-sender-receiver-communication" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-intra-task-communication-of-a-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_RealizationPhase.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;13.5: System Mapping and ECU configuration decisions leading to intra-ECU, intra-task communication of a logical Sender/Receiver communication"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_RealizationPhase.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-intra-task-communication-of-a-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.5: System Mapping and ECU configuration decisions leading to intra-ECU, intra-task communication of a logical Sender/Receiver communication
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-intra-task-sender-receiver-communication-explicit-write-and-explicit-read-actions" class="quarto-xref">Figure&nbsp;<span>13.6</span></a> and <a href="#fig-intra-task-sender-receiver-communication-implicit-write-and-implicit-read-actions" class="quarto-xref">Figure&nbsp;<span>13.7</span></a> provide example execution scenarios for two possible combinations of implicit and explicit write and read actions that can be performed to establish a Sender/Receiver communication with intra-task communication.</p>
+<p>Figure <em>Intra-Task Sender/Receiver Communication: Explicit write and explicit read actions - Execution scenario</em> depicts an execution scenario for intra-task Sender/Receiver communication with explicit read and write actions.</p>
+<p>The communication is established directly over the RTE. RunnableEntity RE1 writes to and RunnableEntity RE2 reads from the data element a that is contained in the Component Instance Data Structures of the involved SenderSWC and ReceiverSWC. As shown in figure <em>Intra-Task Sender/Receiver Communication: Explicit write and explicit read actions - Execution scenario</em>, there is thus a concrete causal relation between the two RTEAPIActions that mark the explicit reading and writing actions.</p>
+<p>Figure <em>Intra-Task Sender/Receiver Communication: Implicit write and Implicit read actions - Execution scenario</em> depicts an execution scenario for intra-task Sender/Receiver communication with implicit read and write actions.</p>
+<p>The communication is established over the task buffer for DataElementPrototype a rather than directly over the component instance data structures of the software components that are managed by the RTE. Note that the copying of data between the task buffer and the RTE after the start of the OS-task and before the termination of the OS-task is not important in the case of intra-task communication as the communication is not established over the boundary of the OS-task. There is thus a concrete causal relation between the two RTEAPIActions that mark the implicit read and write actions. This is shown in figure <em>Intra-Task Sender/Receiver Communication: Implicit write and Implicit read actions - Concrete causal relations</em>.</p>
+<div id="fig-intra-task-sender-receiver-communication-explicit-write-and-explicit-read-actions" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-intra-task-sender-receiver-communication-explicit-write-and-explicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead_ConcreteCausalRelations2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Intra-task Sender/Receiver communication: Explicit write and explicit read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead_ConcreteCausalRelations2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Intra-task Sender/Receiver communication: Explicit write and explicit read actions</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Intra-task Sender/Receiver communication: Explicit write and explicit read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Intra-task Sender/Receiver communication: Explicit write and explicit read actions</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intra-task-sender-receiver-communication-explicit-write-and-explicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.6: Intra-task Sender/Receiver communication: Explicit write and explicit read actions
+</figcaption>
+</figure>
+</div>
+<div id="fig-intra-task-sender-receiver-communication-implicit-write-and-implicit-read-actions" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-intra-task-sender-receiver-communication-implicit-write-and-implicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead_ConcreteCausalRelations2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Intra-task Sender/Receiver communication: Implicit write and implicit read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead_ConcreteCausalRelations2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Intra-task Sender/Receiver communication: Implicit write and implicit read actions</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Intra-task Sender/Receiver communication: Implicit write and implicit read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUIntraTaskCommunication/IntraECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Intra-task Sender/Receiver communication: Implicit write and implicit read actions</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intra-task-sender-receiver-communication-implicit-write-and-implicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.7: Intra-task Sender/Receiver communication: Implicit write and implicit read actions
+</figcaption>
+</figure>
+</div>
+<p>Two special cases are when implicit and explicit read and write actions are used in combination with each other. In these cases, the copying of data between the RTE and task buffer must be adequately considered for the side where implicit communication is employed. As these two special cases are expected to occur rather rarely as it can be assumed that the read and write accesses are not in general employed in such an inconsistent way, the execution scenarios and concrete causal relations are shown in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a>.</p>
+</section>
+<section id="inter-task-communication" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="inter-task-communication"><span class="header-section-number">13.3.2</span> Inter-Task Communication</h3>
+<p>Inter-task communication takes place when two RunnableEntities that communicate with each other according to the Sender/Receiver or Interrunnable communication pattern are assigned to distinct OS-tasks on the same ECU. Again, the question is then how this communication is realized and what the concrete causal relations between the RTEAPIActions are.</p>
+<p><a href="#fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-inter-task-communication-of-a-logical-sender-receiver-communication" class="quarto-xref">Figure&nbsp;<span>13.8</span></a> depicts the AUTOSAR system in the realization phase with the configuration decisions that lead to the fact that the logical communication is realized in terms of intra-ECU, inter-task communication. In the OS-configuration, the two RunnableEntities RE1 and RE2 are assigned to distinct OS-tasks, Task1 and Task2.</p>
+<div id="fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-inter-task-communication-of-a-logical-sender-receiver-communication" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-inter-task-communication-of-a-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_RealizationPhase.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;13.8: System Mapping and ECU configuration decisions leading to intra-ECU, inter-task communication of a logical Sender/Receiver communication"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_RealizationPhase.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-system-mapping-and-ecu-configuration-decisions-leading-to-intra-ecu-inter-task-communication-of-a-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.8: System Mapping and ECU configuration decisions leading to intra-ECU, inter-task communication of a logical Sender/Receiver communication
+</figcaption>
+</figure>
+</div>
+<p>Figure <em>Inter-Task Sender/Receiver Communication: Explicit write and explicit read actions - Execution scenario</em> depicts an execution scenario for inter-task Sender/Receiver communication with explicit read and write actions.</p>
+<div id="fig-inter-task-sender-receiver-communication-explicit-write-and-explicit-read-actions" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-inter-task-sender-receiver-communication-explicit-write-and-explicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ExplicitWrite_ExplicitRead_ConcreteCausalRelations2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Inter-task Sender/Receiver communication: Explicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ExplicitWrite_ExplicitRead_ConcreteCausalRelations2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-task Sender/Receiver communication: Explicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ExplicitWrite_ExplicitRead2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Inter-task Sender/Receiver communication: Explicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ExplicitWrite_ExplicitRead2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-task Sender/Receiver communication: Explicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inter-task-sender-receiver-communication-explicit-write-and-explicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.9: Inter-task Sender/Receiver communication: Explicit write and read actions
+</figcaption>
+</figure>
+</div>
+<p>The communication is established directly over the RTE by writing and reading to the DataElementPrototype a that is contained in the Component Instance Data Structures of the involved component instances of the SenderSWC and the ReceiverSWC. Note that the concrete causal relations shown in figure <em>Inter-Task Sender/Receiver Communication: Explicit write and explicit read actions - Concrete causal relations</em> are the same as for intra-task communication.</p>
+<p>Figure <em>Inter-Task Sender/Receiver Communication: Implicit write and Implicit read actions - Execution scenario</em> depicts an execution scenario for inter-task Sender/Receiver communication with implicit read and write actions.</p>
+<div id="fig-inter-task-sender-receiver-communication-implicit-write-and-implicit-read-actions" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-inter-task-sender-receiver-communication-implicit-write-and-implicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ImplicitWrite_ImplicitRead.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Inter-task Sender/Receiver communication: Implicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ImplicitWrite_ImplicitRead.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-task Sender/Receiver communication: Implicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ImplicitWrite_ImplicitRead_ConcreteCausalRelations.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Inter-task Sender/Receiver communication: Implicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/IntraECUInterTaskCommunication/IntraECU_InterTask_SR_communication_ImplicitWrite_ImplicitRead_ConcreteCausalRelations.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-task Sender/Receiver communication: Implicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inter-task-sender-receiver-communication-implicit-write-and-implicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.10: Inter-task Sender/Receiver communication: Implicit write and read actions
+</figcaption>
+</figure>
+</div>
+<p>The communication is established over the task buffer for DataElementPrototype a. Note that the copying of data between the task buffer and the RTE after the start of the OS-task and before the termination of the OS-task is important. As the communication is established over the boundaries of the OS-tasks, the concrete causal relations must include a TaskTerminateEvent and a TaskDispatchEvent as alibi events for the copy processes. The concrete causal relations are thus as shown in figure <em>Inter-Task Sender/Receiver Communication: Implicit write and Implicit read actions - Concrete causal relations</em>.</p>
+<p>For inter-task communication, there are also two special cases where implicit and explicit read and write actions are combined. Again, as these are special cases that rarely occur but which require an adequate treatment, example execution scenarios and the concrete causal relations between the relevant event and action classes are shown in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a>.</p>
+</section>
+<section id="inter-ecu-communication" class="level3" data-number="13.3.3">
+<h3 data-number="13.3.3" class="anchored" data-anchor-id="inter-ecu-communication"><span class="header-section-number">13.3.3</span> Inter-ECU Communication</h3>
+<p>Inter-ECU communication takes place when the software components of two RunnableEntities that communicate with each other are mapped to distinct ECUs. Their RunnableEntities are consequently assigned to the distinct OS-tasks on the different ECUs. The question is then how this inter-ECU communication is realized and what the concrete causal relations between the RTEAPIActions are. Inter-ECU communication requires a special treatment due to the communication over a physical network. The transmission and reception of system signals is performed with the help of the communication services of the involved AUTOSAR-compliant ECUs. The cases where implicit data access is involved in the communication also need special treatment.</p>
+<p><a href="#fig-system-mapping-and-ecu-configuration-decisions-leading-to-inter-ecu-inter-task-communication-of-a-logical-sender-receiver-communication" class="quarto-xref">Figure&nbsp;<span>13.11</span></a> depicts the AUTOSAR system in the realization phase with the configuration decisions that lead to the fact that the logical communication is realized in terms of inter-ECU, inter-task communication.</p>
+<div id="fig-system-mapping-and-ecu-configuration-decisions-leading-to-inter-ecu-inter-task-communication-of-a-logical-sender-receiver-communication" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-system-mapping-and-ecu-configuration-decisions-leading-to-inter-ecu-inter-task-communication-of-a-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_InterTask_SR_communication_RealizationPhase.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;13.11: System Mapping and ECU configuration decisions leading to inter-ECU, inter-task communication of a logical Sender/Receiver communication"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_InterTask_SR_communication_RealizationPhase.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-system-mapping-and-ecu-configuration-decisions-leading-to-inter-ecu-inter-task-communication-of-a-logical-sender-receiver-communication-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.11: System Mapping and ECU configuration decisions leading to inter-ECU, inter-task communication of a logical Sender/Receiver communication
+</figcaption>
+</figure>
+</div>
+<p>The two software component instances for the SenderSWC and the ReceiverSWC are mapped to the two distinct ECUs ECU1 and ECU2 (SWC-to-ECU Mapping). The DataElementPrototype a which is communicated between the two RunnableEntities is mapped to a system signal Sig_a which is send over the vehicle network with the help of the communication services (Data Mapping). In the OS-configuration of each ECU, the RunnableEntities RE1 and RE2 are assigned to distinct OS-tasks, Task1 and Task2, respectively.</p>
+<p><a href="#fig-inter-ecu-sender-receiver-communication-explicit-write-and-explicit-read-actions" class="quarto-xref">Figure&nbsp;<span>13.12</span></a> and <a href="#fig-inter-ecu-sender-receiver-communication-implicit-write-and-implicit-read-actions" class="quarto-xref">Figure&nbsp;<span>13.13</span></a> provide example execution scenarios for two possible combinations of implicit and explicit write and read actions that can be performed to establish a Sender/Receiver communication with inter-ECU communication.</p>
+<p>Figure <em>Inter-ECU Sender/Receiver Communication: Explicit write and explicit read actions - Execution scenario</em> depicts an execution scenario for inter-ECU Sender/Receiver communication with explicit read and write actions.</p>
+<div id="fig-inter-ecu-sender-receiver-communication-explicit-write-and-explicit-read-actions" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-inter-ecu-sender-receiver-communication-explicit-write-and-explicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead_ConcreteCausalRelations.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Inter-ECU Sender/Receiver communication: Explicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead_ConcreteCausalRelations.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-ECU Sender/Receiver communication: Explicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Inter-ECU Sender/Receiver communication: Explicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ExplicitWrite_ExplicitRead2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-ECU Sender/Receiver communication: Explicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inter-ecu-sender-receiver-communication-explicit-write-and-explicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.12: Inter-ECU Sender/Receiver communication: Explicit write and read actions
+</figcaption>
+</figure>
+</div>
+<p>The communication is over the Runtime Environments and Communication Services of the involved ECUs. The RunnableEntity RE1 of the SenderSWC performs an explicit writing action on DataElementPrototype a, marked by the SendDataExplicitAction, where the written value is also directly handed over to the communication service by invoking the COMSendSignal function. This leads to the transmission of the system signal Sig_a to which the DataElementPrototype a is mapped. The latter is marked by a COMSendSignalEvent and can consequently be observed during simulation or monitoring. When the system signal Sig_a is received on the receiver side by the respective communication service, the value of Sig_a is automatically provided to the RTE. When the RunnableEntity RE2 of the ReceiverSWC performs a reading action (marked by the ReceiveDataExplicitAction), the latest value of the system signal Sig_a that has been received via the communication services is fetched and returned. The fetching is marked by a COMReceiveSignalEvent. Figure <em>Inter-ECU Sender/Receiver Communication: Explicit write and explicit read actions - Concrete causal relations</em> depicts the chain of event and action classes that precisely characterize the concrete causal relations for this inter-ECU communication.</p>
+<p>Figure <em>Inter-ECU Sender/Receiver Communication: Implicit write and Implicit read actions - Execution scenario</em> depicts an execution scenario for inter-ECU Sender/Receiver communication with implicit read and write actions.</p>
+<div id="fig-inter-ecu-sender-receiver-communication-implicit-write-and-implicit-read-actions" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-inter-ecu-sender-receiver-communication-implicit-write-and-implicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead_ConcreteCausalRelations.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Inter-ECU Sender/Receiver communication: Implicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead_ConcreteCausalRelations.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-ECU Sender/Receiver communication: Implicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Inter-ECU Sender/Receiver communication: Implicit write and read actions"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/ConcretePathSpecifications/InterECUCommunication/InterECU_IntraTask_SR_communication_ImplicitWrite_ImplicitRead2.png" class="img-fluid figure-img"></a></p>
+<figcaption>Inter-ECU Sender/Receiver communication: Implicit write and read actions</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inter-ecu-sender-receiver-communication-implicit-write-and-implicit-read-actions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.13: Inter-ECU Sender/Receiver communication: Implicit write and read actions
+</figcaption>
+</figure>
+</div>
+<p>Compared to the example with explicit read and write actions, the communication is not directly established over the RTE, but over the task buffers for DataElementPrototype a and the Communication Services of the ECUs. The RunnableEntity RE1 of SenderSWC performs an implicit writing action on DataElementPrototype a, marked by the SendDataImplicitAction. The transmission of the system signal Sig_a, however, is delayed until the value of the task buffer is copied to the RTE just before the end of the OS-task. This also initiates the transmission of the system signal via the communication services. The transmission of the system signal Sig_a is marked by a COMSendSignalEvent that can be observed during monitoring and simulation. When the system signal Sig_a is received on the receiver side by the respective communication service of ECU2, this value is automatically provided to the RTE. Right after the start of the OS-task that contains RunnableEntity RE2, the most recent value of the system signal Sig_a that has been received by the communication service on ECU2 is copied to the task buffer of Task2 on ECU2. The fetching of the value from the system signal is marked by a COMReceiveSignalEvent. The RunnableEntity RE2 then performs the implicit reading action that is marked by the ReceiveDataImplicitAction.</p>
+<p>For inter-ECU communication, there are also two special cases where implicit and explicit read and write actions are combined. Again, as these are special cases that rarely occur but which require an adequate treatment, example execution scenarios and the concrete causal relations between the relevant event and action classes are shown in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a>.</p>
+</section>
+<section id="concrete-path-specifications-for-the-example-autosar-system" class="level3" data-number="13.3.4">
+<h3 data-number="13.3.4" class="anchored" data-anchor-id="concrete-path-specifications-for-the-example-autosar-system"><span class="header-section-number">13.3.4</span> Concrete Path Specifications for the Example AUTOSAR System</h3>
+<p><a href="#fig-example-autosar-system-for-the-simple-control-application-with-relevant-ecu-configuration-details-os-configuration" class="quarto-xref">Figure&nbsp;<span>13.14</span></a> depicts the example AUTOSAR system for the simple control application with the relevant details on the ECU configuration (OS configuration).</p>
+<div id="fig-example-autosar-system-for-the-simple-control-application-with-relevant-ecu-configuration-details-os-configuration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-example-autosar-system-for-the-simple-control-application-with-relevant-ecu-configuration-details-os-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/AUTOSARControlAppExample_RealizationPhase_GenerationOfInstrumentation4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;13.14: Example AUTOSAR system for the simple control application with relevant ECU configuration details (OS configuration)"><img src="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/AUTOSARControlAppExample_RealizationPhase_GenerationOfInstrumentation4.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example-autosar-system-for-the-simple-control-application-with-relevant-ecu-configuration-details-os-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.14: Example AUTOSAR system for the simple control application with relevant ECU configuration details (OS configuration)
+</figcaption>
+</figure>
+</div>
+<p>From the PathSpecification for the feedback path of the control application, its flat logical PathSpecification has been derived through the application of the flattening algorithm. The flat logical PathSpecification is shown in <a href="#fig-flat-logical-pathspecification-as-directed-graph-for-the-example-autosar-system" class="quarto-xref">Figure&nbsp;<span>13.3</span></a>. From the flat logical PathSpecification, a flat concrete PathSpecification can be derived through the pairwise analysis of the logical causal relations between the RTEAPIActions and the introduction of OSEvents and COMEvents, depending on whether intra-task, inter-task or inter-ECU communication is present. The latter can be determined based on the decisions of the System Mapping and the relevant details from the ECU configurations of the single ECUs. <a href="#fig-flat-concrete-pathspecification-for-the-example-autosar-system-of-the-simple-control-application" class="quarto-xref">Figure&nbsp;<span>13.15</span></a> depicts two possible flat concrete PathSpecifications that could be derived.</p>
+<div id="fig-flat-concrete-pathspecification-for-the-example-autosar-system-of-the-simple-control-application" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-flat-concrete-pathspecification-for-the-example-autosar-system-of-the-simple-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/FlatConcretePathSpecification_ExplicitSRCommunication.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Flat concrete PathSpecification for the example AUTOSAR system of the simple control application"><img src="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/FlatConcretePathSpecification_ExplicitSRCommunication.png" class="img-fluid figure-img"></a></p>
+<figcaption>Flat concrete PathSpecification for the example AUTOSAR system of the simple control application</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/FlatConcretePathSpecification_ImplicitSRCommunication.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Flat concrete PathSpecification for the example AUTOSAR system of the simple control application"><img src="assets/chapters/instrumentation/IntegratedExampleAUTOSARControlApplication/FlatConcretePathSpecification_ImplicitSRCommunication.png" class="img-fluid figure-img"></a></p>
+<figcaption>Flat concrete PathSpecification for the example AUTOSAR system of the simple control application</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flat-concrete-pathspecification-for-the-example-autosar-system-of-the-simple-control-application-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.15: Flat concrete PathSpecification for the example AUTOSAR system of the simple control application
+</figcaption>
+</figure>
+</div>
+<p>Figure <em>Flat concrete PathSpecification for the example AUTOSAR system of the simple control application - Explicit Sender/Receiver communication</em> depicts the flat concrete PathSpecification where it has been assumed that the read and write actions performed by the RunnableEntities are all made according to the explicit Sender/Receiver communication pattern. Here, only additional COMEvents for the system signal Sig_uk need to be introduced to account for the inter-ECU Sender/Receiver communication. Figure <em>Flat concrete PathSpecification for the example AUTOSAR system of the simple control application - Implicit Sender/Receiver communication</em> depicts the flat concrete PathSpecification where it has been assumed that the read and write actions are performed according to the implicit Sender/Receiver communication pattern. Additionally to the COMEvents for monitoring the transmission and reception of the system signal Sig_uk, also OSEvents need to be introduced in order adequately to account for the copying of values between the DataElementPrototypes that are managed by the Runtime Environments and the task buffers belonging to the OS-tasks in which the RunnableEntities are executed.</p>
+</section>
+</section>
+<section id="sec-instrumentation-generation-of-software-instrumentations-for-simulation-and-monitoring" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-instrumentation-generation-of-software-instrumentations-for-simulation-and-monitoring"><span class="header-section-number">13.4</span> Generation of Software Instrumentations for Simulation and Monitoring</h2>
+<p>In order to capture instances of event and action classes in simulation- and monitoring-based approaches, a software instrumentation is required that logs these instances with time-stamps that denote the points in time when the events occurred. For an AUTOSAR system, such a software instrumentation can be obtained by implementing the the trace hook functions provided by the Virtual Functional Tracing Mechanism with calls to an event logging mechanism.</p>
+<p>As the Virtual Function Bus Tracing Mechanism is independent of any specific simulation or monitoring-based approach, the places in the source code that need to be instrumented are the same. In this section, we describe how the Trace hook functions can be implemented to log the instances of the different types of AUTOSAR-specific event and action classes.</p>
+<p>As the event logging mechanisms of simulation and monitoring-based approaches are in principle similar, but distinct for specific simulation and monitoring tools, a general event logging mechanism is described first. As a concrete event logging mechanism for a monitoring-based approach, the event logging mechanism of the monitoring tool RTA-TRACE from ETAS GmbH is described and then used to log instances of event and action classes. RTA-TRACE was employed in several monitoring experiments during the development of our timing model concepts and also in the case study that we conducted. As a concrete event logging mechanism for a simulation-based approach, the event logging mechanism of the real-time simulation tool chronSim from INCHRON GmbH is then described. chronSim was employed in simulation experiments to show the transferability of our concepts to simulation-based performance evaluation. The generic event logging mechanism as well as the event logging mechanisms of RTA-TRACE and chronSim are described in section <a href="./instrumentation.html#chapter-instrumentation">AUTOSAR Instrumentation</a>. Section <a href="#sec-instrumentation-implementation-of-virtual-function-bus-trace-hook-functions" class="quarto-xref"><span>13.4.2</span></a> then describes the implementation of the Virtual Function Bus Trace hook functions that correspond to the AUTOSAR-specific event and action classes. In the implementations, calls to the logging functions of the generic event logging mechanism and the specific event logging mechanisms of RTA-TRACE and chronSim are made. This exemplifies how the trace hook functions need to be implemented. Section <a href="#sec-instrumentation-integration-into-autosar-development-methodology-and-ecu-software-build-process" class="quarto-xref"><span>13.4.3</span></a> then describes how the specification-based generation process for an instrumentation integrates with the AUTOSAR development methodology and how the source code making up the instrumentation integrates with the AUTOSAR ECU software build process.</p>
+<section id="event-logging-mechanisms" class="level3" data-number="13.4.1">
+<h3 data-number="13.4.1" class="anchored" data-anchor-id="event-logging-mechanisms"><span class="header-section-number">13.4.1</span> Event-Logging Mechanisms</h3>
+<p>In order to log the instances of event and action classes to an event trace file that can then be further analyzed, an event logging mechanism is required. Such an event logging mechanism must be capable to detect when an event instance has occurred and store the relevant data for this in an event trace file. The relevant data is in general referred to as an event record. Among the relevant data of an event record is the unique name<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> by which the event class to which the detected event instance belongs can be identified, and a time value that denotes at what point in time the event instance occurred<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. In simulation and monitoring-based approaches, the latter is provided as the reading of a clock such that timing properties, e.g.&nbsp;temporal distances, can be calculated.</p>
+<p>In simulation and monitoring-based approaches, multiple clocks of with different characteristics can be present in a system. In principle, each of these clocks can be used for the provision of a time value for an event instance. However, in order to determine a valid temporal order on a set of event instances that have potentially occurred in different computational nodes of a parallel and distributed system, the time values must be comparable to each other with respect to the same or a common time base.</p>
+<p>In real-time simulation-approaches, a common time base can be established by a globally visible ideal clock based on what all other reference clocks in the system are defined. In the timing model concepts that we introduced for AUTOSAR in chapter <a href="./timing-requirements.html#chapter-timing-requirements">Timing Requirements</a>, this is the globally visible ideal clock of an AUTOSAR system to which all event and action classes are implicitly bound during the planning phase.</p>
+<p><a href="appendix-autosar-timing-model.html#fig-event-logging-in-simulation-based-approaches" class="quarto-xref">Figure&nbsp;<span>E.29</span></a> in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> depicts an overview on the logging of event instances in simulation-based approaches. When an instance of an event is logged by the software instrumentation on an ECU, it is associated with a time value which is the reading of the globally visible ideal clock.</p>
+<p>In monitoring-based approaches, there are different possibilities for providing a time value for an event instance. This depends on the technical realization of the real-time system either as a system with a single computational node with a processing unit that is driven by a single real-time clock, or as a parallel and distributed system with multiple computational nodes and consequently processing units driven by multiple real-time clocks. In the case of a real-time system with a single processing unit, the real-time clock that drives the processing unit can be taken as a real-time clock from which the time values of event instances are taken as readings. An example for such a monitoring approach is shown in <a href="appendix-autosar-timing-model.html#fig-event-logging-in-monitoring-based-approaches-for-autosar-systems-with-a-single-ecu" class="quarto-xref">Figure&nbsp;<span>E.30</span></a> in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a>.</p>
+<p>In the case of a parallel and distributed real-time system, there are in principle two alternatives. The first alternative assumes that the real-time clocks that drive the single processing units are adequately synchronized with a sufficiently small precision such that when instances of events are associated with readings of these clocks it can clearly be distinguished in which temporal order the event instances occurred. <a href="appendix-autosar-timing-model.html#fig-event-logging-in-monitoring-based-approaches-for-autosar-systems-with-a-multiple-distributed-ecus-and-synchronized-real-time-clocks" class="quarto-xref">Figure&nbsp;<span>E.31</span></a> in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a> shows an example for such a monitoring approach.</p>
+<p>The second alternative is to employ a distributed monitoring system where each ECU is attached with a monitoring unit that brings its own real-time clock. In this case, the real-time clocks of the distributed monitoring system need to be synchronized with a sufficiently small precision. When an event is being logged by the instrumentation, the time value it is associated with is determined by the reading of the real-time clock of the monitoring unit of the ECU. <a href="appendix-autosar-timing-model.html#fig-event-logging-in-monitoring-based-approaches-for-autosar-systems-with-multiple-distributed-ecus-and-a-distributed-monitoring-system-with-synchronized-clocks" class="quarto-xref">Figure&nbsp;<span>E.32</span></a> in Appendix <a href="./appendix-autosar-timing-model.html#appendix-autosar-timing-model">AUTOSAR Timing Model</a> depicts an example for such a monitoring approach.</p>
+<p>A detailed description of clock synchronization mechanisms can be found in the thesis of Hofmann <span class="citation" data-cites="Hofmann1993">(<a href="references.html#ref-Hofmann1993" role="doc-biblioref">Hofmann 1993</a>)</span>. Hofmann describes a clock synchronization mechanism that enables safe temporal relations between instances of events such that a performance analysis of parallel and distributed real-time systems with meaningful and trustworthy statements can be performed.</p>
+<p>For our purposes, we assume that an adequate simulation or monitoring-based approach is chosen such that the event trace that is obtained by the instrumentation of the potentially parallel and distributed system is temporally consistent. Our focus is on the analysis of event traces for the determination of application-specific timing properties and their adequate visualization.</p>
+<section id="generic-event-logging-mechanism" class="level4" data-number="13.4.1.1">
+<h4 data-number="13.4.1.1" class="anchored" data-anchor-id="generic-event-logging-mechanism"><span class="header-section-number">13.4.1.1</span> Generic Event Logging Mechanism</h4>
+<p>We introduce a generic event logging mechanism which logs the occurrence of an event instance with the unique name of its corresponding event class and automatically associates this with the time value of a clock such that the time values of all recorded event instances are directly comparable, i.e.&nbsp;they refer to the same time base. The generic event logging mechanism provides a software function (or macro) that when being called at a place in the source code performs the event record construction and logging.</p>
+<div id="tbl-overview-of-generic-event-logging-function" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-overview-of-generic-event-logging-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.1: Overview of generic event logging function
+</figcaption>
+<div aria-describedby="tbl-overview-of-generic-event-logging-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Signature of Logging Function</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>LogEventInstance(eventname)</code></td>
+<td style="text-align: left;">Log the instance of an event class with a globally valid time value</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="simulation" class="level4" data-number="13.4.1.2">
+<h4 data-number="13.4.1.2" class="anchored" data-anchor-id="simulation"><span class="header-section-number">13.4.1.2</span> Simulation</h4>
+<p>chronSim <span class="citation" data-cites="INCHRON_ChronSim">(<a href="references.html#ref-INCHRON_ChronSim" role="doc-biblioref">INCHRON GmbH</a>)</span> from INCHRON GmbH is a real-time simulation and analysis software for parallel and distributed embedded systems. The tool allows the simulation and analysis of the dynamic timing behavior of such systems based on a virtual prototype that is implemented in C-code is based on one of the several simulation kernels that the tool provides. It supports the simulation of OSEK-OS based embedded real-time systems as they are predominant in the automotive domain. Although AUTOSAR-OS is not directly supported, AUTOSAR systems can also be simulated based on the OSEK-OS kernel such that the dynamic timing behavior of the AUTOSAR system can analyzed.</p>
+<p>chronSim allows the logging of arbitrary stand-alone events and events that are part of a chain of events by means of placing specific markers into the source code of the real-time application. The markers are macros that make calls to an event logging function provided by a library of the chronSim real-time simulator. Each event marker is associated with a unique label to identify an event.</p>
+<p>A specific concept is the logging of events that are part of a chain of events. For this, the chronSim event logging library provides a special macro (<code>EVENTCHAIN</code>) that requires to pass in a step number that denotes the position of the event in the event chain. The step number is static (i.e., it does not change at runtime) and can be determined from the flat concrete PathSpecification. The step numbers for all event and action classes of a PathSpecification can thus be provided as macros and stored in a central header file that is part of the instrumentation. As the markers of an event chain can be passed through multiple times during the dynamic runtime of the simulated real-time system, an instance number must additionally be provided. The instance number determines what instances of events are part of the instance of an event chain. It must be increased adequately in the source code in order to clearly distinguish multiple instances of event chains in the analysis.</p>
+<p><a href="#tbl-overview-of-event-logging-functions-of-chronsim" class="quarto-xref">Table&nbsp;<span>13.2</span></a> provides an overview on the event logging functions provided by chronSim.</p>
+<div id="tbl-overview-of-event-logging-functions-of-chronsim" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-overview-of-event-logging-functions-of-chronsim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.2: Overview of event logging functions provided by chronSim
+</figcaption>
+<div aria-describedby="tbl-overview-of-event-logging-functions-of-chronsim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Signature of Logging Function</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>EVENT(label)</code></td>
+<td style="text-align: left;">Logging of an event</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>EVENT1(label, int val)</code></td>
+<td style="text-align: left;">Logging of an event and associated value</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>EVENTCHAIN(label, int instance, int step)</code></td>
+<td style="text-align: left;">Logging of an event that is part of an event chain</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Further details on the event logging functions and macros can be found in <span class="citation" data-cites="INCHRON_chronSimReferenceManual2009">(<a href="references.html#ref-INCHRON_chronSimReferenceManual2009" role="doc-biblioref">GmbH 2009</a>)</span>.</p>
+<p>For the implementation of the Virtual Function Bus Trace hook functions for the simulation-based performance analysis with chronSim, the <code>EVENTCHAIN</code> macro is best to be used. This allows an automatic analysis of event chain instances by the chronSim tool . For the latter, it is required that <code>EVENTCHAIN</code> macro is used adequately in the code. For each event and action class in a concrete flat PathSpecification, the position is determined and used as step number in the <code>EVENTCHAIN</code> macro. If this is not the case, then the instances of event classes are not analyzed in the correct order. Furthermore, the event chain instance counter must be increased after each pass through an event chain (i.e., when an instance of an event class that is the last event class in a concrete flat PathSpecification of an AUTOSAR system has occurred). Otherwise, it is not clear how instances of event chains can be distinguished.</p>
+</section>
+<section id="monitoring" class="level4" data-number="13.4.1.3">
+<h4 data-number="13.4.1.3" class="anchored" data-anchor-id="monitoring"><span class="header-section-number">13.4.1.3</span> Monitoring</h4>
+<p>RTA-TRACE <span class="citation" data-cites="RTA_TRACE">(<a href="references.html#ref-RTA_TRACE" role="doc-biblioref">ETAS GmbH 2006c</a>)</span> from ETAS GmbH is a monitoring tool for OSEK-based ECU systems. The tool directly integrates with the real-time operating systems of the ERCOSEK <span class="citation" data-cites="ERCOSEK">(<a href="references.html#ref-ERCOSEK" role="doc-biblioref">ETAS GmbH 2002</a>)</span> and RTA-OSEK <span class="citation" data-cites="RTA_OSEK">(<a href="references.html#ref-RTA_OSEK" role="doc-biblioref">ETAS GmbH 2006a</a>)</span> families from ETAS GmbH, but also allows the instrumentation of other OSEK-compliant RTOS from other vendors and even non-OSEK compliant schedulers. RTA-TRACE compliant RTOS are directly instrumented with logging functions to record the instances of interesting events. During runtime of the instrumented system, RTA-TRACE then records instances of the events with their time-stamps. Standard events that can be recorded refer to the life cycle of OS-tasks and interrupt service routines (ISRs), i.e., their activation, start, preemptions and termination. The tool also allows the recording of instances of user-defined trace-points and intervals that mark places or actions in the source code of an application. The latter is used for our purposes to perform RTE Tracing experiments.</p>
+<p>RTA-TRACE allows the logging of arbitrary events by means of user-defined trace-points and intervals. Each trace-point or interval is associated with a unique identifier. With the help of the identifiers and the logging API provided by RTA-TRACE, instances of the events can then be logged with a time-stamp during the runtime of the ECU system. This is achieved by placing a call to a logging function with the identifier as parameter at the place in the application source code where the event occurs. The identifier of a trace-point, task-trace-point or interval must be unique and defined at pre-compile time. Furthermore, a trace category must be defined. This allows the grouping of multiple user-defined trace-points, task-trace-points or intervals to a specific category.</p>
+<p><a href="#tbl-overview-of-logging-functions-for-user-defined-tracepoints-task-tracepoints-and-intervals" class="quarto-xref">Table&nbsp;<span>13.3</span></a> provides an overview of the event logging functions provided by RTA-TRACE:</p>
+<div id="tbl-overview-of-logging-functions-for-user-defined-tracepoints-task-tracepoints-and-intervals" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-overview-of-logging-functions-for-user-defined-tracepoints-task-tracepoints-and-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.3: Overview of event logging functions provided by RTA-TRACE
+</figcaption>
+<div aria-describedby="tbl-overview-of-logging-functions-for-user-defined-tracepoints-task-tracepoints-and-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Signature of Logging Function</strong></th>
+<th style="text-align: left;"><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>LogTracepoint(TracepointID, TraceCategory)</code></td>
+<td style="text-align: left;">Log the instance of a user-defined tracepoint (event) with ID <code>TracepointID</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>LogTaskTracepoint(TaskTracepointID, TraceCategory)</code></td>
+<td style="text-align: left;">Log the instance of a user-defined tracepoint (event) with ID <code>TaskTracepointID</code> in the context of an OS-task</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>LogIntervalStart(IntervalID, TraceCategory)</code></td>
+<td style="text-align: left;">Log the start of an interval with ID <code>IntervalID</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>LogIntervalEnd(IntervalID, TraceCategory)</code></td>
+<td style="text-align: left;">Log the end of an interval with ID <code>IntervalID</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>RTA-TRACE is currently restricted to single ECU systems. Monitoring experiments can thus only be performed for single ECU AUTOSAR systems. Further descriptions on the logging API can be found in <span class="citation" data-cites="RTA_TRACE_UserManual">(<a href="references.html#ref-RTA_TRACE_UserManual" role="doc-biblioref">ETAS GmbH 2006d</a>)</span>.</p>
+<p>For the implementation of the Virtual Function Bus Trace hook functions, the <code>LogTracepoint</code> logging function is best be used.</p>
+</section>
+</section>
+<section id="sec-instrumentation-implementation-of-virtual-function-bus-trace-hook-functions" class="level3" data-number="13.4.2">
+<h3 data-number="13.4.2" class="anchored" data-anchor-id="sec-instrumentation-implementation-of-virtual-function-bus-trace-hook-functions"><span class="header-section-number">13.4.2</span> Implementation of Virtual Function Bus Trace Hook Functions</h3>
+<p>In order to capture the instances of AUTOSAR-specific event and action classes it is necessary to implement the corresponding trace hook functions provided by the Virtual Function Bus Tracing Mechanism with calls to an event logging software.</p>
+<p><a href="#tbl-overview-on-event-logging-functions-for-simulation-and-monitoring" class="quarto-xref">Table&nbsp;<span>13.4</span></a> provides an overview on how the event logging functions are used for the logging of instances of AUTOSAR-specific event and action classes. The eventname/label/identifier is constructed in such a way that it can be unambiguously identified to what event or action class the event instance belongs and in which context it occurs (i.e., the RunnableEntity that caused the event or action, the software component instance the data that is processed belongs to, etc.). Although this information is not required for the analysis and determination of timing properties later, it provides a human-readable information.</p>
+<div id="tbl-overview-on-event-logging-functions-for-simulation-and-monitoring" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-overview-on-event-logging-functions-for-simulation-and-monitoring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.4: Overview on event logging functions for simulation and monitoring
+</figcaption>
+<div aria-describedby="tbl-overview-on-event-logging-functions-for-simulation-and-monitoring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 61%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Event Logging Mechanism</strong></th>
+<th style="text-align: left;"><strong>Signature of logging function</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Generic</td>
+<td style="text-align: left;"><code>LogEventInstance(eventclassname)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RTA-TRACE</td>
+<td style="text-align: left;"><code>LogTracepoint(TracepointID, TraceCategory)</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">chronSim</td>
+<td style="text-align: left;"><code>EVENTCHAIN(label, int instance, int step)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In the following sections, the implementation of the different types of Virtual Function Bus Trace hook functions that correspond to the AUTOSAR-specific event and action classes is described. The event logging functions are the markers for the event classes in the source code. Note that to keep the examples succinct, the event logging function of the generic event logging mechanism is used as a placeholder for the call of a concrete monitoring- or simulation-tool specific logging function.</p>
+<section id="runnableentity-events" class="level4" data-number="13.4.2.1">
+<h4 data-number="13.4.2.1" class="anchored" data-anchor-id="runnableentity-events"><span class="header-section-number">13.4.2.1</span> RunnableEntity Events</h4>
+<p>The Virtual Function Bus Tracing Mechanism provides two hook functions for each RunnableEntity of an AtomicSoftwareComponentType. The hook functions are invoked just before the start of a RunnableEntity and immediately after the termination of a RunnableEntity. They correspond to the RunnableEntityStartEvent and RunnableEntityEndEvent defined in our Timing Model for AUTOSAR as described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p><a href="#lst-implementation-of-an-os-task-body-with-invocation-of-a-runnableentity" class="quarto-xref">Listing&nbsp;<span>13.1</span></a> depicts an example OS-task body in which a RunnableEntity is executed. The invocation of the RunnableEntity RE1 (line <code>Invocation of RE1</code>) is guarded by calls to the Virtual Function Bus Trace hook functions (lines <code>Rte_Runnable_SWC1_RE1_Start</code> and <code>Rte_Runnable_SWC1_RE1_Return</code>) that mark the start and termination of the RunnableEntity. The Virtual Function Bus Trace hook functions correspond to the respective RunnableEntityEvents.</p>
+<div id="lst-implementation-of-an-os-task-body-with-invocation-of-a-runnableentity" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-implementation-of-an-os-task-body-with-invocation-of-a-runnableentity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.1: Implementation of an OS-task body with invocation of a RunnableEntity
+</figcaption>
+<div aria-describedby="lst-implementation-of-an-os-task-body-with-invocation-of-a-runnableentity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>TASK<span class="op">(</span>Task10ms<span class="op">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">//Call RunnableEntity start hook function</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  Rte_Runnable_SWC1_RE1_Start<span class="op">();</span><span class="co">/*@\label{line:Rte_Runnable_SWC1_RE1_Start}@*/</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">//Invoke RunnableEntity</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  RE1<span class="op">();</span> <span class="co">/*@\label{line:Invocation of RE1}@*/</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">//Call RunnableEntity return hook function</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  Rte_Runnable_SWC1_RE1_Return<span class="op">();</span><span class="co">/*@\label{line:Rte_Runnable_SWC1_RE1_Return}@*/</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>To log the instance of a RunnableEntitiyEvent, the Virtual Function Bus Trace hook functions need to be implemented with function calls to a logging software. <a href="#lst-logging-of-runnableentityevents" class="quarto-xref">Listing&nbsp;<span>13.2</span></a> shows an example implementation of the Virtual Function Bus Trace hook functions with log function calls for RTA-TRACE.</p>
+<div id="lst-logging-of-runnableentityevents" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-logging-of-runnableentityevents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.2: Logging of RunnableEntityEvents
+</figcaption>
+<div aria-describedby="lst-logging-of-runnableentityevents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">//RunnableEntity start hook function</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_Runnable_SWC1_RE1_Start<span class="op">(){</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  LogEventInstance<span class="op">(</span>Re_SWC1_inst_RE1_STP<span class="op">);</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">//RunnableEntity return hook function</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_Runnable_SWC1_RE1_Return<span class="op">(){</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  LogEventInstance<span class="op">(</span>Re_SWC1_inst_RE1_RTP<span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>For each RunnableEntityEvent, a unique event class identifier is defined. These are the identifiers <code>Re_SWC1_inst_RE1_STP</code><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> for the RunnableEntityStartEvent and <code>Re_SWC1_inst_RE1_RTP</code><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> for the RunnableEntityEndEvent.</p>
+</section>
+<section id="runtime-environment-rte-api-actions" class="level4" data-number="13.4.2.2">
+<h4 data-number="13.4.2.2" class="anchored" data-anchor-id="runtime-environment-rte-api-actions"><span class="header-section-number">13.4.2.2</span> Runtime Environment (RTE) API Actions</h4>
+<p>The Virtual Function Bus Tracing Mechanism provides two hook functions for each RTE API function (see section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>). The start hook function is called before a RunnableEntity makes a call to a specific RTE API function, and the return hook function is called after the RTE API call returns control to the RunnableEntity. The hook functions correspond to the RTEAPIActions of our Timing Model for AUTOSAR as described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>.</p>
+<p><a href="#lst-implementation-of-an-rte-api-function" class="quarto-xref">Listing&nbsp;<span>13.3</span></a> shows an example implementation of an RTE API function. The implementation was generated by an RTE-generator <span class="citation" data-cites="RTA_RTE">(<a href="references.html#ref-RTA_RTE" role="doc-biblioref">ETAS GmbH 2006b</a>)</span> in the RTE generation phase.</p>
+<div id="lst-implementation-of-an-rte-api-function" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-implementation-of-an-rte-api-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.3: Implementation of an RTE API function
+</figcaption>
+<div aria-describedby="lst-implementation-of-an-rte-api-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>FUNC<span class="op">(</span>Std_ReturnType<span class="op">,</span> RTE_CODE<span class="op">)</span> Rte_Read_SWCI0_RPort1_a<span class="op">(</span>CONSTP2VAR<span class="op">(</span>SInt16<span class="op">,</span> AUTOMATIC<span class="op">,</span> RTE_APPL_DATA<span class="op">)</span> data<span class="op">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>   Std_ReturnType rtn<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>   <span class="co">//Call VFB Trace start hook function</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>   Rte_ReadHook_SWC1_RPort1_a_Start<span class="op">(</span>data<span class="op">);</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>   <span class="co">//Perform RTE API call action</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>   <span class="op">(*</span>data<span class="op">)</span> <span class="op">=</span> Rte_RxBuf_0<span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>   rtn <span class="op">=</span> <span class="op">((</span>Std_ReturnType<span class="op">)</span>RTE_E_OK<span class="op">);</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>   <span class="co">//Call VFB Trace return hook function</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>   Rte_ReadHook_SWC1_RPort1_a_Return<span class="op">(</span>data<span class="op">);</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>   <span class="cf">return</span> rtn<span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The start hook function is invoked just before the source code section where the read action is performed, and the return hook function is invoked just after that.</p>
+<p>To log the instance of an RTEAPIAction, it is necessary implement both hook functions such that the start and end event instances are logged. <a href="#lst-logging-of-rteapiactions" class="quarto-xref">Listing&nbsp;<span>13.4</span></a> shows an example implementation of the Virtual Function Bus Trace hook functions with log function calls.</p>
+<div id="lst-logging-of-rteapiactions" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-logging-of-rteapiactions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.4: Logging of RTEAPIActions
+</figcaption>
+<div aria-describedby="lst-logging-of-rteapiactions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">//VFB Trace start hook function</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_ReadHook_SWC1_RPort1_a_Start<span class="op">(</span>CONSTP2VAR<span class="op">(</span>SInt16<span class="op">,</span> AUTOMATIC<span class="op">,</span> RTE_APPL_DATA<span class="op">)</span> data<span class="op">){</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  LogEventInstance<span class="op">(</span>ReadHook_swc1_rport_a_Start<span class="op">);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">//VFB Trace return hook function</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_ReadHook_SWC1_RPort1_a_Return<span class="op">(</span>CONSTP2VAR<span class="op">(</span>SInt16<span class="op">,</span> AUTOMATIC<span class="op">,</span> RTE_APPL_DATA<span class="op">)</span> data<span class="op">){</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  LogEventInstance<span class="op">(</span>ReadHook_swc1_rport_a_Return<span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>Note that in the case of a software component that can be instantiated multiple times, the component-specific instance handle that is used to distinguish the instances of the software component in the source code is given as an additional parameter to the Virtual Function Bus Trace hook function. In the implementation of the Virtual Function Bus Trace hook function, a distinction of cases must then be made based on the instance handle to log the RTEAPIAction of the correct software component instance.</p>
+</section>
+<section id="operating-system-os-events" class="level4" data-number="13.4.2.3">
+<h4 data-number="13.4.2.3" class="anchored" data-anchor-id="operating-system-os-events"><span class="header-section-number">13.4.2.3</span> Operating System (OS) Events</h4>
+<p>The Virtual Function Bus Tracing Mechanism defines several hook functions related to the life cycle of OS-tasks (see section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>).</p>
+<p>In the case of implicit Sender/Receiver or Interrunnable communication, it is necessary to monitor the start and termination of OS-tasks<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>. They must be monitored such that the copy processes between the task-buffers and the RTE taking place at right after the start and just before the termination of an OS-task can be adequately analyzed.</p>
+<p>To monitor the start and termination of OS-tasks, the OS-task dispatch hook <code>Rte_Task_Dispatch(...)</code> provided by the Virtual Function Bus Tracing Mechanism is used. It corresponds to the TaskDispatchEvent defined in our Timing Model for AUTOSAR. The Virtual Function Bus Tracing Mechanism does not provide a hook function that is invoked just before the termination of an OS-task. As we require to monitor the termination of an OS-task, we introduce the OS-task terminate hook function <code>Rte_Task_Terminate(...)</code> which is analogous to the <code>Rte_Task_Dispatch(...)</code> hook function. It is called just before the termination of an OS-task and corresponds to the TaskTerminateEvent defined in our Timing Model for AUTOSAR.</p>
+<p><a href="#lst-implementation-of-an-os-task-body" class="quarto-xref">Listing&nbsp;<span>13.5</span></a> depicts an example implementation of an OS-task body as generated by an RTE-generator <span class="citation" data-cites="RTA_RTE">(<a href="references.html#ref-RTA_RTE" role="doc-biblioref">ETAS GmbH 2006b</a>)</span> for an example AUTOSAR ECU system. The invocation of the OS-task terminate hook function <code>Rte_Task_Terminate(Task10ms);</code> has been inserted manually as it is not part of the AUTOSAR standard yet and is thus not being generated automatically by current AUTOSAR-compliant RTE generators.</p>
+<div id="lst-implementation-of-an-os-task-body" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-implementation-of-an-os-task-body-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.5: Implementation of an OS-task body
+</figcaption>
+<div aria-describedby="lst-implementation-of-an-os-task-body-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>TASK<span class="op">(</span>Task10ms<span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">//Call Task Dispatch hook function</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  Rte_Task_Dispatch<span class="op">(</span>Task10ms<span class="op">);</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="co">//Execute RunnableEntities</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  RE1<span class="op">();</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="co">//Call Task Terminate hook function</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  Rte_Task_Terminate<span class="op">(</span>Task10ms<span class="op">);</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>To log the instances of a TaskDispatchEvent and a TaskTerminateEvent, the Virtual Function Bus Trace hook functions need to be implemented with function calls to a logging software. <a href="#lst-logging-of-taskevents" class="quarto-xref">Listing&nbsp;<span>13.6</span></a> shows the implementation of the VFB Trace hook functions with such log function calls.</p>
+<div id="lst-logging-of-taskevents" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-logging-of-taskevents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.6: Logging of TaskEvents
+</figcaption>
+<div aria-describedby="lst-logging-of-taskevents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">//Task Dispatch hook function</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_Task_Dispatch<span class="op">(</span>TaskType t<span class="op">){</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>t <span class="op">==</span> Task10ms<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    LogEventInstance<span class="op">(</span>Task10ms_Start_TP<span class="op">);</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">//Task Terminate hook function</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_Task_Terminate<span class="op">(</span>TaskType t<span class="op">){</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>t <span class="op">==</span> Task10ms<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    LogEventInstance<span class="op">(</span>Task10ms_Terminate_TP<span class="op">);</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="communication-com-events" class="level4" data-number="13.4.2.4">
+<h4 data-number="13.4.2.4" class="anchored" data-anchor-id="communication-com-events"><span class="header-section-number">13.4.2.4</span> Communication (COM) Events</h4>
+<p>As described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>, the Virtual Function Bus Tracing Mechanism provides hook functions that allow the monitoring of the transmission and reception of system signals and system signal groups via the services provided by the COM module. These hook functions directly correspond to the COMSignalEvents and COMSignalGroupEvents of our Timing Model for AUTOSAR as described in section <a href="./autosar.html#chapter-autosar">AUTOSAR</a>. In the following, the implementation of the Virtual Function Bus Trace hook functions for COMSignalEvents is explained. Although the transmission and reception of signal groups are implemented differently in the source code, the implementation of the corresponding Virtual Function Bus Trace hook functions for COMSignalGroupEvents is in principle analogous.</p>
+<section id="signal-transmission" class="level5" data-number="13.4.2.4.1">
+<h5 data-number="13.4.2.4.1" class="anchored" data-anchor-id="signal-transmission"><span class="header-section-number">13.4.2.4.1</span> Signal Transmission</h5>
+<p><a href="#lst-implementation-of-an-rte-api-function-including-sending-a-system-signal-via-the-communication-service" class="quarto-xref">Listing&nbsp;<span>13.7</span></a> shows an example implementation of an RTE API function.</p>
+<div id="lst-implementation-of-an-rte-api-function-including-sending-a-system-signal-via-the-communication-service" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-implementation-of-an-rte-api-function-including-sending-a-system-signal-via-the-communication-service-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.7: Implementation of an RTE API function including sending a system signal via the communication service
+</figcaption>
+<div aria-describedby="lst-implementation-of-an-rte-api-function-including-sending-a-system-signal-via-the-communication-service-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>FUNC<span class="op">(</span>Std_ReturnType<span class="op">,</span> RTE_CODE<span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Rte_Write_SWC1_PPort_a<span class="op">(</span>VAR<span class="op">(</span>SInt16<span class="op">,</span> AUTOMATIC<span class="op">)</span> data<span class="op">)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>   Std_ReturnType rtn <span class="op">=</span> RTE_E_OK<span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>   Rte_WriteHook_SWC1_PPort_a_Start<span class="op">(</span>data<span class="op">);</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>   <span class="co">//Call COM Transmit Signal hook function</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>   Rte_ComHook_ComSignal_a_SigTx<span class="op">(&amp;</span>data<span class="op">);</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> <span class="op">(</span> <span class="op">((</span>StatusType<span class="op">)</span>E_OK<span class="op">)</span> <span class="op">!=</span> Com_SendSignal<span class="op">(((</span>Com_SignalIdType<span class="op">)</span><span class="dv">1</span><span class="op">),</span> <span class="op">&amp;</span>data<span class="op">)</span> <span class="op">)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>   <span class="op">{</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      rtn <span class="op">=</span> <span class="op">((</span>Std_ReturnType<span class="op">)</span>RTE_E_COMMS_ERROR<span class="op">);</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>   <span class="op">}</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>   Rte_WriteHook_SWC1_PPort_a_Return<span class="op">(</span>data<span class="op">);</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>   <span class="cf">return</span> rtn<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The RTE API function realizes an explicit write action to the DataElementPrototype a in the providing port PPort of a software component SWC1 on the sender ECU side. The implementation of the RTE API function has been generated by an RTE generator <span class="citation" data-cites="RTA_RTE">(<a href="references.html#ref-RTA_RTE" role="doc-biblioref">ETAS GmbH 2006b</a>)</span>. It includes the invocation of the <code>Com_SendSignal(...)</code> function provided by the COM module. Through this, a COM signal transmission is initiated. The COM hook function for signal transmission <code>Rte_ComHook_ComSignal_a_SigTx</code> provided by the Virtual Function Bus Tracing Mechanism is invoked directly before the invocation of <code>Com_SendSignal(...)</code>.</p>
+<p>To log the instance of a COMSignalEvent, the corresponding Virtual Function Bus Trace hook function needs to be implemented with a function call to a logging software. <a href="#lst-logging-of-a-comsendsignalevent" class="quarto-xref">Listing&nbsp;<span>13.8</span></a> depicts the implementation of the Virtual Function Bus Trace hook for the COMSendSignalEvent.</p>
+<div id="lst-logging-of-a-comsendsignalevent" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-logging-of-a-comsendsignalevent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.8: Logging of a COMSendSignalEvent
+</figcaption>
+<div aria-describedby="lst-logging-of-a-comsendsignalevent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">//COM Transmit Signal hook function</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_ComHook_ComSignal_a_SigTx<span class="op">(</span>SInt16<span class="op">*</span> data<span class="op">){</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  LogEventInstance<span class="op">(</span>ComSignal_a_SigTx_TP<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+<section id="signal-reception" class="level5" data-number="13.4.2.4.2">
+<h5 data-number="13.4.2.4.2" class="anchored" data-anchor-id="signal-reception"><span class="header-section-number">13.4.2.4.2</span> Signal Reception</h5>
+<p><a href="#lst-implementation-of-a-com-callback-function" class="quarto-xref">Listing&nbsp;<span>13.9</span></a> shows an example implementation of a COM callback function that realizes the reception of a system signal <code>a</code> on the receiver ECU side.</p>
+<div id="lst-implementation-of-a-com-callback-function" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-implementation-of-a-com-callback-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.9: Implementation of a COM callback function
+</figcaption>
+<div aria-describedby="lst-implementation-of-a-com-callback-function-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>COMCallback<span class="op">(</span>Rte_COMCbk_ComSignal_a<span class="op">)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>   StatusType comstatus<span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>   UInt16 data<span class="op">;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>   boolean read_ok <span class="op">=</span> TRUE<span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>   comstatus <span class="op">=</span> Com_ReceiveSignal<span class="op">(((</span>Com_SignalIdType<span class="op">)</span><span class="dv">1</span><span class="op">),</span> <span class="op">&amp;</span>data<span class="op">);</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> <span class="op">(</span> <span class="op">((</span>StatusType<span class="op">)</span>E_OK<span class="op">)</span> <span class="op">!=</span> comstatus <span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      read_ok <span class="op">=</span> <span class="op">((</span>boolean<span class="op">)</span>FALSE<span class="op">);</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>   <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>      <span class="co">//Call COM Receive Signal hook function</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>      Rte_ComHook_ComSignal_a_SigRx<span class="op">(&amp;</span>data<span class="op">);</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>   <span class="op">}</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> <span class="op">(</span> <span class="op">((</span>boolean<span class="op">)</span>TRUE<span class="op">)</span> <span class="op">==</span> read_ok <span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>      RTE_ATOMIC16<span class="op">(</span>Rte_RxBuf_1 <span class="op">=</span> data<span class="op">);</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>   <span class="op">}</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<p>The COM callback function includes the invocation of the <code>COM_ReceiveSignal(...)</code> function provided by the COM module, i.e., a signal reception is initiated. The COM hook function for signal reception <code>RTE_ComHook_ComSignal_a_SigRx</code> is provided by the Virtual Function Bus Tracing Mechanism and is invoked directly after the invocation of <code>Com_ReceiveSignal()</code> upon a successful signal reception.</p>
+<p>To log the instance of a COMReceiveSignalEvent, the corresponding Virtual Function Bus Trace hook function needs to be implemented with a function call to a logging software. <a href="#lst-logging-of-a-comreceivesignalevent" class="quarto-xref">Listing&nbsp;<span>13.10</span></a> depicts the implementation of the Virtual Function Bus Trace hook for the COMReceiveSignalEvent.</p>
+<div id="lst-logging-of-a-comreceivesignalevent" class="c listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-logging-of-a-comreceivesignalevent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.10: Logging of a COMReceiveSignalEvent
+</figcaption>
+<div aria-describedby="lst-logging-of-a-comreceivesignalevent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">//Com Receive Signal hook function</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> Rte_ComHook_ComSignal_a_SigRx<span class="op">(</span>SInt16<span class="op">*</span> data<span class="op">){</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  LogEventInstance<span class="op">(</span>ComSignal_a_SigRx_TP<span class="op">);</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+</section>
+</section>
+</section>
+<section id="sec-instrumentation-integration-into-autosar-development-methodology-and-ecu-software-build-process" class="level3" data-number="13.4.3">
+<h3 data-number="13.4.3" class="anchored" data-anchor-id="sec-instrumentation-integration-into-autosar-development-methodology-and-ecu-software-build-process"><span class="header-section-number">13.4.3</span> Integration into AUTOSAR Development Methodology and ECU Software Build Process</h3>
+<p>As the instrumentation for simulation and monitoring-based performance analysis approaches employs the Trace hook functions provided by the Virtual Function Bus Tracing Mechanism, the necessary source code files that make up the instrumentation of the RTE can be seamlessly included into the ECU software build process of an AUTOSAR ECU. <a href="#fig-overview-of-autosar-methodology-with-usage-of-timing-model-concepts-for-automatic-generation-of-an-rte-tracing-instrumentation" class="quarto-xref">Figure&nbsp;<span>13.16</span></a> shows the overview of the second part of the AUTOSAR methodology (compare to section <a href="timing-requirements.html#sec-timing-requirements-development-methodology" class="quarto-xref"><span>12.7.2</span></a>) where the logical PathSpecifications that complement an AUTOSAR system description are used to generate the required instrumentation for monitoring or simulation-based approaches.</p>
+<div id="fig-overview-of-autosar-methodology-with-usage-of-timing-model-concepts-for-automatic-generation-of-an-rte-tracing-instrumentation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-overview-of-autosar-methodology-with-usage-of-timing-model-concepts-for-automatic-generation-of-an-rte-tracing-instrumentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="assets/chapters/instrumentation/AUTOSARTimingModel/Methodology/AUTOSAR_Methodology_WithTracing_Part2_BW.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="Figure&nbsp;13.16: Overview of AUTOSAR methodology with usage of timing model concepts for automatic generation of an RTE tracing instrumentation"><img src="assets/chapters/instrumentation/AUTOSARTimingModel/Methodology/AUTOSAR_Methodology_WithTracing_Part2_BW.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-of-autosar-methodology-with-usage-of-timing-model-concepts-for-automatic-generation-of-an-rte-tracing-instrumentation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.16: Overview of AUTOSAR methodology with usage of timing model concepts for automatic generation of an RTE tracing instrumentation
+</figcaption>
+</figure>
+</div>
+<p>The implementation of the Virtual Function Bus Trace hook functions with the invocation of the log functions can be generated as described in this chapter. This results in additional source code files that complement the RTE of an AUTOSAR-compliant ECU in such a way that no other source code files, neither of the application software nor of the RTE or any other basic software module, do need to be modified. The additional source code files can then be integrated into the ECU software build process to obtain the final instrumented binary that can be used for simulation- or monitoring-based performance evaluation (see <a href="#fig-overview-of-autosar-methodology-with-usage-of-timing-model-concepts-for-automatic-generation-of-an-rte-tracing-instrumentation" class="quarto-xref">Figure&nbsp;<span>13.16</span></a>).</p>
+<p>In the future, an extended RTE generator tool could automatically provide the necessary instrumentation in the form of implementations of the Virtual Function Bus Trace hook functions based on the logical PathSpecifications defined for an AUTOSAR system. This would allow for a direct integration of performance analysis by means of simulation- and monitoring-based approaches into the development of AUTOSAR-compliant ECU and E/E systems.</p>
+<!-- Explicit placeholders for source references without permitted raster/code assets. -->
+<div id="lst-algorithm-to-derive-a-flat-ordered-set-of-rteapiactions-from-a-logical-pathspecification" class="ruby listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-algorithm-to-derive-a-flat-ordered-set-of-rteapiactions-from-a-logical-pathspecification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;13.11: algorithm to derive a flat ordered set of rteapiactions from a logical pathspecification
+</figcaption>
+<div aria-describedby="lst-algorithm-to-derive-a-flat-ordered-set-of-rteapiactions-from-a-logical-pathspecification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode ruby code-with-copy"><code class="sourceCode ruby"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">def</span> deriveOrderedSetOfRTEAPIActionsFromEventChainType(eventchaintype)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  result <span class="op">=</span> <span class="kw">[]</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Base case</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> eventchaintype<span class="at">.class</span> <span class="op">==</span> <span class="dt">AtomicEventChainType</span> <span class="op">{</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">#return the ordered set of RTEAPIActions referred by the AtomicEventChainType</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> eventchaintype<span class="at">.observableentities</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="co">#Recursive case</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">elsif</span> eventchaintype<span class="at">.class</span> <span class="op">==</span> <span class="dt">CompositeEventChainType</span> <span class="op">{</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Determine the ordered set of RTEAPIActions referred by the CompositeEventChainType. For this:</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">#1. Determine the order on the referred event chain prototypes via the event chain connector prototypes</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">#2. Determine the RTEAPIActions on the leaf level of the event chain prototypes</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">#To 1:</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Use a list to store the order on the event chain prototypes. Initialize with the first event chain prototype.</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    eventChainPrototypesOrdered <span class="op">=</span> <span class="kw">[</span>eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span><span class="dv">0</span><span class="kw">]</span><span class="at">.precedingEvents</span>, eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span><span class="dv">0</span><span class="kw">]</span><span class="at">.succeedingEvents</span><span class="kw">]</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Keep track of what connectors have already been processed</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    alreadyProcessed <span class="op">=</span> <span class="dt">Hash</span><span class="at">.new</span>(<span class="dv">false</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">#Determine the order of the event chain prototypes</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">#For this, process all event chain connector prototypes</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    eventchaintype<span class="at">.eventChainConnectorPrototypes.size.times</span> <span class="cf">do</span> <span class="op">{</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span> i <span class="cf">in</span> <span class="dv">1</span><span class="op">..</span>eventchaintype<span class="at">.eventChainConnectorPrototypes.size</span><span class="op">-</span><span class="dv">1</span> <span class="op">{</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        <span class="co">#Do not process an event chain connector prototype twice</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="cf">not</span> alreadyProcessed<span class="kw">[</span>eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span>i<span class="kw">]]</span> <span class="op">{</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>          <span class="co">#Append the succeeding events after the already ordered event chain prototypes</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span> eventChainPrototypesOrdered<span class="at">.last</span> <span class="op">==</span> eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span>i<span class="kw">]</span><span class="at">.precedingEvents</span> <span class="op">{</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>            eventChainPrototypesOrdered <span class="op">=</span> eventChainPrototypesOrdered <span class="op">+</span> <span class="kw">[</span>eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span>i<span class="kw">]</span><span class="at">.succeedingEvents</span><span class="kw">]</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>          <span class="op">}</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>          <span class="co">#Append the preceding events before the already ordered event chain prototypes</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span> eventChainPrototypesOrdered<span class="at">.first</span> <span class="op">==</span> eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span>i<span class="kw">]</span><span class="at">.succeedingEvents</span> <span class="op">{</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>            eventChainPrototypesOrdered <span class="op">=</span> <span class="kw">[</span>eventchaintype<span class="at">.eventChainConnectorPrototypes</span><span class="kw">[</span>i<span class="kw">]</span><span class="at">.precedingEvents</span><span class="kw">]</span> <span class="op">+</span> eventChainPrototypesOrdered</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>          <span class="op">}</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>    <span class="co">#To 2:</span></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>    <span class="co">#For each event chain prototype referred by the composite event chain type, add the RTEAPIActions on its leaf level to the result.</span></span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>    <span class="co">#For this, recursively call the algorithm on the event chain type of the event chain prototypes.</span></span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>    eventChainPrototypesOrdered<span class="at">.each</span> <span class="op">{</span></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>      <span class="op">|</span>eventChainPrototype<span class="op">|</span></span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>      result <span class="op">+=</span> deriveOrderedSetOfRTEAPIActionsFromEventChainType(</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>        eventChainPrototype<span class="at">.eventChainType</span>)</span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> result</span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a><span class="cf">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ERCOSEK" class="csl-entry" role="listitem">
+ETAS GmbH. 2002. <em><span class="nocase">ERCOSEK (Version 4.2) User’s Guide</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-RTA_OSEK" class="csl-entry" role="listitem">
+ETAS GmbH. 2006a. <em><span>RTA-OSEK (Version 5.0.1) User Guide</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-RTA_RTE" class="csl-entry" role="listitem">
+ETAS GmbH. 2006b. <em><span>RTA-RTE (Version 2.1) User Guide</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-RTA_TRACE" class="csl-entry" role="listitem">
+ETAS GmbH. 2006c. <em><span>RTA-TRACE (Version 2.1.1) User Guide</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-RTA_TRACE_UserManual" class="csl-entry" role="listitem">
+ETAS GmbH. 2006d. <em><span>RTA-TRACE (Version 2.1.1) User Manual</span></em>. <a href="http://www.etas.de/">Http://www.etas.de/</a>.
+</div>
+<div id="ref-INCHRON_chronSimReferenceManual2009" class="csl-entry" role="listitem">
+GmbH, INCHRON. 2009. <em>chronSim Reference Manual of Macros and Functions</em>.
+</div>
+<div id="ref-Hofmann1993" class="csl-entry" role="listitem">
+Hofmann, Richard. 1993. <span>“<span class="nocase">Gesicherte Zeitbezüge für die Leistungsanalyse in parallelen und verteilten Systemen</span>.”</span> Dissertation, <span>Institut für Mathematische Maschinen und Datenverarbeitung (Informatik), Friedrich-Alexander-Universität Erlangen-Nürnberg</span>.
+</div>
+<div id="ref-INCHRON_ChronSim" class="csl-entry" role="listitem">
+INCHRON GmbH. <em><span>ChronSim Real-Time Simulator (Version 1.6.1) - User Manual</span></em>. <a href="http://www.inchron.com">Http://www.inchron.com/</a>.
+</div>
+<div id="ref-SchaeuffeleZurawka2003" class="csl-entry" role="listitem">
+Schäuffele, Jörg, and Thomas Zurawka. Wiesbaden, 2003. <em><span>Automotive Software Engineering</span></em>. Vieweg Verlag.
+</div>
+</div>
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Note that this can either be a SendDataExplicitAction or a SendDataImplicitAction, depending on the fact whether implicit or explicit Sender/Receiver communication is employed.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Note that this can be either a ReceiveDataExplicitAction or a ReceiveDataImplicitAction.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>This is also referred to as an <em>identifier</em> or <em>label</em> in different approaches.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>A third attribute that is mentioned by is the location that describes where this attribute occurred. For our purposes, we assume that the location is clear from the event or action class that marks a place or action in a system and that it can be determined based on the unique name of the event or action class.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Note that due to the size of the figures they are provided in the Appendix.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>STP = Start Trace Point<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>RTP = Return Trace Point<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The instants when the OS-task is activated, preempted or restarted are irrelevant as the copying of data between the RTE and the task-local buffers only occurs at the start and termination of an OS-task.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./timing-requirements.html" class="pagination-link" aria-label="Timing Requirements">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Timing Requirements</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./event-trace-analysis.html" class="pagination-link" aria-label="Event Trace Analysis">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Event Trace Analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
